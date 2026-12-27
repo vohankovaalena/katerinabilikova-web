@@ -45,6 +45,7 @@ src/
 ├── shared/
 │   ├── components/    prvky použité ve více celcích
 │   ├── config/        údaje o webu (`site.ts`) a adresy s navigací (`routes.ts`)
+│   ├── i18n/          typy a určení jazyka stránky
 │   ├── layouts/       kostra stránky a SEO
 │   ├── styles/        designové tokeny a globální styly
 │   └── utils/         malé čisté funkce
@@ -61,6 +62,8 @@ neimportuje z `features`. Když stránka potřebuje obsah dvou celků, složí j
 - **Názvy:** komponenty `PascalCase.astro`, ostatní soubory `kebab-case.ts`. Data celku jsou v `data.ts`, typy v `types.ts`.
 - **Importy:** mezi složkami přes aliasy `@features`, `@shared`, `@assets`, uvnitř celku relativně.
 - **Odkazy:** interní adresy vždy z `@shared/config/routes`. Web může běžet v podadresáři, proto nepište `/cesta/` napevno.
+- **Jazyky:** čeština je výchozí, angličtina je v `/en/`. Stránky v `pages/en/` jen vykreslí českou stránku, texty obou jazyků
+  jsou vedle sebe v komponentě nebo v `data.ts` a vybírá je `toLocale(Astro.currentLocale)`. Každou změnu textu udělejte v obou.
 - **Obsah:** opakující se obsah (seznamy, karty) patří do `data.ts`, jednorázový text přímo do komponenty.
 - **Zástupné údaje:** co chybí, zůstává v hranatých závorkách. Nic si nevymýšlejte.
 - **Obrázky:** přes `<Image>` z `astro:assets`, s výstižným `alt`. Fotka v úvodu stránky má `priority`.
@@ -73,7 +76,7 @@ neimportuje z `features`. Když stránka potřebuje obsah dvou celků, složí j
 - **Žlutá (`lime`) a červená (`berry`) jsou jen akcenty:** tlačítka, lístky, čísla kroků, uvozovky. Nikdy plocha celé sekce.
 - Hlavní motiv je list: dva ostré a dva zaoblené rohy. Pro fotky a tvary používejte třídu `leaf-shape`.
 - Styly pište do `<style>` v komponentě. Do `global.css` patří jen základ a sdílené rozvržení.
-- Zlomy: 37.5rem (mobil), 60rem (tablet), 68.75rem (navigace).
+- Zlomy: 37.5rem (mobil), 60rem (tablet), 79rem (navigace).
 
 ## Nasazení
 

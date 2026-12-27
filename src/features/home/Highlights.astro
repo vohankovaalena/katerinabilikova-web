@@ -1,10 +1,13 @@
 ---
+import { toLocale } from '@shared/i18n/locale';
 import { highlights } from './data';
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
-<section class="highlights" data-tone="mint" aria-label="Zkušenosti v číslech">
+<section class="highlights" data-tone="mint" aria-label={locale === 'cs' ? 'Zkušenosti v číslech' : 'Experience in numbers'}>
   <ul>
-    {highlights.map(({ value, label }) => (
+    {highlights[locale].map(({ value, label }) => (
       <li>
         <strong>{value}</strong>
         {label}

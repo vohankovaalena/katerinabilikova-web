@@ -1,23 +1,41 @@
 ---
-import photo from '@assets/photos/window-standing.jpg';
+import photo from '@assets/photos/thinking.jpg';
 import Button from '@shared/components/Button.astro';
 import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import PageHero from '@shared/components/PageHero.astro';
-import { routes } from '@shared/config/routes';
+import { getRoutes } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
+
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const t = {
+  cs: {
+    title: 'Pomohu vám rozsvítit žárovku na pracovní či životní cestě',
+    lead: 'Věřím v lidi, jejich vnitřní sílu a schopnost nacházet vlastní řešení i v situacích, které se zpočátku zdají složité.',
+    cta: 'Domluvit úvodní konzultaci',
+    alt: 'Katka Bíliková zamyšleně vzhlíží od notebooku',
+  },
+  en: {
+    title: 'I help you find the lightbulb moments in your work and life',
+    lead: 'I believe in people, their inner strength and their ability to find their own solutions, even in situations that seem complicated at first.',
+    cta: 'Book an initial consultation',
+    alt: 'Katka Bíliková looking up from her laptop, deep in thought',
+  },
+}[locale];
 ---
 
 <PageHero
   tone="forest"
-  title="Pomohu vám rozsvítit žárovku na pracovní či životní cestě"
-  lead="Věřím v lidi, jejich vnitřní sílu a schopnost nacházet vlastní řešení i v situacích, které se zpočátku zdají složité."
+  title={t.title}
+  lead={t.lead}
 >
-  <Button href={routes.contact}>Domluvit úvodní konzultaci</Button>
+  <Button href={routes.contact}>{t.cta}</Button>
   <LeafPhoto
     slot="visual"
     image={photo}
-    alt="Katka Bíliková stojí u okna"
-    heightRatio={4.9}
-    focus="60% 14%"
+    alt={t.alt}
+    heightRatio={4.5}
+    focus="50% 50%"
     accent="lime"
     maxWidth="29.375rem"
     priority

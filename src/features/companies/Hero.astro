@@ -1,26 +1,42 @@
 ---
-import cutout from '@assets/photos/cutout-laughing.webp';
+import photo from '@assets/photos/teams.jpg';
 import Button from '@shared/components/Button.astro';
-import CutoutPhoto from '@shared/components/CutoutPhoto.astro';
+import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import PageHero from '@shared/components/PageHero.astro';
-import { routes } from '@shared/config/routes';
+import { getRoutes } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
+
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const t = {
+  cs: {
+    title: 'Firma poroste s lidmi, kteří rostou s ní',
+    lead: 'Pomáhám majitelům, HR i vedoucím lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost.',
+    cta: 'Domluvit úvodní konzultaci zdarma',
+    alt: 'Katka Bíliková se směje a gestikuluje',
+  },
+  en: {
+    title: 'A company grows with people who grow with it',
+    lead: 'I help owners, HR and managers work better with people, develop teams and hand over responsibility.',
+    cta: 'Book a free initial consultation',
+    alt: 'Katka Bíliková laughing and gesturing',
+  },
+}[locale];
 ---
 
 <PageHero
   tone="mint"
-  title="Firma poroste s lidmi, kteří rostou s ní"
-  lead="Pomáhám majitelům, HR i vedoucím lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost."
+  title={t.title}
+  lead={t.lead}
 >
-  <Button href={routes.contact}>Domluvit úvodní konzultaci zdarma</Button>
-  <CutoutPhoto
+  <Button href={routes.contact}>{t.cta}</Button>
+  <LeafPhoto
     slot="visual"
-    image={cutout}
-    alt="Katka Bíliková se směje a gestikuluje"
-    backdrop="forest"
-    frame={{ width: 560, height: 600 }}
-    backdropShare={0.74}
-    personWidth="96%"
-    maxWidth="33.75rem"
+    image={photo}
+    alt={t.alt}
+    heightRatio={4.6}
+    focus="50% 60%"
+    accent="lime"
     priority
   />
 </PageHero>

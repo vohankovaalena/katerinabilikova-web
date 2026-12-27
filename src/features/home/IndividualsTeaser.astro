@@ -3,20 +3,34 @@ import photo from '@assets/photos/window-gaze.jpg';
 import Button from '@shared/components/Button.astro';
 import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import Section from '@shared/components/Section.astro';
-import { routes } from '@shared/config/routes';
+import { getRoutes } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
+
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const t = {
+  cs: {
+    title: 'Hledáte svůj směr?',
+    lead: 'Uvažujete o změně práce, hledáte nové profesní směřování nebo si jen potřebujete ujasnit, co dál? Nabízím individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti.',
+    cta: 'Pro jednotlivce',
+    alt: 'Katka Bíliková se dívá z okna',
+  },
+  en: {
+    title: 'Looking for your direction?',
+    lead: 'Are you thinking about changing jobs, looking for a new professional direction, or just need to work out what comes next? I offer one-to-one coaching and career counselling for people who want to know their strengths better and find new possibilities.',
+    cta: 'For individuals',
+    alt: 'Katka Bíliková looking out of a window',
+  },
+}[locale];
 ---
 
 <Section tone="mint">
   <div class="split">
-    <LeafPhoto image={photo} alt="Katka Bíliková se dívá z okna" heightRatio={5.2} focus="66% 38%" accent="berry" maxWidth="27.5rem" />
+    <LeafPhoto image={photo} alt={t.alt} heightRatio={5.2} focus="66% 38%" accent="berry" maxWidth="27.5rem" />
     <div class="stack">
-      <h2>Hledáte svůj směr?</h2>
-      <p class="lead">
-        Uvažujete o změně práce, hledáte nové profesní směřování nebo si jen potřebujete ujasnit, co dál? Nabízím
-        individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové
-        možnosti.
-      </p>
-      <Button href={routes.individuals}>Pro jednotlivce</Button>
+      <h2>{t.title}</h2>
+      <p class="lead">{t.lead}</p>
+      <Button href={routes.individuals}>{t.cta}</Button>
     </div>
   </div>
 </Section>

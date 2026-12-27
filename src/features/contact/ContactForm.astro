@@ -1,18 +1,48 @@
 ---
 import { contact } from '@shared/config/site';
+import { toLocale } from '@shared/i18n/locale';
+
+const t = {
+  cs: {
+    title: 'Napište mi, co řešíte',
+    reply: 'Ozvu se do [X] pracovních dnů.',
+    name: 'Jméno',
+    email: 'E-mail',
+    phone: 'Telefon (nepovinné)',
+    audience: 'Píšu za',
+    audiences: ['Firma', 'Jednotlivec'],
+    message: 'S čím přicházíte?',
+    submit: 'Odeslat zprávu',
+    note: 'Otevře se váš e-mailový program s připravenou zprávou.',
+    disabled: '[Odesílání se zapne po doplnění e-mailu]',
+    subject: 'Zpráva z webu',
+  },
+  en: {
+    title: 'Tell me what you are dealing with',
+    reply: 'I will get back to you within [X] working days.',
+    name: 'Name',
+    email: 'Email',
+    phone: 'Phone (optional)',
+    audience: 'I am writing as',
+    audiences: ['A company', 'An individual'],
+    message: 'What brings you here?',
+    submit: 'Send message',
+    note: 'Your email app will open with the message ready to send.',
+    disabled: '[Sending will be enabled once an email address is added]',
+    subject: 'Message from the website',
+  },
+}[toLocale(Astro.currentLocale)];
 
 const fields = [
-  { name: 'name', label: 'Jméno', type: 'text', autocomplete: 'name', required: true },
-  { name: 'email', label: 'E-mail', type: 'email', autocomplete: 'email', required: true },
-  { name: 'phone', label: 'Telefon (nepovinné)', type: 'tel', autocomplete: 'tel', required: false },
+  { name: 'name', label: t.name, type: 'text', autocomplete: 'name', required: true },
+  { name: 'email', label: t.email, type: 'email', autocomplete: 'email', required: true },
+  { name: 'phone', label: t.phone, type: 'tel', autocomplete: 'tel', required: false },
 ] as const;
-
-const audiences = ['Firma', 'Jednotlivec'] as const;
 ---
 
-<form data-tone="white" data-contact-form data-recipient={contact.email}>
-  <h2>Napište mi, co řešíte</h2>
-  <p>Ozvu se do [X] pracovních dnů.</p>
+<form data-tone="white" data-contact-form data-recipient={contact.email} data-subject={t.subject}>
+  <h2>{t.title}</h2>
+  <p>{t.reply}</p>
   <div class="fields">
     {fields.map(({ name, label, ...attributes }) => (
       <label class="field">
@@ -22,8 +52,8 @@ const audiences = ['Firma', 'Jednotlivec'] as const;
     ))}
   </div>
   <fieldset>
-    <legend>Píšu za</legend>
-    {audiences.map((audience, index) => (
+    <legend>{t.audience}</legend>
+    {t.audiences.map((audience, index) => (
       <label class="option">
         <input type="radio" name="audience" value={audience} checked={index === 0} />
         {audience}
@@ -31,12 +61,12 @@ const audiences = ['Firma', 'Jednotlivec'] as const;
     ))}
   </fieldset>
   <label class="field">
-    S čím přicházíte?
+    {t.message}
     <textarea name="text" rows="5" required></textarea>
   </label>
-  <button type="submit" disabled={!contact.email} aria-describedby="form-note">Odeslat zprávu</button>
+  <button type="submit" disabled={!contact.email} aria-describedby="form-note">{t.submit}</button>
   <p id="form-note" class="note">
-    {contact.email ? 'Otevře se váš e-mailový program s připravenou zprávou.' : '[Odesílání se zapne po doplnění e-mailu]'}
+    {contact.email ? t.note : t.disabled}
   </p>
 </form>
 
@@ -54,6 +84,7 @@ const audiences = ['Firma', 'Jednotlivec'] as const;
     const read = (field: string): string => String(data.get(field) ?? '').trim();
 
     window.location.href = buildMailtoUrl(recipient, {
+      subject: form.dataset.subject ?? '',
       name: read('name'),
       email: read('email'),
       phone: read('phone'),

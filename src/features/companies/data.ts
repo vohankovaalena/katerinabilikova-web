@@ -1,35 +1,76 @@
-export const audience = [
-  {
-    title: 'Majitelé a jednatelé',
-    text: 'Malých a středních firem, kteří chtějí lépe pracovat s lidmi a postupně předávat odpovědnost.',
-  },
-  {
-    title: 'HR manažeři a personalisté',
-    text: 'Kteří potřebují odborného partnera, konzultaci nebo podporu.',
-  },
-  { title: 'Vedoucí pracovníci', text: 'Kteří se chtějí posunout ve své roli.' },
-] as const;
+import type { Localized } from '@shared/i18n/locale';
 
-export const yogaOffers = [
-  'Pravidelné firemní lekce jógy přímo na pracovišti nebo online',
-  'Jednorázové lekce jako součást firemních dnů, teambuildingů a wellbeing akcí',
-  'Relaxační a dechová cvičení pro uvolnění napětí a zklidnění',
-  'Pohybové a relaxační programy přizpůsobené potřebám konkrétního týmu',
-] as const;
+export const audience: Localized<readonly { title: string; text: string }[]> = {
+  cs: [
+    {
+      title: 'Majitelé a jednatelé',
+      text: 'Malých a středních firem, kteří chtějí lépe pracovat s lidmi a postupně předávat odpovědnost.',
+    },
+    {
+      title: 'HR manažeři a personalisté',
+      text: 'Kteří potřebují odborného partnera, konzultaci nebo podporu.',
+    },
+    { title: 'Vedoucí pracovníci', text: 'Kteří se chtějí posunout ve své roli.' },
+  ],
+  en: [
+    {
+      title: 'Owners and managing directors',
+      text: 'Of small and medium-sized companies who want to work better with people and gradually hand over responsibility.',
+    },
+    {
+      title: 'HR managers and HR specialists',
+      text: 'Who need a professional partner, a consultation or support.',
+    },
+    { title: 'Managers and team leaders', text: 'Who want to move forward in their role.' },
+  ],
+};
 
-export const faq = [
-  {
-    question: 'Kolik to stojí?',
-    answer:
-      'Každá spolupráce je jiná. Nejprve společně probereme vaše potřeby a očekávání, na jejichž základě vám připravím nabídku na míru. Úvodní firemní konzultace je zdarma.',
-  },
-  {
-    question: 'Jak dlouho spolupráce trvá?',
-    answer: 'Formu a rozsah navrhnu po úvodním rozhovoru. [Doplnit obvyklou délku spolupráce]',
-  },
-  { question: 'Kde působíte?', answer: 'Působím v Příbrami a okolí, Praze a Plzni.' },
-  {
-    question: 'Jde to i online?',
-    answer: 'Ano, spolupracuji také online, takže se můžeme spojit odkudkoliv. Domluvíme se i v angličtině.',
-  },
-] as const;
+export const yogaOffers: Localized<readonly string[]> = {
+  cs: [
+    'Pravidelné firemní lekce jógy přímo na pracovišti nebo online',
+    'Jednorázové lekce jako součást firemních dnů, teambuildingů a wellbeing akcí',
+    'Relaxační a dechová cvičení pro uvolnění napětí a zklidnění',
+    'Pohybové a relaxační programy přizpůsobené potřebám konkrétního týmu',
+  ],
+  en: [
+    'Regular corporate yoga classes at your workplace or online',
+    'One-off classes as part of company days, team-building and wellbeing events',
+    'Relaxation and breathing exercises to release tension and calm down',
+    'Movement and relaxation programmes adapted to the needs of your team',
+  ],
+};
+
+export const faq: Localized<readonly { question: string; answer: string }[]> = {
+  cs: [
+    {
+      question: 'Kolik to stojí?',
+      answer:
+        'Každá spolupráce je jiná. Nejprve společně probereme vaše potřeby a očekávání, na jejichž základě vám připravím nabídku na míru. Úvodní firemní konzultace je zdarma.',
+    },
+    {
+      question: 'Jak dlouho spolupráce trvá?',
+      answer: 'Formu a rozsah navrhnu po úvodním rozhovoru. [Doplnit obvyklou délku spolupráce]',
+    },
+    { question: 'Kde působíte?', answer: 'Působím v Příbrami a okolí, Praze a Plzni.' },
+    {
+      question: 'Jde to i online?',
+      answer: 'Ano, spolupracuji také online, takže se můžeme spojit odkudkoliv. Domluvíme se i v angličtině.',
+    },
+  ],
+  en: [
+    {
+      question: 'How much does it cost?',
+      answer:
+        'Every collaboration is different. First we go through your needs and expectations together, and I then prepare an offer tailored to you. The initial consultation for companies is free.',
+    },
+    {
+      question: 'How long does the collaboration take?',
+      answer: 'I will suggest the form and scope after our initial conversation. [Add the usual length of collaboration]',
+    },
+    { question: 'Where do you work?', answer: 'I work in Příbram and the surrounding area, Prague and Pilsen.' },
+    {
+      question: 'Can we work online?',
+      answer: 'Yes, I also work online, so we can connect from anywhere. We can work in English too.',
+    },
+  ],
+};

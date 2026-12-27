@@ -6,20 +6,36 @@ import Intro from '@features/individuals/Intro.astro';
 import TestimonialCards from '@features/testimonials/TestimonialCards.astro';
 import CooperationSteps from '@shared/components/CooperationSteps.astro';
 import Section from '@shared/components/Section.astro';
+import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+
+const t = {
+  cs: {
+    title: 'Pro jednotlivce',
+    description: 'Individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti.',
+    steps: 'Jak spolupráce probíhá?',
+    testimonials: 'Reference od jednotlivců',
+  },
+  en: {
+    title: 'For individuals',
+    description: 'One-to-one coaching and career counselling for people who want to know their strengths better and find new possibilities.',
+    steps: 'How do we work together?',
+    testimonials: 'Testimonials from individuals',
+  },
+}[toLocale(Astro.currentLocale)];
 ---
 
 <BaseLayout
-  title="Pro jednotlivce"
-  description="Individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti."
+  title={t.title}
+  description={t.description}
   headerTone="mint"
 >
   <Hero />
   <Intro />
   <Approaches />
-  <CooperationSteps title="Jak spolupráce probíhá?" />
+  <CooperationSteps title={t.steps} />
   <Section tone="mist">
-    <h2>Reference od jednotlivců</h2>
+    <h2>{t.testimonials}</h2>
     <TestimonialCards limit={2} />
   </Section>
   <ClosingPanel />

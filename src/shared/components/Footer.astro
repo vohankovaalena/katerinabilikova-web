@@ -1,12 +1,44 @@
 ---
+import emccLogo from '@assets/logos/emcc.jpg';
 import Logo from '@shared/components/Logo.astro';
 import OptionalLink from '@shared/components/OptionalLink.astro';
-import { mainNavigation, serviceNavigation } from '@shared/config/routes';
-import { contact, site } from '@shared/config/site';
+import { getMainNavigation, getServiceNavigation } from '@shared/config/routes';
+import { contact, site, siteTexts } from '@shared/config/site';
+import { toLocale } from '@shared/i18n/locale';
+import { Image } from 'astro:assets';
+
+const locale = toLocale(Astro.currentLocale);
+const { tagline, serviceArea } = siteTexts[locale];
+const t = {
+  cs: {
+    services: 'Služby pro firmy',
+    pages: 'Web',
+    contact: 'Kontakt',
+    audience: 'pro firmy i jednotlivce',
+    phone: 'telefon',
+    email: 'e-mail',
+    companyId: 'IČ',
+    missing: '[doplnit]',
+    languages: 'Česky i anglicky.',
+    emcc: 'společně s ČAKO od roku 2018',
+  },
+  en: {
+    services: 'Services for companies',
+    pages: 'Website',
+    contact: 'Contact',
+    audience: 'for companies and individuals',
+    phone: 'phone',
+    email: 'email',
+    companyId: 'Company ID (IČ)',
+    missing: '[to be added]',
+    languages: 'In Czech and English.',
+    emcc: 'together with ČAKO since 2018',
+  },
+}[locale];
 
 const linkGroups = [
-  { title: 'Služby pro firmy', links: serviceNavigation },
-  { title: 'Web', links: mainNavigation },
+  { title: t.services, links: getServiceNavigation(locale) },
+  { title: t.pages, links: getMainNavigation(locale) },
 ];
 ---
 
@@ -16,7 +48,7 @@ const linkGroups = [
       <div class="brand">
         <Logo height="6rem" />
         <p class="name">{site.name}</p>
-        <p>{site.tagline}<br />pro firmy i jednotlivce</p>
+        <p>{tagline}<br />{t.audience}</p>
       </div>
       {linkGroups.map(({ title, links }) => (
         <nav aria-label={title}>
@@ -29,25 +61,31 @@ const linkGroups = [
         </nav>
       ))}
       <div>
-        <p class="title">Kontakt</p>
+        <p class="title">{t.contact}</p>
         <ul>
           <li>
             <OptionalLink
               href={contact.phone && `tel:${contact.phone.replaceAll(' ', '')}`}
               label={contact.phone}
-              placeholder="telefon"
+              placeholder={t.phone}
             />
           </li>
           <li>
-            <OptionalLink href={contact.email && `mailto:${contact.email}`} label={contact.email} placeholder="e-mail" />
+            <OptionalLink href={contact.email && `mailto:${contact.email}`} label={contact.email} placeholder={t.email} />
           </li>
           <li><OptionalLink href={contact.linkedInUrl} label="LinkedIn" placeholder="LinkedIn" /></li>
-          <li>IČ {contact.companyId ?? '[doplnit]'}</li>
-          <li>[logo EMCC]</li>
+          <li>{t.companyId} {contact.companyId ?? t.missing}</li>
         </ul>
+        <Image
+          class="emcc"
+          src={emccLogo}
+          alt={`EMCC Czech Republic – European Mentoring & Coaching Council, ${t.emcc}`}
+          width={176}
+          densities={[1, 2]}
+        />
       </div>
     </div>
-    <p class="note">{site.serviceArea}. Česky i anglicky.</p>
+    <p class="note">{serviceArea}. {t.languages}</p>
   </div>
 </footer>
 
@@ -73,6 +111,7 @@ const linkGroups = [
 
   .brand {
     display: grid;
+    align-content: start;
     justify-items: start;
     gap: 1.25rem;
   }
@@ -108,6 +147,14 @@ const linkGroups = [
     text-decoration: underline;
   }
 
+  .emcc {
+    width: 11rem;
+    max-width: 100%;
+    height: auto;
+    margin-top: 1rem;
+    border-radius: var(--radius-control);
+  }
+
   .note {
     max-width: none;
     margin-top: clamp(2rem, 4vw, 3.5rem);
@@ -120,6 +167,11 @@ const linkGroups = [
     .columns {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2.25rem 1.25rem;
+    }
+
+    .brand,
+    .columns > :last-child {
+      grid-column: 1 / -1;
     }
   }
 </style>

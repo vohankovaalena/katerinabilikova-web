@@ -3,23 +3,41 @@
 import armchair from '@assets/photos/armchair.jpg';
 import floorSmiling from '@assets/photos/floor-smiling.jpg';
 import lookingUp from '@assets/photos/looking-up.jpg';
+import { toLocale } from '@shared/i18n/locale';
 import { Image } from 'astro:assets';
 
-const sizes = '(width <= 34rem) 60vw, 24rem';
-const widths = [320, 480, 760];
+const sizes = '(width <= 34rem) 80vw, 28rem';
+const widths = [320, 480, 760, 1000];
+
+const t = {
+  cs: {
+    floor: 'Katka Bíliková sedí na podlaze a usmívá se',
+    lookingUp: 'Katka Bíliková se dívá vzhůru',
+    armchair: 'Katka Bíliková v křesle',
+  },
+  en: {
+    floor: 'Katka Bíliková sitting on the floor, smiling',
+    lookingUp: 'Katka Bíliková looking up',
+    armchair: 'Katka Bíliková in an armchair',
+  },
+}[toLocale(Astro.currentLocale)];
 ---
 
-<div class="photo-logo">
+<div class="photo-logo leaf-group">
   <div class="stem leaf-shape">
-    <Image src={floorSmiling} alt="Katka Bíliková sedí na podlaze a usmívá se" {widths} {sizes} priority />
+    <Image src={floorSmiling} alt={t.floor} {widths} {sizes} priority />
   </div>
   <div class="arm leaf-shape">
-    <Image src={lookingUp} alt="Katka Bíliková se dívá vzhůru" {widths} {sizes} priority />
+    <Image src={lookingUp} alt={t.lookingUp} {widths} {sizes} priority />
   </div>
   <div class="leg leaf-shape">
-    <Image src={armchair} alt="Katka Bíliková v křesle" {widths} {sizes} priority />
+    <Image src={armchair} alt={t.armchair} {widths} {sizes} priority />
   </div>
 </div>
+
+<script>
+  import '@shared/utils/gather-leaves';
+</script>
 
 <style>
   .photo-logo {
@@ -36,58 +54,61 @@ const widths = [320, 480, 760];
     transform: rotate(var(--tilt, 0deg));
   }
 
+  /* Bod fotky [--focus-x, --focus-y] leží uprostřed listu, --zoom je šířka fotky vůči listu. */
   .leaf-shape :global(img) {
     position: absolute;
-    object-fit: cover;
-    transform: rotate(calc(-1 * var(--tilt, 0deg)));
+    top: 50%;
+    left: 50%;
+    width: var(--zoom);
+    height: auto;
+    transform: translate(calc(-1 * var(--focus-x)), calc(-1 * var(--focus-y))) rotate(calc(-1 * var(--tilt, 0deg)));
+    transform-origin: var(--focus-x) var(--focus-y);
   }
 
   .stem {
     --leaf-w: 257;
     --leaf-h: 758;
+    --zoom: 198%;
+    --focus-x: 58%;
+    --focus-y: 50%;
+    --gather-from: -2rem 1rem;
 
     top: 0;
     left: 0;
     width: 41.4%;
   }
 
-  .stem :global(img) {
-    width: 100%;
-    height: 100%;
-    object-position: 64% 50%;
-  }
-
   .arm {
     --leaf-w: 226;
     --leaf-h: 311;
     --tilt: 52.3deg;
+    --zoom: 205%;
+    --focus-x: 67%;
+    --focus-y: 34.5%;
+    --gather-from: 2rem -2.25rem;
+    --gather-tilt: 10deg;
+    --gather-time: 1.2s;
+    --gather-delay: 0.22s;
 
     top: 5%;
     left: 50.9%;
     width: 36.4%;
   }
 
-  .arm :global(img) {
-    inset: -11.75% auto auto -35%;
-    width: 170%;
-    height: 123.5%;
-    object-position: 60% 22%;
-  }
-
   .leg {
     --leaf-w: 275;
     --leaf-h: 379;
     --tilt: -10.7deg;
+    --zoom: 166%;
+    --focus-x: 62%;
+    --focus-y: 34.5%;
+    --gather-from: 2.5rem 1.75rem;
+    --gather-tilt: -6deg;
+    --gather-time: 1.1s;
+    --gather-delay: 0.1s;
 
     top: 50.6%;
     left: 50.5%;
     width: 44.2%;
-  }
-
-  .leg :global(img) {
-    inset: -7% auto auto -14%;
-    width: 128%;
-    height: 114%;
-    object-position: 70% 20%;
   }
 </style>

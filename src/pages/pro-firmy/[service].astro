@@ -2,7 +2,7 @@
 import ServiceCards from '@features/services/ServiceCards.astro';
 import ServiceFormats from '@features/services/ServiceFormats.astro';
 import ServiceIntro from '@features/services/ServiceIntro.astro';
-import { services } from '@features/services/data';
+import { getServices } from '@features/services/data';
 import type { Service } from '@features/services/types';
 import CompanyQuotePlaceholder from '@features/testimonials/CompanyQuotePlaceholder.astro';
 import Button from '@shared/components/Button.astro';
@@ -11,11 +11,12 @@ import LeafCardGrid from '@shared/components/LeafCardGrid.astro';
 import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import PageHero from '@shared/components/PageHero.astro';
 import Section from '@shared/components/Section.astro';
-import { routes } from '@shared/config/routes';
+import { getRoutes, servicePath } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
 
 export function getStaticPaths() {
-  return services.map((service) => ({ params: { service: service.slug }, props: { service } }));
+  return getServices('cs').map((service) => ({ params: { service: servicePath(service.slug, 'cs') }, props: { service } }));
 }
 
 interface Props {
@@ -24,34 +25,51 @@ interface Props {
 
 const { service } = Astro.props;
 const { hero, situations, intro, topics, formats } = service;
-const otherServices = services.filter(({ slug }) => slug !== service.slug);
+
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const otherServices = getServices(locale).filter(({ slug }) => slug !== service.slug);
+const t = {
+  cs: {
+    cta: 'Domluvit úvodní konzultaci zdarma',
+    situations: 'Poznáváte se?',
+    prompt: 'Citace klienta k této službě, 2–3 věty o tom, co se změnilo',
+    otherServices: 'Další služby pro firmy',
+  },
+  en: {
+    cta: 'Book a free initial consultation',
+    situations: 'Does this sound familiar?',
+    prompt: 'Client quote about this service, 2–3 sentences about what changed',
+    otherServices: 'Other services for companies',
+  },
+}[locale];
 ---
 
 <BaseLayout title={service.name} description={hero.lead} headerTone="forest">
   <PageHero tone="forest" title={hero.title} lead={hero.lead}>
-    <Button href={routes.contact}>Domluvit úvodní konzultaci zdarma</Button>
+    <Button href={routes.contact}>{t.cta}</Button>
     <LeafPhoto
       slot="visual"
-      image={hero.photo}
+      image={service.photo}
       alt="Katka Bíliková"
       heightRatio={4.7}
-      focus={hero.photoFocus}
+      focus={service.photoFocus}
       accent="lime"
       priority
     />
   </PageHero>
   <Section tone="mist">
-    <h2>Poznáváte se?</h2>
+    <h2>{t.situations}</h2>
     <LeafCardGrid items={situations} />
   </Section>
   <ServiceIntro intro={intro} topics={topics} />
   <ServiceFormats {...formats} />
   <Section spaceAfter="tight">
-    <CompanyQuotePlaceholder prompt="Citace klienta k této službě, 2–3 věty o tom, co se změnilo" />
+    <CompanyQuotePlaceholder prompt={t.prompt} />
   </Section>
   <ConsultationPanel />
   <Section tone="mist">
-    <h2>Další služby pro firmy</h2>
+    <h2>{t.otherServices}</h2>
     <ServiceCards items={otherServices} compact />
   </Section>
 </BaseLayout>

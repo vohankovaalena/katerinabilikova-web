@@ -7,21 +7,37 @@ import ServiceCards from '@features/services/ServiceCards.astro';
 import ConsultationPanel from '@shared/components/ConsultationPanel.astro';
 import CooperationSteps from '@shared/components/CooperationSteps.astro';
 import Section from '@shared/components/Section.astro';
+import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+
+const t = {
+  cs: {
+    title: 'Pro firmy',
+    description: 'Pomáhám majitelům, HR i vedoucím lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost. Úvodní firemní konzultace je zdarma.',
+    services: 'S čím vaší firmě pomohu',
+    steps: 'Jak bude naše spolupráce vypadat?',
+  },
+  en: {
+    title: 'For companies',
+    description: 'I help owners, HR and managers work better with people, develop teams and hand over responsibility. The initial consultation for companies is free.',
+    services: 'How I can help your company',
+    steps: 'What will working together look like?',
+  },
+}[toLocale(Astro.currentLocale)];
 ---
 
 <BaseLayout
-  title="Pro firmy"
-  description="Pomáhám majitelům, HR i vedoucím lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost. Úvodní firemní konzultace je zdarma."
+  title={t.title}
+  description={t.description}
   headerTone="mint"
 >
   <Hero />
   <Audience />
   <Section tone="mist">
-    <h2>S čím vaší firmě pomohu</h2>
+    <h2>{t.services}</h2>
     <ServiceCards />
   </Section>
-  <CooperationSteps title="Jak bude naše spolupráce vypadat?" />
+  <CooperationSteps title={t.steps} />
   <Yoga />
   <Faq />
   <ConsultationPanel />

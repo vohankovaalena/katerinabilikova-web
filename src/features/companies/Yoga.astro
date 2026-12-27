@@ -1,29 +1,51 @@
 ---
-import photo from '@assets/photos/floor-talking.jpg';
+import photo from '@assets/photos/yoga.jpg';
 import Button from '@shared/components/Button.astro';
 import Leaf from '@shared/components/Leaf.astro';
 import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import Section from '@shared/components/Section.astro';
-import { routes } from '@shared/config/routes';
+import { getRoutes } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
 import { yogaOffers } from './data';
+
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const t = {
+  cs: {
+    title: 'Firemní jóga a wellbeing',
+    lead: 'Nabízím firmám lekce jógy a pohybové aktivity, které pomáhají uvolnit tělo, zklidnit mysl a na chvíli vystoupit z každodenního pracovního tempa. Nemusíte mít žádné předchozí zkušenosti ani zvláštní fyzickou kondici.',
+    cta: 'Zeptat se na jógu',
+    alt: 'Jógová pozice v nízkém výpadu před nástěnnou malbou mandaly',
+  },
+  en: {
+    title: 'Corporate yoga and wellbeing',
+    lead: 'I offer companies yoga classes and movement activities that help people release tension, calm the mind and step out of the daily pace of work for a while. No previous experience or particular level of fitness is needed.',
+    cta: 'Ask about yoga',
+    alt: 'Yoga low lunge in front of a mandala wall painting',
+  },
+}[locale];
 ---
 
 <Section tone="mint">
   <div class="split">
     <div class="stack">
-      <h2>Firemní jóga a wellbeing</h2>
-      <p class="lead">
-        Nabízím firmám lekce jógy a pohybové aktivity, které pomáhají uvolnit tělo, zklidnit mysl a na chvíli vystoupit
-        z každodenního pracovního tempa. Nemusíte mít žádné předchozí zkušenosti ani zvláštní fyzickou kondici.
-      </p>
+      <h2>{t.title}</h2>
+      <p class="lead">{t.lead}</p>
       <ul>
-        {yogaOffers.map((offer) => (
+        {yogaOffers[locale].map((offer) => (
           <li><Leaf tone="leaf" />{offer}</li>
         ))}
       </ul>
-      <Button href={routes.contact}>Zeptat se na jógu</Button>
+      <Button href={routes.contact}>{t.cta}</Button>
     </div>
-    <LeafPhoto image={photo} alt="Katka Bíliková sedí bosá na podlaze" focus="52% 60%" accent="berry" maxWidth="26.875rem" />
+    <LeafPhoto
+      image={photo}
+      alt={t.alt}
+      heightRatio={2.7}
+      focus="50% 100%"
+      accent="berry"
+      maxWidth="35rem"
+    />
   </div>
 </Section>
 

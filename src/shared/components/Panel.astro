@@ -1,11 +1,13 @@
 ---
-import LeafBranch from '@shared/components/LeafBranch.astro';
+/** Zelený panel s výzvou. Fotka vpravo (na mobilu dole) přechází do barvy panelu, aby text zůstal čitelný. */
+import photo from '@assets/photos/laptop.jpg';
 import Section from '@shared/components/Section.astro';
+import { Image } from 'astro:assets';
 ---
 
 <Section>
   <div class="panel" data-tone="forest">
-    <div class="branch"><LeafBranch watermark /></div>
+    <Image class="photo" src={photo} alt="" widths={[480, 760, 1100]} sizes="(width <= 60rem) 95vw, 36rem" />
     <div class="body stack">
       <slot />
     </div>
@@ -20,20 +22,42 @@ import Section from '@shared/components/Section.astro';
     border-radius: var(--radius-panel);
   }
 
-  .branch {
+  .photo {
     position: absolute;
-    right: -4.375rem;
-    bottom: -3.75rem;
-    width: 33.75rem;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 35%) 25%, black 55%);
   }
 
   .body {
     position: relative;
+    max-width: 60%;
   }
 
   @media (width <= 60rem) {
-    .branch {
-      display: none;
+    .panel {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 0;
+    }
+
+    .body {
+      max-width: none;
+    }
+
+    .photo {
+      position: static;
+      order: 1;
+      align-self: center;
+      width: calc(100% + 2 * clamp(1.625rem, 5.6vw, 5rem));
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-position: 50% 30%;
+      mask-image: linear-gradient(to bottom, transparent, black 22%);
     }
   }
 </style>

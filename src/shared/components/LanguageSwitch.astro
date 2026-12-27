@@ -1,0 +1,64 @@
+---
+import { findTranslations, getRoutes } from '@shared/config/routes';
+import { toLocale, type Locale } from '@shared/i18n/locale';
+
+const locale = toLocale(Astro.currentLocale);
+const translations = findTranslations(Astro.url.pathname);
+
+const languages: readonly { code: Locale; label: string; name: string }[] = [
+  { code: 'cs', label: 'CZ', name: 'Čeština' },
+  { code: 'en', label: 'ENG', name: 'English' },
+];
+---
+
+<ul aria-label={locale === 'cs' ? 'Jazyk' : 'Language'}>
+  {languages.map(({ code, label, name }) => (
+    <li>
+      <a
+        href={translations?.[code] ?? getRoutes(code).home}
+        hreflang={code}
+        lang={code}
+        aria-label={`${label} – ${name}`}
+        aria-current={code === locale ? 'true' : undefined}
+      >
+        {label}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex: none;
+    border: 2px solid var(--tone-heading);
+    border-radius: var(--radius-field);
+    overflow: hidden;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: 0.75rem;
+    color: var(--tone-heading);
+    font-size: var(--text-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  a[aria-current] {
+    background: var(--tone-heading);
+    color: var(--tone-surface);
+  }
+
+  a:focus-visible {
+    outline-offset: -5px;
+    box-shadow: none;
+  }
+</style>

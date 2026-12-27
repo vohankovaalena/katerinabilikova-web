@@ -3,9 +3,11 @@
 interface Props {
   grown?: number;
   watermark?: boolean;
+  /** Po načtení stránky vyroste list po listu. */
+  growing?: boolean;
 }
 
-const { grown = 4, watermark = false } = Astro.props;
+const { grown = 4, watermark = false, growing = false } = Astro.props;
 
 const leafPairs = [
   { lower: 'M549 641L514 711C488 763 424 785 372 759L240 694L274 624C300 572 364 550 417 576Z', upper: 'M333 560L319 498C308 451 338 404 385 393L503 367L517 429C527 476 498 523 451 534Z' },
@@ -15,11 +17,11 @@ const leafPairs = [
 ];
 ---
 
-<svg class:list={{ watermark }} aria-hidden="true" viewBox="235 50 1067 722">
+<svg class:list={{ watermark, growing }} aria-hidden="true" viewBox="235 50 1067 722">
   {leafPairs.map(({ lower, upper }, index) => (
     <g class:list={{ dormant: index >= grown }}>
-      <path class="lower" d={lower} />
-      <path class="upper" d={upper} />
+      <path class="lower" style={{ '--order': 2 * index }} d={lower} />
+      <path class="upper" style={{ '--order': 2 * index + 1 }} d={upper} />
     </g>
   ))}
 </svg>
@@ -45,5 +47,28 @@ const leafPairs = [
 
   .watermark path {
     fill: var(--color-forest-soft);
+  }
+
+  /* Každý list roste ze své špičky u stonku. */
+  .growing path {
+    transform-box: fill-box;
+    transform-origin: 0% 64%;
+  }
+
+  .growing .upper {
+    transform-origin: 12% 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .growing path {
+      animation: leaf-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--order) * 0.16s) backwards;
+    }
+  }
+
+  @keyframes leaf-grow {
+    from {
+      opacity: 0;
+      scale: 0.2;
+    }
   }
 </style>

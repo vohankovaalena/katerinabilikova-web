@@ -4,21 +4,49 @@ import Button from '@shared/components/Button.astro';
 import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import Section from '@shared/components/Section.astro';
 import { contact, site } from '@shared/config/site';
+import { toLocale } from '@shared/i18n/locale';
+
+const t = {
+  cs: {
+    title: 'Raději si rovnou vyberete termín?',
+    lead: 'Úvodní konzultaci si můžete rezervovat přímo v kalendáři.',
+    cta: 'Otevřít kalendář',
+    noCalendar: '[Odkaz na kalendář]',
+    billing: 'Fakturační údaje',
+    fullName: '[celé jméno dle rejstříku]',
+    address: '[adresa sídla]',
+    companyId: 'IČ',
+    missing: '[doplnit]',
+    alt: 'Katka Bíliková sedí v křesle',
+  },
+  en: {
+    title: 'Would you rather pick a time straight away?',
+    lead: 'You can book your initial consultation directly in the calendar.',
+    cta: 'Open the calendar',
+    noCalendar: '[Calendar link]',
+    billing: 'Billing details',
+    fullName: '[full registered name]',
+    address: '[registered address]',
+    companyId: 'Company ID (IČ)',
+    missing: '[to be added]',
+    alt: 'Katka Bíliková sitting in an armchair',
+  },
+}[toLocale(Astro.currentLocale)];
 ---
 
 <Section tone="mint">
   <div class="split">
-    <LeafPhoto image={photo} alt="Katka Bíliková sedí v křesle" focus="70% 24%" accent="berry" maxWidth="26.25rem" />
+    <LeafPhoto image={photo} alt={t.alt} focus="70% 24%" accent="berry" maxWidth="26.25rem" />
     <div class="stack">
-      <h2>Raději si rovnou vyberete termín?</h2>
-      <p class="lead">Úvodní konzultaci si můžete rezervovat přímo v kalendáři.</p>
-      {contact.calendarUrl ? <Button href={contact.calendarUrl}>Otevřít kalendář</Button> : <p>[Odkaz na kalendář]</p>}
+      <h2>{t.title}</h2>
+      <p class="lead">{t.lead}</p>
+      {contact.calendarUrl ? <Button href={contact.calendarUrl}>{t.cta}</Button> : <p>{t.noCalendar}</p>}
       <div class="billing">
-        <h3>Fakturační údaje</h3>
+        <h3>{t.billing}</h3>
         <address>
-          {contact.registeredName ?? `${site.name} [celé jméno dle rejstříku]`}<br />
-          {contact.registeredAddress ?? '[adresa sídla]'}<br />
-          IČ {contact.companyId ?? '[doplnit]'}
+          {contact.registeredName ?? `${site.name} ${t.fullName}`}<br />
+          {contact.registeredAddress ?? t.address}<br />
+          {t.companyId} {contact.companyId ?? t.missing}
         </address>
       </div>
     </div>

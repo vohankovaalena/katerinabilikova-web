@@ -1,17 +1,20 @@
 ---
 import Leaf from '@shared/components/Leaf.astro';
 import Section from '@shared/components/Section.astro';
+import { toLocale } from '@shared/i18n/locale';
 import { faq } from './data';
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <Section spaceAfter="tight">
   <div class="split split--top">
-    <h2>Časté otázky</h2>
+    <h2>{locale === 'cs' ? 'Časté otázky' : 'Frequently asked questions'}</h2>
     <div>
-      {faq.map(({ question, answer }, index) => (
+      {faq[locale].map(({ question, answer }, index) => (
         <details open={index === 0}>
           <summary>{question}<Leaf tone="berry" /></summary>
-          <p>{answer}</p>
+          <div class="answer"><p>{answer}</p></div>
         </details>
       ))}
     </div>
@@ -45,7 +48,33 @@ import { faq } from './data';
     display: none;
   }
 
+  /* Odpověď se rozbalí na výšku řádku mřížky. Starší prohlížeče ji zobrazí hned. */
+  details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .answer {
+    min-height: 0;
+    overflow: hidden;
+  }
+
   p {
     padding-block: 0.375rem 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      transition:
+        grid-template-rows 0.4s ease,
+        opacity 0.4s ease,
+        content-visibility 0.4s allow-discrete;
+    }
   }
 </style>

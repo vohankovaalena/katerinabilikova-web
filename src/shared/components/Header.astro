@@ -1,8 +1,10 @@
 ---
 import Button from '@shared/components/Button.astro';
+import LanguageSwitch from '@shared/components/LanguageSwitch.astro';
 import Logo from '@shared/components/Logo.astro';
-import { mainNavigation, routes } from '@shared/config/routes';
+import { getMainNavigation, getRoutes } from '@shared/config/routes';
 import { site } from '@shared/config/site';
+import { toLocale } from '@shared/i18n/locale';
 
 interface Props {
   tone: 'forest' | 'mint';
@@ -10,9 +12,17 @@ interface Props {
 
 const { tone } = Astro.props;
 
-const navigation = mainNavigation.map((item) => ({
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const t = {
+  cs: { menu: 'Hlavní menu', cta: 'Domluvit konzultaci' },
+  en: { menu: 'Main menu', cta: 'Book a consultation' },
+}[locale];
+
+const navigation = getMainNavigation(locale).map((item) => ({
   ...item,
-  isCurrent: Astro.url.pathname.startsWith(item.href),
+  // Adresou úvodu začínají všechny stránky, proto se porovnává celá.
+  isCurrent: item.href === routes.home ? Astro.url.pathname === item.href : Astro.url.pathname.startsWith(item.href),
 }));
 ---
 
@@ -22,19 +32,21 @@ const navigation = mainNavigation.map((item) => ({
       <Logo height="2.625rem" />
       {site.name}
     </a>
-    <nav class="wide" aria-label="Hlavní menu">
+    <nav class="wide" aria-label={t.menu}>
       {navigation.map(({ label, href, isCurrent }) => (
         <a class="link" href={href} aria-current={isCurrent ? 'true' : undefined}>{label}</a>
       ))}
-      <Button href={routes.contact}>Domluvit konzultaci</Button>
+      <Button href={routes.contact}>{t.cta}</Button>
     </nav>
+    <div class="language"><LanguageSwitch /></div>
     <details class="narrow">
       <summary>Menu</summary>
-      <nav aria-label="Hlavní menu" data-tone="white">
+      <nav aria-label={t.menu} data-tone="white">
         {navigation.map(({ label, href, isCurrent }) => (
           <a class="link" href={href} aria-current={isCurrent ? 'true' : undefined}>{label}</a>
         ))}
-        <Button href={routes.contact}>Domluvit konzultaci</Button>
+        <Button href={routes.contact}>{t.cta}</Button>
+        <div class="menu-language"><LanguageSwitch /></div>
       </nav>
     </details>
   </div>
@@ -54,7 +66,6 @@ const navigation = mainNavigation.map((item) => ({
   .bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 1.5rem;
     max-width: var(--content-width);
     margin-inline: auto;
@@ -64,6 +75,7 @@ const navigation = mainNavigation.map((item) => ({
     display: flex;
     align-items: center;
     gap: 0.875rem;
+    margin-right: auto;
     color: var(--tone-heading);
     font-family: var(--font-heading);
     font-size: 1.4375rem;
@@ -90,7 +102,8 @@ const navigation = mainNavigation.map((item) => ({
   .wide {
     display: flex;
     align-items: center;
-    gap: 1.875rem;
+    gap: 1.25rem;
+    white-space: nowrap;
   }
 
   .narrow {
@@ -132,12 +145,28 @@ const navigation = mainNavigation.map((item) => ({
     margin-bottom: 0.875rem;
   }
 
-  @media (width <= 68.75rem) {
+  .menu-language {
+    display: none;
+    margin-top: 1.25rem;
+  }
+
+  @media (width <= 79rem) {
     .wide {
       display: none;
     }
 
     .narrow {
+      display: block;
+    }
+  }
+
+  /* Na mobilu se přepínač jazyka vedle jména nevejde, je proto v menu. */
+  @media (width <= 37.5rem) {
+    .language {
+      display: none;
+    }
+
+    .menu-language {
       display: block;
     }
   }

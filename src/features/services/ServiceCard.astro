@@ -1,21 +1,21 @@
 ---
 import { serviceHref } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
 import ServiceGlyph from './ServiceGlyph.astro';
 import type { Service } from './types';
 
 interface Props {
   service: Service;
-  compact?: boolean;
 }
 
-const { service, compact = false } = Astro.props;
+const { service } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
 ---
 
-<a class:list={['card', { compact }]} href={serviceHref(service.slug)}>
+<a class="card" href={serviceHref(service.slug, locale)}>
   <div class="glyph"><ServiceGlyph slug={service.slug} /></div>
   <h3>{service.name}</h3>
-  {!compact && <p>{service.teaser}</p>}
-  <span class="more">Zjistit víc</span>
+  <span class="more">{locale === 'cs' ? 'Zjistit víc' : 'Find out more'}</span>
 </a>
 
 <style>
@@ -24,7 +24,7 @@ const { service, compact = false } = Astro.props;
     flex-direction: column;
     gap: 1.125rem;
     height: 100%;
-    min-height: 26.25rem;
+    min-height: 15.625rem;
     padding: 2.125rem 2rem 2.25rem;
     border-radius: var(--radius-card);
     background: var(--tone-card);
@@ -39,21 +39,7 @@ const { service, compact = false } = Astro.props;
 
   .glyph {
     flex: none;
-    width: 7.25rem;
-    margin-bottom: 0.875rem;
-  }
-
-  .compact {
-    min-height: 15.625rem;
-  }
-
-  .compact .glyph {
     width: 4.75rem;
-    margin-bottom: 0;
-  }
-
-  p {
-    font-size: var(--text-compact);
   }
 
   .more {
@@ -79,7 +65,7 @@ const { service, compact = false } = Astro.props;
     }
 
     .card > .glyph {
-      grid-row: 1 / 5;
+      grid-row: 1 / 4;
       grid-column: 1;
       width: 100%;
     }

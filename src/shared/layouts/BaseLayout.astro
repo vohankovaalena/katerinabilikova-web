@@ -3,8 +3,9 @@ import '@shared/styles/global.css';
 import portrait from '@assets/photos/looking-up.jpg';
 import Footer from '@shared/components/Footer.astro';
 import Header from '@shared/components/Header.astro';
-import { withBase } from '@shared/config/routes';
+import { findTranslations, withBase } from '@shared/config/routes';
 import { site } from '@shared/config/site';
+import { toLocale } from '@shared/i18n/locale';
 import { getImage } from 'astro:assets';
 import type { ComponentProps } from 'astro/types';
 
@@ -17,12 +18,19 @@ interface Props {
 
 const { title, description, headerTone, noIndex = site.isDraft } = Astro.props;
 
+const locale = toLocale(Astro.currentLocale);
+const t = {
+  cs: { ogLocale: 'cs_CZ', skipLink: 'Přeskočit na obsah' },
+  en: { ogLocale: 'en_GB', skipLink: 'Skip to content' },
+}[locale];
+
+const translations = findTranslations(Astro.url.pathname);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const shareImage = await getImage({ src: portrait, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
 ---
 
 <!doctype html>
-<html lang="cs">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,11 +38,18 @@ const shareImage = await getImage({ src: portrait, width: 1200, height: 630, fit
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
+    {translations && (
+      <>
+        <link rel="alternate" hreflang="cs" href={new URL(translations.cs, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(translations.en, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(translations.cs, Astro.site)} />
+      </>
+    )}
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <meta name="theme-color" content="#154539" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:locale" content={t.ogLocale} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -43,9 +58,9 @@ const shareImage = await getImage({ src: portrait, width: 1200, height: 630, fit
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+    <a class="skip-link" href="#content">{t.skipLink}</a>
     <Header tone={headerTone} />
-    <main id="obsah" tabindex="-1">
+    <main id="content" tabindex="-1">
       <slot />
     </main>
     <Footer />

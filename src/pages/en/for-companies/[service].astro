@@ -1,0 +1,16 @@
+---
+import { getServices } from '@features/services/data';
+import type { Service } from '@features/services/types';
+import { servicePath } from '@shared/config/routes';
+import Page from '../../pro-firmy/[service].astro';
+
+export function getStaticPaths() {
+  return getServices('en').map((service) => ({ params: { service: servicePath(service.slug, 'en') }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+---
+
+<Page service={Astro.props.service} />

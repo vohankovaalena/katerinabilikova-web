@@ -2,8 +2,26 @@
 import Button from '@shared/components/Button.astro';
 import LeafBranch from '@shared/components/LeafBranch.astro';
 import Section from '@shared/components/Section.astro';
-import { routes } from '@shared/config/routes';
+import { getRoutes } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
 import PhotoLogo from './PhotoLogo.astro';
+
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const t = {
+  cs: {
+    title: 'Lidé, kteří rostou. Firma, která nestojí jen na vás.',
+    lead: 'Jsem Katka Bíliková, koučka a HR partnerka pro firmy i jednotlivce. Pracuji osobně i online, česky i anglicky.',
+    cta: 'Domluvit úvodní konzultaci zdarma',
+    companies: 'Co nabízím firmám',
+  },
+  en: {
+    title: "People who grow. A company that doesn't rest on you alone.",
+    lead: "I'm Katka Bíliková, a coach and HR partner for companies and individuals. I work in person and online, in Czech and English.",
+    cta: 'Book a free initial consultation',
+    companies: 'What I offer companies',
+  },
+}[locale];
 ---
 
 <div class="hero">
@@ -11,13 +29,11 @@ import PhotoLogo from './PhotoLogo.astro';
     <div class="branch" slot="decoration"><LeafBranch watermark /></div>
     <div class="split">
       <div class="text stack">
-        <h1>Lidé, kteří rostou, a firma, která nestojí jen na vás</h1>
-        <p class="lead">
-          Jsem Katka Bíliková, koučka a HR partnerka pro firmy i jednotlivce. Pracuji osobně i online, česky i anglicky.
-        </p>
+        <h1>{t.title}</h1>
+        <p class="lead">{t.lead}</p>
         <div class="actions">
-          <Button href={routes.contact}>Domluvit úvodní konzultaci zdarma</Button>
-          <Button href={routes.companies} variant="outline">Co nabízím firmám</Button>
+          <Button href={routes.contact}>{t.cta}</Button>
+          <Button href={routes.companies} variant="outline">{t.companies}</Button>
         </div>
       </div>
       <PhotoLogo />

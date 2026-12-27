@@ -1,4 +1,5 @@
 ---
+import { toLocale } from '@shared/i18n/locale';
 import TestimonialCard from './TestimonialCard.astro';
 import { individualTestimonials } from './data';
 
@@ -7,11 +8,12 @@ interface Props {
   full?: boolean;
 }
 
-const { limit = individualTestimonials.length, full = false } = Astro.props;
+const { limit, full = false } = Astro.props;
+const testimonials = individualTestimonials[toLocale(Astro.currentLocale)].slice(0, limit);
 ---
 
 <ul class="auto-grid section-body">
-  {individualTestimonials.slice(0, limit).map((testimonial) => (
+  {testimonials.map((testimonial) => (
     <li><TestimonialCard testimonial={testimonial} full={full} /></li>
   ))}
 </ul>

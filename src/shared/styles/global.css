@@ -159,6 +159,26 @@ p {
     var(--leaf-radius-y);
 }
 
+/* Listy ve skupině se lehce sjedou k sobě, jakmile je vidět (gather-leaves.ts).
+   Směr, náklon a zpoždění si určuje každý list sám. */
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .leaf-group > .leaf-shape {
+    animation: leaf-gather var(--gather-time, 0.9s) cubic-bezier(0.22, 1, 0.36, 1) var(--gather-delay, 0s) backwards
+      paused;
+  }
+
+  .leaf-group.is-gathered > .leaf-shape {
+    animation-play-state: running;
+  }
+}
+
+@keyframes leaf-gather {
+  from {
+    translate: var(--gather-from);
+    rotate: var(--gather-tilt, 0deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,5 +1,6 @@
 ---
 /** Místo pro referenci od firmy. Nahraďte, jakmile Katka dodá první citace firemních klientů. */
+import { toLocale } from '@shared/i18n/locale';
 import QuoteMark from './QuoteMark.astro';
 
 interface Props {
@@ -7,12 +8,13 @@ interface Props {
 }
 
 const { prompt } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <figure>
   <QuoteMark />
   <blockquote>[{prompt}]</blockquote>
-  <figcaption>[Jméno, pozice, firma]</figcaption>
+  <figcaption>{locale === 'cs' ? '[Jméno, pozice, firma]' : '[Name, position, company]'}</figcaption>
 </figure>
 
 <style>

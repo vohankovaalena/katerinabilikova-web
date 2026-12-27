@@ -1,19 +1,33 @@
 ---
 import Section from '@shared/components/Section.astro';
+import { toLocale } from '@shared/i18n/locale';
 import { approaches } from './data';
+
+const locale = toLocale(Astro.currentLocale);
+
+const t = {
+  cs: {
+    title: 'Koučink, nebo kariérní poradenství?',
+    note: 'Oba přístupy můžeme podle vašich potřeb kombinovat.',
+  },
+  en: {
+    title: 'Coaching or career counselling?',
+    note: 'We can combine both approaches to suit your needs.',
+  },
+}[locale];
 ---
 
 <Section tone="forest">
-  <h2>Koučink, nebo kariérní poradenství?</h2>
+  <h2>{t.title}</h2>
   <ul class="auto-grid section-body">
-    {approaches.map(({ title, text }) => (
+    {approaches[locale].map(({ title, text }) => (
       <li data-tone="mint">
         <h3>{title}</h3>
         <p>{text}</p>
       </li>
     ))}
   </ul>
-  <p class="lead">Oba přístupy můžeme podle vašich potřeb kombinovat.</p>
+  <p class="lead">{t.note}</p>
 </Section>
 
 <style>

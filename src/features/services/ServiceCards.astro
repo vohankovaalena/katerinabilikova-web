@@ -1,19 +1,22 @@
 ---
+import { toLocale } from '@shared/i18n/locale';
 import ServiceCard from './ServiceCard.astro';
-import { services } from './data';
+import ServicePhotoCard from './ServicePhotoCard.astro';
+import { getServices } from './data';
 import type { Service } from './types';
 
 interface Props {
   items?: readonly Service[];
+  /** Menší karty bez fotek a popisu. */
   compact?: boolean;
 }
 
-const { items = services, compact = false } = Astro.props;
+const { items = getServices(toLocale(Astro.currentLocale)), compact = false } = Astro.props;
 ---
 
 <ul class="auto-grid section-body">
   {items.map((service) => (
-    <li><ServiceCard service={service} compact={compact} /></li>
+    <li>{compact ? <ServiceCard service={service} /> : <ServicePhotoCard service={service} />}</li>
   ))}
 </ul>
 

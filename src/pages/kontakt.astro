@@ -1,12 +1,24 @@
 ---
 import Booking from '@features/contact/Booking.astro';
 import Hero from '@features/contact/Hero.astro';
+import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+
+const t = {
+  cs: {
+    title: 'Kontakt',
+    description: 'Ozvěte se mi s tím, co aktuálně řešíte. Úvodní firemní konzultace je zdarma, osobně i online, česky i anglicky.',
+  },
+  en: {
+    title: 'Contact',
+    description: 'Tell me what you are dealing with right now. The initial consultation for companies is free, in person or online, in Czech or English.',
+  },
+}[toLocale(Astro.currentLocale)];
 ---
 
 <BaseLayout
-  title="Kontakt"
-  description="Ozvěte se mi s tím, co aktuálně řešíte. Úvodní firemní konzultace je zdarma, osobně i online, česky i anglicky."
+  title={t.title}
+  description={t.description}
   headerTone="forest"
 >
   <Hero />

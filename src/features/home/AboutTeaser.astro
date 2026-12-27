@@ -1,32 +1,37 @@
 ---
-import cutout from '@assets/photos/cutout-vest.webp';
+import photo from '@assets/photos/workshops.jpg';
 import ArrowLink from '@shared/components/ArrowLink.astro';
-import CutoutPhoto from '@shared/components/CutoutPhoto.astro';
+import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import Section from '@shared/components/Section.astro';
-import { routes } from '@shared/config/routes';
+import { getRoutes } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
+
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const t = {
+  cs: {
+    title: 'Pomohu vám rozsvítit žárovku',
+    text: 'Věřím v lidi, jejich vnitřní sílu a schopnost nacházet vlastní řešení i v situacích, které se zpočátku zdají složité. Nečekejte ode mě hotová řešení. Budu ale stát ve vašem rohu a v pravou chvíli vám nabídnu i upřímný pohled.',
+    more: 'Více o mně',
+    alt: 'Katka Bíliková v pletené vestě se vzorem listů',
+  },
+  en: {
+    title: 'I help you find your lightbulb moment',
+    text: "I believe in people, their inner strength and their ability to find their own solutions, even in situations that seem complicated at first. Don't expect ready-made answers from me. But I will be in your corner, and when the time is right, I will give you an honest view too.",
+    more: 'More about me',
+    alt: 'Katka Bíliková in a knitted cardigan with a leaf pattern',
+  },
+}[locale];
 ---
 
-<Section tone="forest" spaceAfter="none">
+<Section tone="forest">
   <div class="split">
     <div class="stack">
-      <h2>Pomohu vám rozsvítit žárovku</h2>
-      <p>
-        Věřím v lidi, jejich vnitřní sílu a schopnost nacházet vlastní řešení i v situacích, které se zpočátku zdají
-        složité. Nečekejte ode mě hotová řešení. Budu ale stát ve vašem rohu a v pravou chvíli vám nabídnu i upřímný
-        pohled.
-      </p>
-      <ArrowLink href={routes.about}>Více o mně</ArrowLink>
+      <h2>{t.title}</h2>
+      <p>{t.text}</p>
+      <ArrowLink href={routes.about}>{t.more}</ArrowLink>
     </div>
-    <CutoutPhoto
-      image={cutout}
-      alt="Katka Bíliková v pletené vestě se vzorem listů"
-      backdrop="leaf"
-      frame={{ width: 500, height: 600 }}
-      backdropShare={0.74}
-      personWidth="71%"
-      personRight="6%"
-      maxWidth="29.375rem"
-    />
+    <LeafPhoto image={photo} alt={t.alt} focus="70% 30%" accent="lime" />
   </div>
 </Section>
 

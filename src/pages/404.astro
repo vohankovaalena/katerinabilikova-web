@@ -1,7 +1,7 @@
 ---
 import Button from '@shared/components/Button.astro';
 import Section from '@shared/components/Section.astro';
-import { routes } from '@shared/config/routes';
+import { getRoutes } from '@shared/config/routes';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
 ---
 
@@ -10,7 +10,14 @@ import BaseLayout from '@shared/layouts/BaseLayout.astro';
     <div class="stack">
       <h1>Tahle stránka tu není</h1>
       <p class="lead">Možná se přestěhovala, nebo je v adrese překlep.</p>
-      <Button href={routes.home}>Zpět na úvod</Button>
+      <Button href={getRoutes('cs').home}>Zpět na úvod</Button>
+      <p lang="en">This page does not exist. <a href={getRoutes('en').home}>Go to the English homepage</a>.</p>
     </div>
   </Section>
 </BaseLayout>
+
+<style>
+  a {
+    color: inherit;
+  }
+</style>

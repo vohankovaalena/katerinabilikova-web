@@ -1,15 +1,18 @@
 ---
 import LeafBranch from '@shared/components/LeafBranch.astro';
 import Section from '@shared/components/Section.astro';
+import { toLocale } from '@shared/i18n/locale';
 import { caseStory } from './data';
 
 const GROWTH = [1, 2, 4] as const;
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <Section spaceAfter="tight">
-  <h2>Příběh jedné spolupráce</h2>
+  <h2>{locale === 'cs' ? 'Příběh jedné spolupráce' : 'The story of one collaboration'}</h2>
   <ol class="auto-grid section-body">
-    {caseStory.map(({ title, text }, index) => (
+    {caseStory[locale].map(({ title, text }, index) => (
       <li class="stack">
         <div class="branch"><LeafBranch grown={GROWTH[index]} /></div>
         <h3>{title}</h3>

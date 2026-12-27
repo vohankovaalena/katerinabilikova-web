@@ -5,12 +5,24 @@ import Motivation from '@features/about/Motivation.astro';
 import Personal from '@features/about/Personal.astro';
 import Principles from '@features/about/Principles.astro';
 import Qualifications from '@features/about/Qualifications.astro';
+import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+
+const t = {
+  cs: {
+    title: 'O mně',
+    description: 'Jsem koučka, HR partnerka a lektorka jógy. Mám akreditovaný výcvik EMCC a více než 150 individuálních koučovacích sezení.',
+  },
+  en: {
+    title: 'About me',
+    description: 'I am a coach, HR partner and yoga teacher with EMCC-accredited training and more than 150 individual coaching sessions.',
+  },
+}[toLocale(Astro.currentLocale)];
 ---
 
 <BaseLayout
-  title="O mně"
-  description="Jsem koučka, HR partnerka a lektorka jógy. Mám akreditovaný výcvik EMCC a více než 150 individuálních koučovacích sezení."
+  title={t.title}
+  description={t.description}
   headerTone="forest"
 >
   <Hero />

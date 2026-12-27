@@ -2,13 +2,29 @@
 import Button from '@shared/components/Button.astro';
 import ContactFacts from '@shared/components/ContactFacts.astro';
 import Panel from '@shared/components/Panel.astro';
-import { routes } from '@shared/config/routes';
+import { getRoutes } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
+
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const t = {
+  cs: {
+    title: 'Úvodní firemní konzultace zdarma',
+    text: 'Ozvěte se mi s tím, co aktuálně řešíte. Společně probereme vaše potřeby a očekávání.',
+    cta: 'Domluvit úvodní konzultaci zdarma',
+  },
+  en: {
+    title: 'Free initial consultation for companies',
+    text: 'Tell me what you are dealing with right now. Together we will go through your needs and expectations.',
+    cta: 'Book a free initial consultation',
+  },
+}[locale];
 ---
 
 <Panel>
-  <h2>Úvodní firemní konzultace zdarma</h2>
-  <p>Ozvěte se mi s tím, co aktuálně řešíte. Společně probereme vaše potřeby a očekávání.</p>
-  <Button href={routes.contact}>Domluvit úvodní konzultaci zdarma</Button>
+  <h2>{t.title}</h2>
+  <p>{t.text}</p>
+  <Button href={routes.contact}>{t.cta}</Button>
   <ContactFacts />
 </Panel>
 

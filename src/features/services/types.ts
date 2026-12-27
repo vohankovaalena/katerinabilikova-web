@@ -6,15 +6,19 @@ interface TitledText {
   text: string;
 }
 
-export interface Service {
-  slug: ServiceSlug;
+export interface ServicePhoto {
+  photo: ImageMetadata;
+  photoFocus: string;
+  cardPhoto: ImageMetadata;
+}
+
+/** Texty služby v jednom jazyce. */
+export interface ServiceContent {
   name: string;
   teaser: string;
   hero: {
     title: string;
     lead: string;
-    photo: ImageMetadata;
-    photoFocus: string;
   };
   situations: readonly TitledText[];
   intro: {
@@ -28,4 +32,8 @@ export interface Service {
     items: readonly { title: string; text?: string }[];
     note?: string;
   };
+}
+
+export interface Service extends ServiceContent, ServicePhoto {
+  slug: ServiceSlug;
 }

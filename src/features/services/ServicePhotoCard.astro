@@ -1,0 +1,237 @@
+---
+/** Karta služby s fotkou v jemném zeleném tónu. Popis se odkryje po najetí myší nebo rozkliknutí. */
+import { serviceHref } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
+import { Image } from 'astro:assets';
+import type { Service } from './types';
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const more = locale === 'cs' ? 'Zjistit víc' : 'Find out more';
+---
+
+<article class="card" data-tone="mint">
+  <div class="photo">
+    <Image
+      src={service.cardPhoto}
+      alt=""
+      widths={[360, 560, 800, 1080]}
+      sizes="(width <= 37.5rem) 90vw, (width <= 76rem) 45vw, 20rem"
+    />
+  </div>
+  <details name="services">
+    <summary>
+      <span class="toggle leaf-shape" aria-hidden="true"></span>
+      <h3>{service.name}</h3>
+    </summary>
+    <div class="description">
+      <div>
+        <p>{service.teaser}</p>
+        <a href={serviceHref(service.slug, locale)} aria-label={`${more}: ${service.name}`}>{more}</a>
+      </div>
+    </div>
+  </details>
+</article>
+
+<style>
+  .card {
+    --wash: color-mix(in srgb, var(--color-leaf) 45%, var(--color-mint));
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    min-height: 28rem;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(0.9) brightness(1.15);
+  }
+
+  .photo::before,
+  .photo::after,
+  .card::before,
+  .card::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  /* Jemný zelený nádech: obarví světlá místa a zesvětlí stíny, teplé barvy nechá prosvítat. */
+  .photo::before {
+    z-index: 1;
+    background: var(--color-leaf);
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+  }
+
+  .photo::after {
+    background: var(--color-leaf);
+    opacity: 0.16;
+  }
+
+  .card::before,
+  .card::after {
+    z-index: 1;
+  }
+
+  /* Podklad pod nadpisem */
+  .card::before {
+    background: linear-gradient(to top, var(--wash) 24%, transparent 62%);
+  }
+
+  /* Závoj, který po odkrytí popisu schová většinu fotky */
+  .card::after {
+    background: var(--wash);
+    opacity: 0;
+  }
+
+  details {
+    position: relative;
+    z-index: 2;
+    padding: 2rem 1.75rem 2.25rem;
+  }
+
+  summary {
+    display: grid;
+    justify-items: start;
+    gap: 1.125rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Rozkliknout jde celá karta, nejen nadpis. */
+  summary::after {
+    position: absolute;
+    inset: -100vh 0 0;
+    content: '';
+  }
+
+  summary:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .card:has(summary:focus-visible) {
+    outline: 3px solid var(--color-berry);
+    outline-offset: 3px;
+  }
+
+  .toggle {
+    --leaf-w: 1;
+    --leaf-h: 1;
+    --stroke: linear-gradient(var(--color-forest) 0 0);
+
+    width: 2.5rem;
+    background:
+      var(--stroke) center / 1rem 2px no-repeat,
+      var(--stroke) center / 2px 1rem no-repeat,
+      var(--color-lime);
+  }
+
+  /* Popis se rozbalí na výšku řádku mřížky. Starší prohlížeče ho zobrazí po rozkliknutí hned. */
+  details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  .description {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .description > div {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding-top: 1rem;
+  }
+
+  p {
+    color: var(--color-forest);
+    font-size: var(--text-compact);
+  }
+
+  a {
+    position: relative;
+    z-index: 1;
+    color: var(--color-forest);
+    font-size: var(--text-compact);
+    font-weight: 600;
+    text-decoration: underline 2px var(--color-berry);
+    text-underline-offset: 6px;
+  }
+
+  .card:has(details[open])::after {
+    opacity: 0.9;
+  }
+
+  details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  details[open] .toggle {
+    transform: rotate(45deg);
+  }
+
+  /* Myší stačí najet, na dotykové obrazovce se karta rozklikne. */
+  @media (hover: hover) {
+    .card:hover::after {
+      opacity: 0.9;
+    }
+
+    .card:hover details::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      content-visibility: visible;
+    }
+
+    .card:hover .toggle {
+      transform: rotate(45deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card::after,
+    .toggle {
+      transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+    }
+
+    details::details-content {
+      transition:
+        grid-template-rows 0.4s ease,
+        opacity 0.4s ease,
+        content-visibility 0.4s allow-discrete;
+    }
+  }
+
+  @media (width <= 37.5rem) {
+    .card {
+      min-height: 22rem;
+    }
+  }
+</style>

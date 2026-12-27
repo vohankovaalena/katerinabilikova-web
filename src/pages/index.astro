@@ -11,33 +11,59 @@ import ConsultationPanel from '@shared/components/ConsultationPanel.astro';
 import CooperationSteps from '@shared/components/CooperationSteps.astro';
 import LeafCardGrid from '@shared/components/LeafCardGrid.astro';
 import Section from '@shared/components/Section.astro';
-import { routes } from '@shared/config/routes';
+import { getRoutes } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const t = {
+  cs: {
+    title: 'Koučka a HR partnerka',
+    description: 'Koučink, rozvoj vedoucích a týmů, workshopy a HR partnerství pro firmy i kariérní poradenství pro jednotlivce. Příbram, Praha, Plzeň i online.',
+    situations: 'Poznáváte se?',
+    services: 'S čím vaší firmě pomohu',
+    allServices: 'Všechny služby pro firmy',
+    steps: 'Jak bude naše spolupráce vypadat?',
+    testimonials: 'Co říkají klienti',
+    allTestimonials: 'Všechny reference',
+  },
+  en: {
+    title: 'Coach and HR partner',
+    description: 'Coaching, leadership and team development, workshops and HR partnership for companies, and career counselling for individuals. Příbram, Prague, Pilsen and online.',
+    situations: 'Does this sound familiar?',
+    services: 'How I can help your company',
+    allServices: 'All services for companies',
+    steps: 'What will working together look like?',
+    testimonials: 'What clients say',
+    allTestimonials: 'All testimonials',
+  },
+}[locale];
 ---
 
 <BaseLayout
-  title="Koučka a HR partnerka"
-  description="Koučink, rozvoj vedoucích a týmů, workshopy a HR partnerství pro firmy i kariérní poradenství pro jednotlivce. Příbram, Praha, Plzeň i online."
+  title={t.title}
+  description={t.description}
   headerTone="forest"
 >
   <Hero />
   <Highlights />
   <Section>
-    <h2>Poznáváte se?</h2>
-    <LeafCardGrid items={situations} />
+    <h2>{t.situations}</h2>
+    <LeafCardGrid items={situations[locale]} />
   </Section>
   <Section tone="mist">
-    <h2>S čím vaší firmě pomohu</h2>
+    <h2>{t.services}</h2>
     <ServiceCards />
-    <p class="more"><ArrowLink href={routes.companies}>Všechny služby pro firmy</ArrowLink></p>
+    <p class="more"><ArrowLink href={routes.companies}>{t.allServices}</ArrowLink></p>
   </Section>
   <IndividualsTeaser />
-  <CooperationSteps title="Jak bude naše spolupráce vypadat?" />
+  <CooperationSteps title={t.steps} />
   <AboutTeaser />
   <Section spaceAfter="tight">
-    <h2>Co říkají klienti</h2>
+    <h2>{t.testimonials}</h2>
     <TestimonialCards limit={3} />
-    <p class="more"><ArrowLink href={routes.testimonials}>Všechny reference</ArrowLink></p>
+    <p class="more"><ArrowLink href={routes.testimonials}>{t.allTestimonials}</ArrowLink></p>
   </Section>
   <ConsultationPanel />
 </BaseLayout>

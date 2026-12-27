@@ -5,22 +5,40 @@ import Hero from '@features/testimonials/Hero.astro';
 import TestimonialCards from '@features/testimonials/TestimonialCards.astro';
 import ConsultationPanel from '@shared/components/ConsultationPanel.astro';
 import Section from '@shared/components/Section.astro';
+import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+
+const t = {
+  cs: {
+    title: 'Reference',
+    description: 'Co o spolupráci s Katkou Bílikovou říkají klienti: zkušenosti s koučinkem, kariérním poradenstvím a jógou.',
+    individuals: 'Jednotlivci',
+    companies: 'Firmy',
+    prompt: 'Citace firemního klienta, 2–3 věty o tom, co se změnilo',
+  },
+  en: {
+    title: 'Testimonials',
+    description: 'What clients say about working with Katka Bíliková: experiences with coaching, career counselling and yoga.',
+    individuals: 'Individuals',
+    companies: 'Companies',
+    prompt: 'Quote from a corporate client, 2–3 sentences about what changed',
+  },
+}[toLocale(Astro.currentLocale)];
 ---
 
 <BaseLayout
-  title="Reference"
-  description="Co o spolupráci s Katkou Bílikovou říkají klienti: zkušenosti s koučinkem, kariérním poradenstvím a jógou."
+  title={t.title}
+  description={t.description}
   headerTone="mint"
 >
   <Hero />
   <Section>
-    <h2>Jednotlivci</h2>
+    <h2>{t.individuals}</h2>
     <TestimonialCards full />
   </Section>
   <Section tone="mist">
-    <h2>Firmy</h2>
-    <CompanyQuotePlaceholder prompt="Citace firemního klienta, 2–3 věty o tom, co se změnilo" />
+    <h2>{t.companies}</h2>
+    <CompanyQuotePlaceholder prompt={t.prompt} />
   </Section>
   <CaseStory />
   <ConsultationPanel />

@@ -18,7 +18,7 @@ const { image, alt, heightRatio = 4.2, focus, accent, maxWidth = '28.75rem', pri
 ---
 
 <div
-  class="leaf-photo"
+  class="leaf-photo leaf-group"
   style={{ '--max-width': maxWidth, '--photo-h': heightRatio, '--focus': focus, '--accent': `var(--color-${accent})` }}
 >
   <span class="backdrop leaf-shape" aria-hidden="true"></span>
@@ -32,6 +32,10 @@ const { image, alt, heightRatio = 4.2, focus, accent, maxWidth = '28.75rem', pri
     priority={priority}
   />
 </div>
+
+<script>
+  import '@shared/utils/gather-leaves';
+</script>
 
 <style>
   .leaf-photo {
@@ -51,6 +55,13 @@ const { image, alt, heightRatio = 4.2, focus, accent, maxWidth = '28.75rem', pri
   }
 
   .backdrop {
+    /* U fotek na šířku se sníží s fotkou, aby nad ni nevyčníval. */
+    --leaf-h: min(4, var(--photo-h));
+
+    --gather-from: 2.5rem 2rem;
+    --gather-time: 1.1s;
+    --gather-delay: 0.12s;
+
     right: 0;
     bottom: -1.75rem;
     width: 60%;
@@ -58,6 +69,11 @@ const { image, alt, heightRatio = 4.2, focus, accent, maxWidth = '28.75rem', pri
   }
 
   .accent {
+    --gather-from: 2rem -2.5rem;
+    --gather-tilt: 24deg;
+    --gather-time: 1.2s;
+    --gather-delay: 0.25s;
+
     top: 2%;
     right: -3%;
     width: 21%;
@@ -68,6 +84,7 @@ const { image, alt, heightRatio = 4.2, focus, accent, maxWidth = '28.75rem', pri
   .photo {
     --leaf-w: 4;
     --leaf-h: var(--photo-h);
+    --gather-from: -1.75rem 0.75rem;
 
     position: relative;
     width: 100%;

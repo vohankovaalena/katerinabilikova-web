@@ -1,15 +1,18 @@
 ---
 import Leaf from '@shared/components/Leaf.astro';
 import Section from '@shared/components/Section.astro';
+import { toLocale } from '@shared/i18n/locale';
 import { listLeafTone } from '@shared/utils/leaf-tone';
 import { qualifications } from './data';
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <Section>
   <div class="split split--top">
-    <h2>Vzdělání a certifikace</h2>
+    <h2>{locale === 'cs' ? 'Vzdělání a certifikace' : 'Education and certification'}</h2>
     <ul>
-      {qualifications.map(({ title, note }, index) => (
+      {qualifications[locale].map(({ title, note }, index) => (
         <li>
           <Leaf tone={listLeafTone(index)} />
           <div>

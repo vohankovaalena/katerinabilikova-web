@@ -1,28 +1,35 @@
 ---
 import OptionalLink from '@shared/components/OptionalLink.astro';
-import { contact, site } from '@shared/config/site';
+import { contact, siteTexts } from '@shared/config/site';
+import { toLocale } from '@shared/i18n/locale';
+
+const locale = toLocale(Astro.currentLocale);
+const t = {
+  cs: { phone: 'Telefon', email: 'E-mail', area: 'Kde působím' },
+  en: { phone: 'Phone', email: 'Email', area: 'Where I work' },
+}[locale];
 ---
 
 <dl>
   <div>
-    <dt>Telefon</dt>
+    <dt>{t.phone}</dt>
     <dd>
       <OptionalLink
         href={contact.phone && `tel:${contact.phone.replaceAll(' ', '')}`}
         label={contact.phone}
-        placeholder="telefon"
+        placeholder={t.phone.toLowerCase()}
       />
     </dd>
   </div>
   <div>
-    <dt>E-mail</dt>
+    <dt>{t.email}</dt>
     <dd>
-      <OptionalLink href={contact.email && `mailto:${contact.email}`} label={contact.email} placeholder="e-mail" />
+      <OptionalLink href={contact.email && `mailto:${contact.email}`} label={contact.email} placeholder={t.email.toLowerCase()} />
     </dd>
   </div>
   <div>
-    <dt>Kde působím</dt>
-    <dd>{site.serviceArea}</dd>
+    <dt>{t.area}</dt>
+    <dd>{siteTexts[locale].serviceArea}</dd>
   </div>
 </dl>
 

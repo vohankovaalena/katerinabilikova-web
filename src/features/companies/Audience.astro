@@ -1,14 +1,17 @@
 ---
 import Leaf from '@shared/components/Leaf.astro';
 import Section from '@shared/components/Section.astro';
+import { toLocale } from '@shared/i18n/locale';
 import { cardLeafTone } from '@shared/utils/leaf-tone';
 import { audience } from './data';
+
+const locale = toLocale(Astro.currentLocale);
 ---
 
 <Section>
-  <h2>Pro koho jsou moje služby?</h2>
+  <h2>{locale === 'cs' ? 'Pro koho jsou moje služby?' : 'Who are my services for?'}</h2>
   <ul class="auto-grid section-body">
-    {audience.map(({ title, text }, index) => (
+    {audience[locale].map(({ title, text }, index) => (
       <li class="stack">
         <Leaf tone={cardLeafTone(index)} />
         <h3>{title}</h3>

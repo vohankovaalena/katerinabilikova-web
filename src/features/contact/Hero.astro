@@ -4,17 +4,27 @@ import LeafBranch from '@shared/components/LeafBranch.astro';
 import OptionalLink from '@shared/components/OptionalLink.astro';
 import Section from '@shared/components/Section.astro';
 import { contact } from '@shared/config/site';
+import { toLocale } from '@shared/i18n/locale';
 import ContactForm from './ContactForm.astro';
+
+const t = {
+  cs: {
+    title: 'Začněme rozhovorem',
+    lead: 'Ozvěte se mi s tím, co aktuálně řešíte. Úvodní firemní konzultace je zdarma, osobně i online, česky i anglicky.',
+  },
+  en: {
+    title: "Let's start with a conversation",
+    lead: 'Tell me what you are dealing with right now. The initial consultation for companies is free, in person or online, in Czech or English.',
+  },
+}[toLocale(Astro.currentLocale)];
 ---
 
 <Section tone="forest">
   <div class="branch" slot="decoration"><LeafBranch watermark /></div>
   <div class="split split--top">
     <div class="stack">
-      <h1>Začněme rozhovorem</h1>
-      <p class="lead">
-        Ozvěte se mi s tím, co aktuálně řešíte. Úvodní firemní konzultace je zdarma, osobně i online, česky i anglicky.
-      </p>
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
       <ContactFacts />
       <OptionalLink href={contact.linkedInUrl} label="LinkedIn" placeholder="LinkedIn" />
     </div>

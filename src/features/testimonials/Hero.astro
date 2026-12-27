@@ -1,13 +1,25 @@
 ---
 import LeafBranch from '@shared/components/LeafBranch.astro';
 import Section from '@shared/components/Section.astro';
+import { toLocale } from '@shared/i18n/locale';
+
+const t = {
+  cs: {
+    title: 'Co se změnilo, řeknou nejlépe klienti',
+    lead: 'Zkušenosti firem i jednotlivců, se kterými jsem pracovala.',
+  },
+  en: {
+    title: 'Clients can best tell you what has changed',
+    lead: 'Experiences of the companies and individuals I have worked with.',
+  },
+}[toLocale(Astro.currentLocale)];
 ---
 
 <Section tone="mint">
-  <div class="branch" slot="decoration"><LeafBranch /></div>
+  <div class="branch" slot="decoration"><LeafBranch growing /></div>
   <div class="stack">
-    <h1>Co se změnilo, řeknou nejlépe klienti</h1>
-    <p class="lead">Zkušenosti firem i jednotlivců, se kterými jsem pracovala.</p>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
   </div>
 </Section>
 
