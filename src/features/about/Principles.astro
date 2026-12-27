@@ -3,11 +3,13 @@ import LeafCardGrid from '@shared/components/LeafCardGrid.astro';
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import { principles } from './data';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
+const t = texts.principles[locale];
 ---
 
 <Section tone="mint">
-  <h2>{locale === 'cs' ? 'Jak pracuji' : 'How I work'}</h2>
+  <h2>{t.title}</h2>
   <LeafCardGrid items={principles[locale]} minCardWidth="19.375rem" />
 </Section>

@@ -14,6 +14,7 @@ import Section from '@shared/components/Section.astro';
 import { getRoutes, servicePath } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { texts } from '../_texts';
 
 export function getStaticPaths() {
   return getServices('cs').map((service) => ({ params: { service: servicePath(service.slug, 'cs') }, props: { service } }));
@@ -29,20 +30,7 @@ const { hero, situations, intro, topics, formats } = service;
 const locale = toLocale(Astro.currentLocale);
 const routes = getRoutes(locale);
 const otherServices = getServices(locale).filter(({ slug }) => slug !== service.slug);
-const t = {
-  cs: {
-    cta: 'Domluvit úvodní konzultaci zdarma',
-    situations: 'Poznáváte se?',
-    prompt: 'Citace klienta k této službě, 2–3 věty o tom, co se změnilo',
-    otherServices: 'Další služby pro firmy',
-  },
-  en: {
-    cta: 'Book a free initial consultation',
-    situations: 'Does this sound familiar?',
-    prompt: 'Client quote about this service, 2–3 sentences about what changed',
-    otherServices: 'Other services for companies',
-  },
-}[locale];
+const t = texts.service[locale];
 ---
 
 <BaseLayout title={service.name} description={hero.lead} headerTone="forest">

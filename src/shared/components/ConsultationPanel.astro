@@ -4,21 +4,11 @@ import ContactFacts from '@shared/components/ContactFacts.astro';
 import Panel from '@shared/components/Panel.astro';
 import { getRoutes } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from '@shared/i18n/texts';
 
 const locale = toLocale(Astro.currentLocale);
 const routes = getRoutes(locale);
-const t = {
-  cs: {
-    title: 'Úvodní firemní konzultace zdarma',
-    text: 'Ozvěte se mi s tím, co aktuálně řešíte. Společně probereme vaše potřeby a očekávání.',
-    cta: 'Domluvit úvodní konzultaci zdarma',
-  },
-  en: {
-    title: 'Free initial consultation for companies',
-    text: 'Tell me what you are dealing with right now. Together we will go through your needs and expectations.',
-    cta: 'Book a free initial consultation',
-  },
-}[locale];
+const t = texts.consultationPanel[locale];
 ---
 
 <Panel>

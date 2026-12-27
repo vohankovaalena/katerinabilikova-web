@@ -9,21 +9,9 @@ import CooperationSteps from '@shared/components/CooperationSteps.astro';
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { texts } from '../_texts';
 
-const t = {
-  cs: {
-    title: 'Pro firmy',
-    description: 'Pomáhám majitelům, HR i vedoucím lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost. Úvodní firemní konzultace je zdarma.',
-    services: 'S čím vaší firmě pomohu',
-    steps: 'Jak bude naše spolupráce vypadat?',
-  },
-  en: {
-    title: 'For companies',
-    description: 'I help owners, HR and managers work better with people, develop teams and hand over responsibility. The initial consultation for companies is free.',
-    services: 'How I can help your company',
-    steps: 'What will working together look like?',
-  },
-}[toLocale(Astro.currentLocale)];
+const t = texts.companies[toLocale(Astro.currentLocale)];
 ---
 
 <BaseLayout

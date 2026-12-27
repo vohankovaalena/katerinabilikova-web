@@ -1,8 +1,10 @@
 ---
 import { findTranslations, getRoutes } from '@shared/config/routes';
 import { toLocale, type Locale } from '@shared/i18n/locale';
+import { texts } from '@shared/i18n/texts';
 
 const locale = toLocale(Astro.currentLocale);
+const t = texts.languageSwitch[locale];
 const translations = findTranslations(Astro.url.pathname);
 
 const languages: readonly { code: Locale; label: string; name: string }[] = [
@@ -11,7 +13,7 @@ const languages: readonly { code: Locale; label: string; name: string }[] = [
 ];
 ---
 
-<ul aria-label={locale === 'cs' ? 'Jazyk' : 'Language'}>
+<ul aria-label={t.label}>
   {languages.map(({ code, label, name }) => (
     <li>
       <a

@@ -2,12 +2,10 @@
 import OptionalLink from '@shared/components/OptionalLink.astro';
 import { contact, siteTexts } from '@shared/config/site';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from '@shared/i18n/texts';
 
 const locale = toLocale(Astro.currentLocale);
-const t = {
-  cs: { phone: 'Telefon', email: 'E-mail', area: 'Kde působím' },
-  en: { phone: 'Phone', email: 'Email', area: 'Where I work' },
-}[locale];
+const t = texts.contactFacts[locale];
 ---
 
 <dl>

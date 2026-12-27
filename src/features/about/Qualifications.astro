@@ -4,13 +4,15 @@ import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import { listLeafTone } from '@shared/utils/leaf-tone';
 import { qualifications } from './data';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
+const t = texts.qualifications[locale];
 ---
 
 <Section>
   <div class="split split--top">
-    <h2>{locale === 'cs' ? 'Vzdělání a certifikace' : 'Education and certification'}</h2>
+    <h2>{t.title}</h2>
     <ul>
       {qualifications[locale].map(({ title, note }, index) => (
         <li>

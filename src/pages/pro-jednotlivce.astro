@@ -8,21 +8,9 @@ import CooperationSteps from '@shared/components/CooperationSteps.astro';
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { texts } from './_texts';
 
-const t = {
-  cs: {
-    title: 'Pro jednotlivce',
-    description: 'Individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti.',
-    steps: 'Jak spolupráce probíhá?',
-    testimonials: 'Reference od jednotlivců',
-  },
-  en: {
-    title: 'For individuals',
-    description: 'One-to-one coaching and career counselling for people who want to know their strengths better and find new possibilities.',
-    steps: 'How do we work together?',
-    testimonials: 'Testimonials from individuals',
-  },
-}[toLocale(Astro.currentLocale)];
+const t = texts.individuals[toLocale(Astro.currentLocale)];
 ---
 
 <BaseLayout

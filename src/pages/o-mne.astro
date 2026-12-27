@@ -7,17 +7,9 @@ import Principles from '@features/about/Principles.astro';
 import Qualifications from '@features/about/Qualifications.astro';
 import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { texts } from './_texts';
 
-const t = {
-  cs: {
-    title: 'O mně',
-    description: 'Jsem koučka, HR partnerka a lektorka jógy. Mám akreditovaný výcvik EMCC a více než 150 individuálních koučovacích sezení.',
-  },
-  en: {
-    title: 'About me',
-    description: 'I am a coach, HR partner and yoga teacher with EMCC-accredited training and more than 150 individual coaching sessions.',
-  },
-}[toLocale(Astro.currentLocale)];
+const t = texts.about[toLocale(Astro.currentLocale)];
 ---
 
 <BaseLayout

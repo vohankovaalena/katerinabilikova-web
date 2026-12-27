@@ -2,17 +2,9 @@
 import LeafBranch from '@shared/components/LeafBranch.astro';
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from './texts';
 
-const t = {
-  cs: {
-    title: 'Co se změnilo, řeknou nejlépe klienti',
-    lead: 'Zkušenosti firem i jednotlivců, se kterými jsem pracovala.',
-  },
-  en: {
-    title: 'Clients can best tell you what has changed',
-    lead: 'Experiences of the companies and individuals I have worked with.',
-  },
-}[toLocale(Astro.currentLocale)];
+const t = texts.hero[toLocale(Astro.currentLocale)];
 ---
 
 <Section tone="mint">

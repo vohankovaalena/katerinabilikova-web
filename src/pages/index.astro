@@ -14,31 +14,11 @@ import Section from '@shared/components/Section.astro';
 import { getRoutes } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { texts } from './_texts';
 
 const locale = toLocale(Astro.currentLocale);
 const routes = getRoutes(locale);
-const t = {
-  cs: {
-    title: 'Koučka a HR partnerka',
-    description: 'Koučink, rozvoj vedoucích a týmů, workshopy a HR partnerství pro firmy i kariérní poradenství pro jednotlivce. Příbram, Praha, Plzeň i online.',
-    situations: 'Poznáváte se?',
-    services: 'S čím vaší firmě pomohu',
-    allServices: 'Všechny služby pro firmy',
-    steps: 'Jak bude naše spolupráce vypadat?',
-    testimonials: 'Co říkají klienti',
-    allTestimonials: 'Všechny reference',
-  },
-  en: {
-    title: 'Coach and HR partner',
-    description: 'Coaching, leadership and team development, workshops and HR partnership for companies, and career counselling for individuals. Příbram, Prague, Pilsen and online.',
-    situations: 'Does this sound familiar?',
-    services: 'How I can help your company',
-    allServices: 'All services for companies',
-    steps: 'What will working together look like?',
-    testimonials: 'What clients say',
-    allTestimonials: 'All testimonials',
-  },
-}[locale];
+const t = texts.home[locale];
 ---
 
 <BaseLayout

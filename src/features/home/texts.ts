@@ -1,0 +1,62 @@
+import { localized } from '@shared/i18n/locale';
+
+export const texts = {
+  aboutTeaser: localized({
+    cs: {
+      title: 'Pomohu vám rozsvítit žárovku',
+      text: 'Věřím v lidi, jejich vnitřní sílu a schopnost nacházet vlastní řešení i v situacích, které se zpočátku zdají složité. Nečekejte ode mě hotová řešení. Budu ale stát ve vašem rohu a v pravou chvíli vám nabídnu i upřímný pohled.',
+      more: 'Více o mně',
+      alt: 'Katka Bíliková v pletené vestě se vzorem listů',
+    },
+    en: {
+      title: 'I help you find your lightbulb moment',
+      text: "I believe in people, their inner strength and their ability to find their own solutions, even in situations that seem complicated at first. Don't expect ready-made answers from me. But I will be in your corner, and when the time is right, I will give you an honest view too.",
+      more: 'More about me',
+      alt: 'Katka Bíliková in a knitted cardigan with a leaf pattern',
+    },
+  }),
+  hero: localized({
+    cs: {
+      title: 'Lidé, kteří rostou. Firma, která nestojí jen na vás.',
+      lead: 'Jsem Katka Bíliková, koučka a HR partnerka pro firmy i jednotlivce. Pracuji osobně i online, česky i anglicky.',
+      cta: 'Domluvit úvodní konzultaci zdarma',
+      companies: 'Co nabízím firmám',
+    },
+    en: {
+      title: "People who grow. A company that doesn't rest on you alone.",
+      lead: "I'm Katka Bíliková, a coach and HR partner for companies and individuals. I work in person and online, in Czech and English.",
+      cta: 'Book a free initial consultation',
+      companies: 'What I offer companies',
+    },
+  }),
+  highlights: localized({
+    cs: { label: 'Zkušenosti v číslech' },
+    en: { label: 'Experience in numbers' },
+  }),
+  individualsTeaser: localized({
+    cs: {
+      title: 'Hledáte svůj směr?',
+      lead: 'Uvažujete o změně práce, hledáte nové profesní směřování nebo si jen potřebujete ujasnit, co dál? Nabízím individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti.',
+      cta: 'Pro jednotlivce',
+      alt: 'Katka Bíliková se dívá z okna',
+    },
+    en: {
+      title: 'Looking for your direction?',
+      lead: 'Are you thinking about changing jobs, looking for a new professional direction, or just need to work out what comes next? I offer one-to-one coaching and career counselling for people who want to know their strengths better and find new possibilities.',
+      cta: 'For individuals',
+      alt: 'Katka Bíliková looking out of a window',
+    },
+  }),
+  photoLogo: localized({
+    cs: {
+      floor: 'Katka Bíliková sedí na podlaze a usmívá se',
+      lookingUp: 'Katka Bíliková se dívá vzhůru',
+      armchair: 'Katka Bíliková v křesle',
+    },
+    en: {
+      floor: 'Katka Bíliková sitting on the floor, smiling',
+      lookingUp: 'Katka Bíliková looking up',
+      armchair: 'Katka Bíliková in an armchair',
+    },
+  }),
+};

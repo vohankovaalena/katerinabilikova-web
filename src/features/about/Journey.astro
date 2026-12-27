@@ -1,21 +1,9 @@
 ---
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from './texts';
 
-const t = {
-  cs: {
-    title: 'Moje cesta',
-    lead: 'Několik let jsem vedla lidi a podílela se na rozvoji HR procesů a firemní kultury v ziskovém i neziskovém sektoru. Díky tomu vím, že dobře fungující firma potřebuje nejen nastavené procesy, ale především lidi, kteří rozumí své roli, mají prostor se rozvíjet a vědí, kam společně směřují.',
-    interests: 'Rozumím potřebám zaměstnanců i očekáváním vedení a baví mě hledat mezi nimi rovnováhu. V HR mě vždy nejvíce zajímala práce s talentem a potenciálem lidí, rozvoj vedoucích a týmů i hledání cest k lepší spolupráci a spokojenosti v pracovním prostředí.',
-    experience: 'Mám za sebou více než 150 individuálních koučovacích sezení a desítky týmových setkání.',
-  },
-  en: {
-    title: 'My journey',
-    lead: 'For several years I managed people and helped develop HR processes and company culture in both the for-profit and non-profit sectors. That taught me that a company that works well needs more than established processes. Above all, it needs people who understand their role, have room to develop and know where they are heading together.',
-    interests: 'I understand both what employees need and what management expects, and I enjoy finding the balance between them. What has always interested me most in HR is working with talent and potential, developing managers and teams, and finding ways to better cooperation and satisfaction at work.',
-    experience: 'I have more than 150 individual coaching sessions and dozens of team sessions behind me.',
-  },
-}[toLocale(Astro.currentLocale)];
+const t = texts.journey[toLocale(Astro.currentLocale)];
 ---
 
 <Section>

@@ -4,6 +4,7 @@ import { serviceHref } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
 import { Image } from 'astro:assets';
 import type { Service } from './types';
+import { texts } from './texts';
 
 interface Props {
   service: Service;
@@ -11,7 +12,7 @@ interface Props {
 
 const { service } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
-const more = locale === 'cs' ? 'Zjistit víc' : 'Find out more';
+const t = texts.serviceCard[locale];
 ---
 
 <article class="card" data-tone="mint">
@@ -31,7 +32,7 @@ const more = locale === 'cs' ? 'Zjistit víc' : 'Find out more';
     <div class="description">
       <div>
         <p>{service.teaser}</p>
-        <a href={serviceHref(service.slug, locale)} aria-label={`${more}: ${service.name}`}>{more}</a>
+        <a href={serviceHref(service.slug, locale)} aria-label={`${t.more}: ${service.name}`}>{t.more}</a>
       </div>
     </div>
   </details>

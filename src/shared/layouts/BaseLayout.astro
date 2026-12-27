@@ -8,6 +8,7 @@ import { site } from '@shared/config/site';
 import { toLocale } from '@shared/i18n/locale';
 import { getImage } from 'astro:assets';
 import type { ComponentProps } from 'astro/types';
+import { texts } from '@shared/i18n/texts';
 
 interface Props {
   title: string;
@@ -19,10 +20,7 @@ interface Props {
 const { title, description, headerTone, noIndex = site.isDraft } = Astro.props;
 
 const locale = toLocale(Astro.currentLocale);
-const t = {
-  cs: { ogLocale: 'cs_CZ', skipLink: 'Přeskočit na obsah' },
-  en: { ogLocale: 'en_GB', skipLink: 'Skip to content' },
-}[locale];
+const t = texts.layout[locale];
 
 const translations = findTranslations(Astro.url.pathname);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);

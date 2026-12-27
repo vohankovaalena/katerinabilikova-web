@@ -3,25 +3,9 @@ import photo from '@assets/photos/floor-talking.jpg';
 import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from './texts';
 
-const t = {
-  cs: {
-    title: 'Něco málo o mně',
-    lead: 'Moje životní role jsou různorodé. Jsem máma dvou skvělých synů, manželka, podnikatelka, koučka, vystudovaná podniková ekonomka a lektorka jógy.',
-    yoga: 'Vše souvisí se vším, a tak se stalo, že mě právě mateřská role dovedla postupně k józe i koučinku. Jóga mi pomohla zpomalit, zpřítomnit se, ale také zapracovat na svém těle a jeho zdraví.',
-    coaching: 'Při mateřské jsem si prošla krásným kurzem zaměřeným jak na PC dovednosti, tak na soft skills, a poprvé jsem byla koučována. To mě uchvátilo. Koučink považuji za nesmírně silný nástroj seberozvoje.',
-    roles: 'Všechny mé role mě svým způsobem formují a přinášejí mi jiný pohled na lidi, jejich potřeby i životní a pracovní výzvy.',
-    alt: 'Katka Bíliková sedí na podlaze a vypráví',
-  },
-  en: {
-    title: 'A little about me',
-    lead: 'I have many different roles in life. I am a mum of two great sons, a wife, an entrepreneur, a coach, a business economics graduate and a yoga teacher.',
-    yoga: 'Everything is connected, and it was motherhood that gradually led me to both yoga and coaching. Yoga helped me slow down and be present, and also work on my body and its health.',
-    coaching: 'While on maternity leave I took a wonderful course covering both computer and soft skills, and I was coached for the first time. It captivated me. I consider coaching an immensely powerful tool for self-development.',
-    roles: 'Each of my roles shapes me in its own way and gives me a different view of people, their needs and the challenges they face in life and at work.',
-    alt: 'Katka Bíliková sitting on the floor, talking',
-  },
-}[toLocale(Astro.currentLocale)];
+const t = texts.personal[toLocale(Astro.currentLocale)];
 ---
 
 <Section tone="mist">

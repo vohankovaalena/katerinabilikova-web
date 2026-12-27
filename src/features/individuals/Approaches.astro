@@ -2,19 +2,11 @@
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import { approaches } from './data';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
 
-const t = {
-  cs: {
-    title: 'Koučink, nebo kariérní poradenství?',
-    note: 'Oba přístupy můžeme podle vašich potřeb kombinovat.',
-  },
-  en: {
-    title: 'Coaching or career counselling?',
-    note: 'We can combine both approaches to suit your needs.',
-  },
-}[locale];
+const t = texts.approaches[locale];
 ---
 
 <Section tone="forest">

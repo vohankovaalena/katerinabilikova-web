@@ -4,11 +4,13 @@ import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import { listLeafTone } from '@shared/utils/leaf-tone';
 import type { Service } from './types';
+import { texts } from './texts';
 
 type Props = Pick<Service, 'intro' | 'topics'>;
 
 const { intro, topics } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
+const t = texts.serviceIntro[locale];
 ---
 
 <Section>
@@ -18,7 +20,7 @@ const locale = toLocale(Astro.currentLocale);
       {intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </div>
-  <h2 class="topics-title">{locale === 'cs' ? 'S čím vám mohu pomoci' : 'What I can help you with'}</h2>
+  <h2 class="topics-title">{t.title}</h2>
   <ul class="auto-grid section-body">
     {topics.map(({ title, text }, index) => (
       <li>

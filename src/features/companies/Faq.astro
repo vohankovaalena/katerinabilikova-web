@@ -3,13 +3,15 @@ import Leaf from '@shared/components/Leaf.astro';
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import { faq } from './data';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
+const t = texts.faq[locale];
 ---
 
 <Section spaceAfter="tight">
   <div class="split split--top">
-    <h2>{locale === 'cs' ? 'Časté otázky' : 'Frequently asked questions'}</h2>
+    <h2>{t.title}</h2>
     <div>
       {faq[locale].map(({ question, answer }, index) => (
         <details open={index === 0}>

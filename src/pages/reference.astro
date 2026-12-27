@@ -7,23 +7,9 @@ import ConsultationPanel from '@shared/components/ConsultationPanel.astro';
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { texts } from './_texts';
 
-const t = {
-  cs: {
-    title: 'Reference',
-    description: 'Co o spolupráci s Katkou Bílikovou říkají klienti: zkušenosti s koučinkem, kariérním poradenstvím a jógou.',
-    individuals: 'Jednotlivci',
-    companies: 'Firmy',
-    prompt: 'Citace firemního klienta, 2–3 věty o tom, co se změnilo',
-  },
-  en: {
-    title: 'Testimonials',
-    description: 'What clients say about working with Katka Bíliková: experiences with coaching, career counselling and yoga.',
-    individuals: 'Individuals',
-    companies: 'Companies',
-    prompt: 'Quote from a corporate client, 2–3 sentences about what changed',
-  },
-}[toLocale(Astro.currentLocale)];
+const t = texts.testimonials[toLocale(Astro.currentLocale)];
 ---
 
 <BaseLayout

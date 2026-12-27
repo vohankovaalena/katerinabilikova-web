@@ -5,23 +5,11 @@ import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import PageHero from '@shared/components/PageHero.astro';
 import { getRoutes } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
 const routes = getRoutes(locale);
-const t = {
-  cs: {
-    title: 'Najděte svůj směr. Objevte svůj potenciál. Udělejte další krok.',
-    lead: 'Individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti.',
-    cta: 'Domluvit úvodní rozhovor',
-    alt: 'Katka Bíliková se usmívá a dívá se vzhůru',
-  },
-  en: {
-    title: 'Find your direction. Discover your potential. Take the next step.',
-    lead: 'One-to-one coaching and career counselling for people who want to know their strengths better and find new possibilities.',
-    cta: 'Book an initial conversation',
-    alt: 'Katka Bíliková smiling and looking up',
-  },
-}[locale];
+const t = texts.hero[locale];
 ---
 
 <PageHero

@@ -6,35 +6,11 @@ import { getMainNavigation, getServiceNavigation } from '@shared/config/routes';
 import { contact, site, siteTexts } from '@shared/config/site';
 import { toLocale } from '@shared/i18n/locale';
 import { Image } from 'astro:assets';
+import { texts } from '@shared/i18n/texts';
 
 const locale = toLocale(Astro.currentLocale);
 const { tagline, serviceArea } = siteTexts[locale];
-const t = {
-  cs: {
-    services: 'Služby pro firmy',
-    pages: 'Web',
-    contact: 'Kontakt',
-    audience: 'pro firmy i jednotlivce',
-    phone: 'telefon',
-    email: 'e-mail',
-    companyId: 'IČ',
-    missing: '[doplnit]',
-    languages: 'Česky i anglicky.',
-    emcc: 'společně s ČAKO od roku 2018',
-  },
-  en: {
-    services: 'Services for companies',
-    pages: 'Website',
-    contact: 'Contact',
-    audience: 'for companies and individuals',
-    phone: 'phone',
-    email: 'email',
-    companyId: 'Company ID (IČ)',
-    missing: '[to be added]',
-    languages: 'In Czech and English.',
-    emcc: 'together with ČAKO since 2018',
-  },
-}[locale];
+const t = texts.footer[locale];
 
 const linkGroups = [
   { title: t.services, links: getServiceNavigation(locale) },

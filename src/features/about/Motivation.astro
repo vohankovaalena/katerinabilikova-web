@@ -3,23 +3,11 @@ import Button from '@shared/components/Button.astro';
 import Panel from '@shared/components/Panel.astro';
 import { getRoutes } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
 const routes = getRoutes(locale);
-const t = {
-  cs: {
-    title: 'Co mě naplňuje',
-    lead: 'Smysl své práce nacházím v každém člověku i týmu, který díky společné spolupráci získá nový pohled, větší jistotu nebo odvahu udělat další krok.',
-    text: 'Ať už jde o rozvoj člověka, fungování týmu nebo změnu ve firmě, největší radost mám z toho, když se věci začnou skutečně posouvat.',
-    cta: 'Napište mi',
-  },
-  en: {
-    title: 'What fulfils me',
-    lead: 'I find meaning in every person and team that gains a new perspective, more confidence or the courage to take the next step through our work together.',
-    text: 'Whether it is about developing a person, how a team works or change in a company, what makes me happiest is when things really start to move.',
-    cta: 'Write to me',
-  },
-}[locale];
+const t = texts.motivation[locale];
 ---
 
 <Panel>

@@ -3,6 +3,7 @@ import { serviceHref } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
 import ServiceGlyph from './ServiceGlyph.astro';
 import type { Service } from './types';
+import { texts } from './texts';
 
 interface Props {
   service: Service;
@@ -10,12 +11,13 @@ interface Props {
 
 const { service } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
+const t = texts.serviceCard[locale];
 ---
 
 <a class="card" href={serviceHref(service.slug, locale)}>
   <div class="glyph"><ServiceGlyph slug={service.slug} /></div>
   <h3>{service.name}</h3>
-  <span class="more">{locale === 'cs' ? 'Zjistit víc' : 'Find out more'}</span>
+  <span class="more">{t.more}</span>
 </a>
 
 <style>

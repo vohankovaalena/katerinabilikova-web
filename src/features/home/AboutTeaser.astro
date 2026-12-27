@@ -5,23 +5,11 @@ import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import Section from '@shared/components/Section.astro';
 import { getRoutes } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
 const routes = getRoutes(locale);
-const t = {
-  cs: {
-    title: 'Pomohu vám rozsvítit žárovku',
-    text: 'Věřím v lidi, jejich vnitřní sílu a schopnost nacházet vlastní řešení i v situacích, které se zpočátku zdají složité. Nečekejte ode mě hotová řešení. Budu ale stát ve vašem rohu a v pravou chvíli vám nabídnu i upřímný pohled.',
-    more: 'Více o mně',
-    alt: 'Katka Bíliková v pletené vestě se vzorem listů',
-  },
-  en: {
-    title: 'I help you find your lightbulb moment',
-    text: "I believe in people, their inner strength and their ability to find their own solutions, even in situations that seem complicated at first. Don't expect ready-made answers from me. But I will be in your corner, and when the time is right, I will give you an honest view too.",
-    more: 'More about me',
-    alt: 'Katka Bíliková in a knitted cardigan with a leaf pattern',
-  },
-}[locale];
+const t = texts.aboutTeaser[locale];
 ---
 
 <Section tone="forest">

@@ -5,23 +5,11 @@ import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import Section from '@shared/components/Section.astro';
 import { getRoutes } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
 const routes = getRoutes(locale);
-const t = {
-  cs: {
-    title: 'Hledáte svůj směr?',
-    lead: 'Uvažujete o změně práce, hledáte nové profesní směřování nebo si jen potřebujete ujasnit, co dál? Nabízím individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti.',
-    cta: 'Pro jednotlivce',
-    alt: 'Katka Bíliková se dívá z okna',
-  },
-  en: {
-    title: 'Looking for your direction?',
-    lead: 'Are you thinking about changing jobs, looking for a new professional direction, or just need to work out what comes next? I offer one-to-one coaching and career counselling for people who want to know their strengths better and find new possibilities.',
-    cta: 'For individuals',
-    alt: 'Katka Bíliková looking out of a window',
-  },
-}[locale];
+const t = texts.individualsTeaser[locale];
 ---
 
 <Section tone="mint">

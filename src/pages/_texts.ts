@@ -1,0 +1,104 @@
+import { localized } from '@shared/i18n/locale';
+
+export const texts = {
+  home: localized({
+    cs: {
+      title: 'Koučka a HR partnerka',
+      description: 'Koučink, rozvoj vedoucích a týmů, workshopy a HR partnerství pro firmy i kariérní poradenství pro jednotlivce. Příbram, Praha, Plzeň i online.',
+      situations: 'Poznáváte se?',
+      services: 'S čím vaší firmě pomohu',
+      allServices: 'Všechny služby pro firmy',
+      steps: 'Jak bude naše spolupráce vypadat?',
+      testimonials: 'Co říkají klienti',
+      allTestimonials: 'Všechny reference',
+    },
+    en: {
+      title: 'Coach and HR partner',
+      description: 'Coaching, leadership and team development, workshops and HR partnership for companies, and career counselling for individuals. Příbram, Prague, Pilsen and online.',
+      situations: 'Does this sound familiar?',
+      services: 'How I can help your company',
+      allServices: 'All services for companies',
+      steps: 'What will working together look like?',
+      testimonials: 'What clients say',
+      allTestimonials: 'All testimonials',
+    },
+  }),
+  contact: localized({
+    cs: {
+      title: 'Kontakt',
+      description: 'Ozvěte se mi s tím, co aktuálně řešíte. Úvodní firemní konzultace je zdarma, osobně i online, česky i anglicky.',
+    },
+    en: {
+      title: 'Contact',
+      description: 'Tell me what you are dealing with right now. The initial consultation for companies is free, in person or online, in Czech or English.',
+    },
+  }),
+  about: localized({
+    cs: {
+      title: 'O mně',
+      description: 'Jsem koučka, HR partnerka a lektorka jógy. Mám akreditovaný výcvik EMCC a více než 150 individuálních koučovacích sezení.',
+    },
+    en: {
+      title: 'About me',
+      description: 'I am a coach, HR partner and yoga teacher with EMCC-accredited training and more than 150 individual coaching sessions.',
+    },
+  }),
+  service: localized({
+    cs: {
+      cta: 'Domluvit úvodní konzultaci zdarma',
+      situations: 'Poznáváte se?',
+      prompt: 'Citace klienta k této službě, 2–3 věty o tom, co se změnilo',
+      otherServices: 'Další služby pro firmy',
+    },
+    en: {
+      cta: 'Book a free initial consultation',
+      situations: 'Does this sound familiar?',
+      prompt: 'Client quote about this service, 2–3 sentences about what changed',
+      otherServices: 'Other services for companies',
+    },
+  }),
+  companies: localized({
+    cs: {
+      title: 'Pro firmy',
+      description: 'Pomáhám majitelům, HR i vedoucím lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost. Úvodní firemní konzultace je zdarma.',
+      services: 'S čím vaší firmě pomohu',
+      steps: 'Jak bude naše spolupráce vypadat?',
+    },
+    en: {
+      title: 'For companies',
+      description: 'I help owners, HR and managers work better with people, develop teams and hand over responsibility. The initial consultation for companies is free.',
+      services: 'How I can help your company',
+      steps: 'What will working together look like?',
+    },
+  }),
+  individuals: localized({
+    cs: {
+      title: 'Pro jednotlivce',
+      description: 'Individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti.',
+      steps: 'Jak spolupráce probíhá?',
+      testimonials: 'Reference od jednotlivců',
+    },
+    en: {
+      title: 'For individuals',
+      description: 'One-to-one coaching and career counselling for people who want to know their strengths better and find new possibilities.',
+      steps: 'How do we work together?',
+      testimonials: 'Testimonials from individuals',
+    },
+  }),
+  testimonials: localized({
+    cs: {
+      title: 'Reference',
+      description: 'Co o spolupráci s Katkou Bílikovou říkají klienti: zkušenosti s koučinkem, kariérním poradenstvím a jógou.',
+      individuals: 'Jednotlivci',
+      companies: 'Firmy',
+      prompt: 'Citace firemního klienta, 2–3 věty o tom, co se změnilo',
+    },
+    en: {
+      title: 'Testimonials',
+      description: 'What clients say about working with Katka Bíliková: experiences with coaching, career counselling and yoga.',
+      individuals: 'Individuals',
+      companies: 'Companies',
+      prompt: 'Quote from a corporate client, 2–3 sentences about what changed',
+    },
+  }),
+};

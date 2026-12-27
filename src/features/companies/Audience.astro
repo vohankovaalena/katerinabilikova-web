@@ -4,12 +4,14 @@ import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import { cardLeafTone } from '@shared/utils/leaf-tone';
 import { audience } from './data';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
+const t = texts.audience[locale];
 ---
 
 <Section>
-  <h2>{locale === 'cs' ? 'Pro koho jsou moje služby?' : 'Who are my services for?'}</h2>
+  <h2>{t.title}</h2>
   <ul class="auto-grid section-body">
     {audience[locale].map(({ title, text }, index) => (
       <li class="stack">

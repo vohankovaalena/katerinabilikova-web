@@ -5,33 +5,9 @@ import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import Section from '@shared/components/Section.astro';
 import { contact, site } from '@shared/config/site';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from './texts';
 
-const t = {
-  cs: {
-    title: 'Raději si rovnou vyberete termín?',
-    lead: 'Úvodní konzultaci si můžete rezervovat přímo v kalendáři.',
-    cta: 'Otevřít kalendář',
-    noCalendar: '[Odkaz na kalendář]',
-    billing: 'Fakturační údaje',
-    fullName: '[celé jméno dle rejstříku]',
-    address: '[adresa sídla]',
-    companyId: 'IČ',
-    missing: '[doplnit]',
-    alt: 'Katka Bíliková sedí v křesle',
-  },
-  en: {
-    title: 'Would you rather pick a time straight away?',
-    lead: 'You can book your initial consultation directly in the calendar.',
-    cta: 'Open the calendar',
-    noCalendar: '[Calendar link]',
-    billing: 'Billing details',
-    fullName: '[full registered name]',
-    address: '[registered address]',
-    companyId: 'Company ID (IČ)',
-    missing: '[to be added]',
-    alt: 'Katka Bíliková sitting in an armchair',
-  },
-}[toLocale(Astro.currentLocale)];
+const t = texts.booking[toLocale(Astro.currentLocale)];
 ---
 
 <Section tone="mint">

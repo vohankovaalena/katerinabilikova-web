@@ -63,7 +63,8 @@ neimportuje z `features`. Když stránka potřebuje obsah dvou celků, složí j
 - **Importy:** mezi složkami přes aliasy `@features`, `@shared`, `@assets`, uvnitř celku relativně.
 - **Odkazy:** interní adresy vždy z `@shared/config/routes`. Web může běžet v podadresáři, proto nepište `/cesta/` napevno.
 - **Jazyky:** čeština je výchozí, angličtina je v `/en/`. Stránky v `pages/en/` jen vykreslí českou stránku, texty obou jazyků
-  jsou vedle sebe v komponentě nebo v `data.ts` a vybírá je `toLocale(Astro.currentLocale)`. Každou změnu textu udělejte v obou.
+  jsou vedle sebe v `texts.ts` dané oblasti (stránky mají `pages/_texts.ts`, sdílené části `shared/i18n/texts.ts`), seznamy v `data.ts`.
+  Komponenta si vezme `const t = texts.hero[locale]` a v šabloně píše `{t.title}`, nikdy podmínku podle jazyka. Každou změnu textu udělejte v obou jazycích.
 - **Obsah:** opakující se obsah (seznamy, karty) patří do `data.ts`, jednorázový text přímo do komponenty.
 - **Zástupné údaje:** co chybí, zůstává v hranatých závorkách. Nic si nevymýšlejte.
 - **Obrázky:** přes `<Image>` z `astro:assets`, s výstižným `alt`. Fotka v úvodu stránky má `priority`.

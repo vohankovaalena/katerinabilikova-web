@@ -5,23 +5,11 @@ import Section from '@shared/components/Section.astro';
 import { getRoutes } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
 import PhotoLogo from './PhotoLogo.astro';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
 const routes = getRoutes(locale);
-const t = {
-  cs: {
-    title: 'Lidé, kteří rostou. Firma, která nestojí jen na vás.',
-    lead: 'Jsem Katka Bíliková, koučka a HR partnerka pro firmy i jednotlivce. Pracuji osobně i online, česky i anglicky.',
-    cta: 'Domluvit úvodní konzultaci zdarma',
-    companies: 'Co nabízím firmám',
-  },
-  en: {
-    title: "People who grow. A company that doesn't rest on you alone.",
-    lead: "I'm Katka Bíliková, a coach and HR partner for companies and individuals. I work in person and online, in Czech and English.",
-    cta: 'Book a free initial consultation',
-    companies: 'What I offer companies',
-  },
-}[locale];
+const t = texts.hero[locale];
 ---
 
 <div class="hero">

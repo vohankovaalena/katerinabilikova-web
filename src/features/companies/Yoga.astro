@@ -7,23 +7,11 @@ import Section from '@shared/components/Section.astro';
 import { getRoutes } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
 import { yogaOffers } from './data';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
 const routes = getRoutes(locale);
-const t = {
-  cs: {
-    title: 'Firemní jóga a wellbeing',
-    lead: 'Nabízím firmám lekce jógy a pohybové aktivity, které pomáhají uvolnit tělo, zklidnit mysl a na chvíli vystoupit z každodenního pracovního tempa. Nemusíte mít žádné předchozí zkušenosti ani zvláštní fyzickou kondici.',
-    cta: 'Zeptat se na jógu',
-    alt: 'Jógová pozice v nízkém výpadu před nástěnnou malbou mandaly',
-  },
-  en: {
-    title: 'Corporate yoga and wellbeing',
-    lead: 'I offer companies yoga classes and movement activities that help people release tension, calm the mind and step out of the daily pace of work for a while. No previous experience or particular level of fitness is needed.',
-    cta: 'Ask about yoga',
-    alt: 'Yoga low lunge in front of a mandala wall painting',
-  },
-}[locale];
+const t = texts.yoga[locale];
 ---
 
 <Section tone="mint">

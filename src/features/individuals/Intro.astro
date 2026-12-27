@@ -3,23 +3,11 @@ import LeafCardGrid from '@shared/components/LeafCardGrid.astro';
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import { topics } from './data';
+import { texts } from './texts';
 
 const locale = toLocale(Astro.currentLocale);
 
-const t = {
-  cs: {
-    title: 'Uvažujete o změně práce nebo si potřebujete ujasnit, co dál?',
-    lead: 'Propojuji koučovací přístup s praktickými zkušenostmi z HR, vedení lidí a rozvoje zaměstnanců.',
-    text: 'Získáte tak nejen prostor pro vlastní hledání a rozhodování, ale také odborný pohled a konkrétní doporučení.',
-    topics: 'S čím vám mohu pomoci?',
-  },
-  en: {
-    title: 'Thinking about changing jobs, or need to work out what comes next?',
-    lead: 'I combine a coaching approach with practical experience in HR, managing people and developing employees.',
-    text: 'This gives you room to explore and make your own decisions, along with a professional view and specific recommendations.',
-    topics: 'What can I help you with?',
-  },
-}[locale];
+const t = texts.intro[locale];
 ---
 
 <Section>
