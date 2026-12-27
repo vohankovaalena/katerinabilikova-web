@@ -1,0 +1,83 @@
+---
+import LeafBranch from '@shared/components/LeafBranch.astro';
+import Section from '@shared/components/Section.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+
+const steps = [
+  { title: 'Ozvete se', text: 'Ozvete se mi s tím, co aktuálně řešíte.' },
+  { title: 'Úvodní rozhovor', text: 'Společně probereme vaše potřeby a očekávání.' },
+  { title: 'Návrh na míru', text: 'Navrhnu vhodnou formu a rozsah spolupráce.' },
+  { title: 'Společná práce', text: 'Pustíme se do práce a průběžně vyhodnocujeme, kam se posouváme.' },
+];
+---
+
+<Section>
+  <h2>{title}</h2>
+  <ol class="auto-grid section-body">
+    {steps.map((step, index) => (
+      <li>
+        <div class="branch"><LeafBranch grown={index + 1} /></div>
+        <div class="text">
+          <h3><span class="number">{index + 1}.</span> {step.title}</h3>
+          <p>{step.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  ol {
+    --grid-min: 14.375rem;
+    --grid-gap: 2.5rem;
+
+    padding: 0;
+    margin-bottom: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .branch {
+    flex: none;
+    width: 11.875rem;
+  }
+
+  .text {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .number {
+    margin-right: 0.25rem;
+    color: var(--color-berry);
+    font-weight: 700;
+  }
+
+  p {
+    font-size: var(--text-compact);
+  }
+
+  @media (width <= 37.5rem) {
+    ol {
+      --grid-gap: 1.5rem;
+    }
+
+    li {
+      flex-direction: row;
+    }
+
+    .branch {
+      width: 5.25rem;
+    }
+  }
+</style>

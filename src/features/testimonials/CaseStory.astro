@@ -1,0 +1,35 @@
+---
+import LeafBranch from '@shared/components/LeafBranch.astro';
+import Section from '@shared/components/Section.astro';
+import { caseStory } from './data';
+
+const GROWTH = [1, 2, 4] as const;
+---
+
+<Section spaceAfter="tight">
+  <h2>Příběh jedné spolupráce</h2>
+  <ol class="auto-grid section-body">
+    {caseStory.map(({ title, text }, index) => (
+      <li class="stack">
+        <div class="branch"><LeafBranch grown={GROWTH[index]} /></div>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  ol {
+    --grid-gap: 3rem;
+    --stack-gap: 1rem;
+
+    margin-bottom: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .branch {
+    width: 10.625rem;
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+/** Písmeno K z loga složené ze tří fotek ve tvaru listu. */
+import armchair from '@assets/photos/armchair.jpg';
+import floorSmiling from '@assets/photos/floor-smiling.jpg';
+import lookingUp from '@assets/photos/looking-up.jpg';
+import { Image } from 'astro:assets';
+
+const sizes = '(width <= 34rem) 60vw, 24rem';
+const widths = [320, 480, 760];
+---
+
+<div class="photo-logo">
+  <div class="stem leaf-shape">
+    <Image src={floorSmiling} alt="Katka Bíliková sedí na podlaze a usmívá se" {widths} {sizes} priority />
+  </div>
+  <div class="arm leaf-shape">
+    <Image src={lookingUp} alt="Katka Bíliková se dívá vzhůru" {widths} {sizes} priority />
+  </div>
+  <div class="leg leaf-shape">
+    <Image src={armchair} alt="Katka Bíliková v křesle" {widths} {sizes} priority />
+  </div>
+</div>
+
+<style>
+  .photo-logo {
+    position: relative;
+    width: 100%;
+    max-width: 33.75rem;
+    aspect-ratio: 621 / 758;
+    margin-inline: auto;
+  }
+
+  .leaf-shape {
+    position: absolute;
+    overflow: hidden;
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .leaf-shape :global(img) {
+    position: absolute;
+    object-fit: cover;
+    transform: rotate(calc(-1 * var(--tilt, 0deg)));
+  }
+
+  .stem {
+    --leaf-w: 257;
+    --leaf-h: 758;
+
+    top: 0;
+    left: 0;
+    width: 41.4%;
+  }
+
+  .stem :global(img) {
+    width: 100%;
+    height: 100%;
+    object-position: 64% 50%;
+  }
+
+  .arm {
+    --leaf-w: 226;
+    --leaf-h: 311;
+    --tilt: 52.3deg;
+
+    top: 5%;
+    left: 50.9%;
+    width: 36.4%;
+  }
+
+  .arm :global(img) {
+    inset: -11.75% auto auto -35%;
+    width: 170%;
+    height: 123.5%;
+    object-position: 60% 22%;
+  }
+
+  .leg {
+    --leaf-w: 275;
+    --leaf-h: 379;
+    --tilt: -10.7deg;
+
+    top: 50.6%;
+    left: 50.5%;
+    width: 44.2%;
+  }
+
+  .leg :global(img) {
+    inset: -7% auto auto -14%;
+    width: 128%;
+    height: 114%;
+    object-position: 70% 20%;
+  }
+</style>

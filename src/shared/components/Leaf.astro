@@ -1,0 +1,23 @@
+---
+import type { LeafTone } from '@shared/utils/leaf-tone';
+
+interface Props {
+  tone: LeafTone;
+}
+
+const { tone } = Astro.props;
+---
+
+<span class="leaf leaf-shape" style={{ '--leaf-color': `var(--color-${tone})` }} aria-hidden="true"></span>
+
+<style>
+  .leaf {
+    --leaf-w: 32;
+    --leaf-h: 44;
+
+    display: block;
+    flex: none;
+    width: var(--leaf-size, 1.75rem);
+    background: var(--leaf-color);
+  }
+</style>

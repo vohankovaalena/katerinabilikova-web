@@ -1,0 +1,19 @@
+---
+interface Props {
+  height: string;
+}
+
+const { height } = Astro.props;
+---
+
+<svg aria-hidden="true" viewBox="98 25 623 760" style={{ height }}>
+  <path d="M356 784H247C165 784 99 717 99 635V26H207C289 26 356 93 356 175Z"></path><path d="M478 405L418 331C373 275 382 192 438 147L578 34L638 108C683 164 675 246 618 292Z"></path><path d="M720 759L606 781C520 797 437 740 421 654L380 438L494 417C580 401 663 457 679 544Z"></path>
+</svg>
+
+<style>
+  svg {
+    flex: none;
+    width: auto;
+    fill: var(--logo-color, currentColor);
+  }
+</style>

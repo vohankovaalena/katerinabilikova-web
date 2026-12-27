@@ -1,0 +1,26 @@
+---
+import Approaches from '@features/individuals/Approaches.astro';
+import ClosingPanel from '@features/individuals/ClosingPanel.astro';
+import Hero from '@features/individuals/Hero.astro';
+import Intro from '@features/individuals/Intro.astro';
+import TestimonialCards from '@features/testimonials/TestimonialCards.astro';
+import CooperationSteps from '@shared/components/CooperationSteps.astro';
+import Section from '@shared/components/Section.astro';
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Pro jednotlivce"
+  description="Individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti."
+  headerTone="mint"
+>
+  <Hero />
+  <Intro />
+  <Approaches />
+  <CooperationSteps title="Jak spolupráce probíhá?" />
+  <Section tone="mist">
+    <h2>Reference od jednotlivců</h2>
+    <TestimonialCards limit={2} />
+  </Section>
+  <ClosingPanel />
+</BaseLayout>

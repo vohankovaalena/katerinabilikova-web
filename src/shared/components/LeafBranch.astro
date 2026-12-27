@@ -1,0 +1,49 @@
+---
+/** Větvička z osmi listů. `grown` určuje, kolik párů už vyrostlo. */
+interface Props {
+  grown?: number;
+  watermark?: boolean;
+}
+
+const { grown = 4, watermark = false } = Astro.props;
+
+const leafPairs = [
+  { lower: 'M549 641L514 711C488 763 424 785 372 759L240 694L274 624C300 572 364 550 417 576Z', upper: 'M333 560L319 498C308 451 338 404 385 393L503 367L517 429C527 476 498 523 451 534Z' },
+  { lower: 'M797 535L763 605C737 658 673 679 620 653L489 588L523 519C549 466 613 444 666 470Z', upper: 'M581 455L567 392C557 345 586 298 634 288L752 261L766 323C776 371 747 418 699 428Z' },
+  { lower: 'M1048 434L1013 504C987 557 924 578 871 552L739 487L773 418C799 365 863 343 916 369Z', upper: 'M832 354L818 291C807 244 837 197 884 187L1002 160L1016 222C1027 270 997 316 950 327Z' },
+  { lower: 'M1297 328L1262 398C1236 451 1172 473 1120 447L988 382L1022 312C1048 259 1112 237 1165 263Z', upper: 'M1081 248L1067 186C1056 138 1086 92 1133 81L1251 54L1265 117C1276 164 1246 211 1199 221Z' },
+];
+---
+
+<svg class:list={{ watermark }} aria-hidden="true" viewBox="235 50 1067 722">
+  {leafPairs.map(({ lower, upper }, index) => (
+    <g class:list={{ dormant: index >= grown }}>
+      <path class="lower" d={lower} />
+      <path class="upper" d={upper} />
+    </g>
+  ))}
+</svg>
+
+<style>
+  svg {
+    flex: none;
+    width: 100%;
+    height: auto;
+  }
+
+  .lower {
+    fill: var(--color-forest);
+  }
+
+  .upper {
+    fill: var(--color-leaf);
+  }
+
+  .dormant path {
+    fill: var(--color-blush);
+  }
+
+  .watermark path {
+    fill: var(--color-forest-soft);
+  }
+</style>

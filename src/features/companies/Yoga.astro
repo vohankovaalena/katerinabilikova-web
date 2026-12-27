@@ -1,0 +1,50 @@
+---
+import photo from '@assets/photos/floor-talking.jpg';
+import Button from '@shared/components/Button.astro';
+import Leaf from '@shared/components/Leaf.astro';
+import LeafPhoto from '@shared/components/LeafPhoto.astro';
+import Section from '@shared/components/Section.astro';
+import { routes } from '@shared/config/routes';
+import { yogaOffers } from './data';
+---
+
+<Section tone="mint">
+  <div class="split">
+    <div class="stack">
+      <h2>Firemní jóga a wellbeing</h2>
+      <p class="lead">
+        Nabízím firmám lekce jógy a pohybové aktivity, které pomáhají uvolnit tělo, zklidnit mysl a na chvíli vystoupit
+        z každodenního pracovního tempa. Nemusíte mít žádné předchozí zkušenosti ani zvláštní fyzickou kondici.
+      </p>
+      <ul>
+        {yogaOffers.map((offer) => (
+          <li><Leaf tone="leaf" />{offer}</li>
+        ))}
+      </ul>
+      <Button href={routes.contact}>Zeptat se na jógu</Button>
+    </div>
+    <LeafPhoto image={photo} alt="Katka Bíliková sedí bosá na podlaze" focus="52% 60%" accent="berry" maxWidth="26.875rem" />
+  </div>
+</Section>
+
+<style>
+  h2 {
+    max-width: 32rem;
+  }
+
+  ul {
+    --leaf-size: 1rem;
+
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    color: var(--tone-heading);
+    font-size: var(--text-compact);
+    line-height: 1.5;
+  }
+</style>

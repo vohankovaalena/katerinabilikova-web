@@ -1,0 +1,40 @@
+---
+import photo from '@assets/photos/armchair.jpg';
+import Button from '@shared/components/Button.astro';
+import LeafPhoto from '@shared/components/LeafPhoto.astro';
+import Section from '@shared/components/Section.astro';
+import { contact, site } from '@shared/config/site';
+---
+
+<Section tone="mint">
+  <div class="split">
+    <LeafPhoto image={photo} alt="Katka Bíliková sedí v křesle" focus="70% 24%" accent="berry" maxWidth="26.25rem" />
+    <div class="stack">
+      <h2>Raději si rovnou vyberete termín?</h2>
+      <p class="lead">Úvodní konzultaci si můžete rezervovat přímo v kalendáři.</p>
+      {contact.calendarUrl ? <Button href={contact.calendarUrl}>Otevřít kalendář</Button> : <p>[Odkaz na kalendář]</p>}
+      <div class="billing">
+        <h3>Fakturační údaje</h3>
+        <address>
+          {contact.registeredName ?? `${site.name} [celé jméno dle rejstříku]`}<br />
+          {contact.registeredAddress ?? '[adresa sídla]'}<br />
+          IČ {contact.companyId ?? '[doplnit]'}
+        </address>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .billing {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 1.625rem;
+  }
+
+  address {
+    color: var(--tone-heading);
+    font-size: var(--text-compact);
+    font-style: normal;
+  }
+</style>

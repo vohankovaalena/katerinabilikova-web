@@ -1,0 +1,26 @@
+---
+import cutout from '@assets/photos/cutout-laughing.webp';
+import Button from '@shared/components/Button.astro';
+import CutoutPhoto from '@shared/components/CutoutPhoto.astro';
+import PageHero from '@shared/components/PageHero.astro';
+import { routes } from '@shared/config/routes';
+---
+
+<PageHero
+  tone="mint"
+  title="Firma poroste s lidmi, kteří rostou s ní"
+  lead="Pomáhám majitelům, HR i vedoucím lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost."
+>
+  <Button href={routes.contact}>Domluvit úvodní konzultaci zdarma</Button>
+  <CutoutPhoto
+    slot="visual"
+    image={cutout}
+    alt="Katka Bíliková se směje a gestikuluje"
+    backdrop="forest"
+    frame={{ width: 560, height: 600 }}
+    backdropShare={0.74}
+    personWidth="96%"
+    maxWidth="33.75rem"
+    priority
+  />
+</PageHero>

@@ -1,0 +1,27 @@
+---
+import TestimonialCard from './TestimonialCard.astro';
+import { individualTestimonials } from './data';
+
+interface Props {
+  limit?: number;
+  full?: boolean;
+}
+
+const { limit = individualTestimonials.length, full = false } = Astro.props;
+---
+
+<ul class="auto-grid section-body">
+  {individualTestimonials.slice(0, limit).map((testimonial) => (
+    <li><TestimonialCard testimonial={testimonial} full={full} /></li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    --grid-min: 19.375rem;
+  }
+
+  ul:has(> :nth-child(4)) {
+    --grid-min: 27.5rem;
+  }
+</style>

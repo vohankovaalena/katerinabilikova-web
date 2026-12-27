@@ -1,0 +1,62 @@
+---
+import QuoteMark from './QuoteMark.astro';
+import type { Testimonial } from './types';
+
+interface Props {
+  testimonial: Testimonial;
+  full?: boolean;
+}
+
+const { testimonial, full = false } = Astro.props;
+
+const paragraphs = full ? testimonial.paragraphs : [testimonial.excerpt];
+---
+
+<figure>
+  <QuoteMark />
+  <blockquote class:list={{ full }}>
+    {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </blockquote>
+  <figcaption><strong>{testimonial.author}</strong>{testimonial.role}</figcaption>
+</figure>
+
+<style>
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: 1.625rem;
+    height: 100%;
+    padding: clamp(2rem, 3vw, 2.75rem) clamp(1.5rem, 2.8vw, 2.5rem);
+    border-radius: var(--radius-card);
+    background: var(--tone-card);
+  }
+
+  blockquote {
+    display: grid;
+    gap: 0.875rem;
+    color: var(--tone-heading);
+    font-family: var(--font-heading);
+    font-size: 1.3125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .full {
+    color: inherit;
+    font-family: inherit;
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  figcaption {
+    margin-top: auto;
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  strong {
+    display: block;
+    color: var(--tone-heading);
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import LeafCardGrid from '@shared/components/LeafCardGrid.astro';
+import Section from '@shared/components/Section.astro';
+import type { Service } from './types';
+
+type Props = Service['formats'];
+
+const { title, lead, items, note } = Astro.props;
+---
+
+<Section tone="mint">
+  <h2>{title}</h2>
+  {lead && <p class="lead">{lead}</p>}
+  <LeafCardGrid items={items} />
+  {note && <p class="note">{note}</p>}
+</Section>
+
+<style>
+  .lead {
+    margin-top: 1.125rem;
+  }
+
+  .note {
+    max-width: 60rem;
+    margin-top: clamp(2rem, 3.6vw, 3.25rem);
+    color: var(--tone-heading);
+    font-family: var(--font-heading);
+    font-size: var(--text-statement);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+</style>

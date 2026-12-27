@@ -1,0 +1,64 @@
+---
+import Leaf from '@shared/components/Leaf.astro';
+import Section from '@shared/components/Section.astro';
+import { listLeafTone } from '@shared/utils/leaf-tone';
+import type { Service } from './types';
+
+type Props = Pick<Service, 'intro' | 'topics'>;
+
+const { intro, topics } = Astro.props;
+---
+
+<Section>
+  <div class="split split--top">
+    <h2>{intro.title}</h2>
+    <div class="stack">
+      {intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+  <h2 class="topics-title">S čím vám mohu pomoci</h2>
+  <ul class="auto-grid section-body">
+    {topics.map(({ title, text }, index) => (
+      <li>
+        <Leaf tone={listLeafTone(index)} />
+        <div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .topics-title {
+    margin-top: clamp(3.25rem, 6vw, 5.5rem);
+  }
+
+  ul {
+    --grid-min: 27.5rem;
+    --grid-gap: 2.75rem;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  li div {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+
+  li p {
+    font-size: var(--text-compact);
+  }
+
+  @media (width <= 37.5rem) {
+    ul {
+      --grid-gap: 1.5rem;
+    }
+  }
+</style>

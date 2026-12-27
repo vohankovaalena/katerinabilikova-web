@@ -1,0 +1,27 @@
+---
+import LeafCardGrid from '@shared/components/LeafCardGrid.astro';
+import Section from '@shared/components/Section.astro';
+import { topics } from './data';
+---
+
+<Section>
+  <div class="split split--top">
+    <h2>Uvažujete o změně práce nebo si potřebujete ujasnit, co dál?</h2>
+    <div class="stack">
+      <p class="lead">
+        Propojuji koučovací přístup s praktickými zkušenostmi z HR, vedení lidí a rozvoje zaměstnanců.
+      </p>
+      <p>
+        Získáte tak nejen prostor pro vlastní hledání a rozhodování, ale také odborný pohled a konkrétní doporučení.
+      </p>
+    </div>
+  </div>
+  <h2 class="topics-title">S čím vám mohu pomoci?</h2>
+  <LeafCardGrid items={topics} minCardWidth="20rem" />
+</Section>
+
+<style>
+  .topics-title {
+    margin-top: clamp(3.25rem, 6vw, 5.5rem);
+  }
+</style>

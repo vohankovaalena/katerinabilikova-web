@@ -1,0 +1,38 @@
+---
+interface Props {
+  tone?: 'white' | 'mist' | 'mint' | 'forest';
+  /** Prostor pod obsahem: `tight` před panelem s výzvou, `none` pro fotku usazenou na hraně. */
+  spaceAfter?: 'default' | 'tight' | 'none';
+}
+
+const { tone = 'white', spaceAfter = 'default' } = Astro.props;
+---
+
+<section class:list={['section', `space-after-${spaceAfter}`]} data-tone={tone}>
+  <slot name="decoration" />
+  <div class="content">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    position: relative;
+    overflow: hidden;
+    padding: var(--section-space) var(--page-gutter);
+  }
+
+  .space-after-tight {
+    padding-bottom: calc(var(--section-space) / 4);
+  }
+
+  .space-after-none {
+    padding-bottom: 0;
+  }
+
+  .content {
+    position: relative;
+    max-width: var(--content-width);
+    margin-inline: auto;
+  }
+</style>

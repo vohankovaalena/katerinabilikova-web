@@ -1,0 +1,23 @@
+---
+import Button from '@shared/components/Button.astro';
+import ContactFacts from '@shared/components/ContactFacts.astro';
+import Panel from '@shared/components/Panel.astro';
+import { routes } from '@shared/config/routes';
+---
+
+<Panel>
+  <h2>Úvodní firemní konzultace zdarma</h2>
+  <p>Ozvěte se mi s tím, co aktuálně řešíte. Společně probereme vaše potřeby a očekávání.</p>
+  <Button href={routes.contact}>Domluvit úvodní konzultaci zdarma</Button>
+  <ContactFacts />
+</Panel>
+
+<style>
+  h2 {
+    max-width: 40rem;
+  }
+
+  p {
+    max-width: 34rem;
+  }
+</style>

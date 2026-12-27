@@ -1,0 +1,167 @@
+---
+import { contact } from '@shared/config/site';
+
+const fields = [
+  { name: 'name', label: 'Jméno', type: 'text', autocomplete: 'name', required: true },
+  { name: 'email', label: 'E-mail', type: 'email', autocomplete: 'email', required: true },
+  { name: 'phone', label: 'Telefon (nepovinné)', type: 'tel', autocomplete: 'tel', required: false },
+] as const;
+
+const audiences = ['Firma', 'Jednotlivec'] as const;
+---
+
+<form data-tone="white" data-contact-form data-recipient={contact.email}>
+  <h2>Napište mi, co řešíte</h2>
+  <p>Ozvu se do [X] pracovních dnů.</p>
+  <div class="fields">
+    {fields.map(({ name, label, ...attributes }) => (
+      <label class="field">
+        {label}
+        <input name={name} {...attributes} />
+      </label>
+    ))}
+  </div>
+  <fieldset>
+    <legend>Píšu za</legend>
+    {audiences.map((audience, index) => (
+      <label class="option">
+        <input type="radio" name="audience" value={audience} checked={index === 0} />
+        {audience}
+      </label>
+    ))}
+  </fieldset>
+  <label class="field">
+    S čím přicházíte?
+    <textarea name="text" rows="5" required></textarea>
+  </label>
+  <button type="submit" disabled={!contact.email} aria-describedby="form-note">Odeslat zprávu</button>
+  <p id="form-note" class="note">
+    {contact.email ? 'Otevře se váš e-mailový program s připravenou zprávou.' : '[Odesílání se zapne po doplnění e-mailu]'}
+  </p>
+</form>
+
+<script>
+  import { buildMailtoUrl } from './contact-message';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const recipient = form.dataset.recipient;
+    if (!recipient) return;
+
+    const data = new FormData(form);
+    const read = (field: string): string => String(data.get(field) ?? '').trim();
+
+    window.location.href = buildMailtoUrl(recipient, {
+      name: read('name'),
+      email: read('email'),
+      phone: read('phone'),
+      audience: read('audience'),
+      text: read('text'),
+    });
+  });
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: 1.375rem;
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+    border-radius: 0 5rem 0 5rem;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr));
+    gap: 1.25rem;
+  }
+
+  .field,
+  legend {
+    color: var(--color-forest);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .field:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .field input,
+  textarea,
+  .option {
+    min-height: 3.375rem;
+    padding: 0.75rem 1.125rem;
+    border: 2px solid var(--color-forest);
+    border-radius: var(--radius-field);
+    background: var(--color-white);
+    color: var(--color-forest);
+    font-size: var(--text-compact);
+  }
+
+  .field input,
+  textarea {
+    width: 100%;
+    font-family: inherit;
+    font-weight: 400;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+
+  .option {
+    display: flex;
+    flex: 1 1 9.375rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .option input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--color-forest);
+  }
+
+  button {
+    justify-self: start;
+    min-height: 3.375rem;
+    padding: 0.75rem 2.125rem;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-lime);
+    color: var(--color-forest);
+    font: 600 var(--text-compact) var(--font-body);
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  .note {
+    font-size: var(--text-small);
+  }
+</style>

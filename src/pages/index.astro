@@ -1,0 +1,49 @@
+---
+import AboutTeaser from '@features/home/AboutTeaser.astro';
+import Hero from '@features/home/Hero.astro';
+import Highlights from '@features/home/Highlights.astro';
+import IndividualsTeaser from '@features/home/IndividualsTeaser.astro';
+import { situations } from '@features/home/data';
+import ServiceCards from '@features/services/ServiceCards.astro';
+import TestimonialCards from '@features/testimonials/TestimonialCards.astro';
+import ArrowLink from '@shared/components/ArrowLink.astro';
+import ConsultationPanel from '@shared/components/ConsultationPanel.astro';
+import CooperationSteps from '@shared/components/CooperationSteps.astro';
+import LeafCardGrid from '@shared/components/LeafCardGrid.astro';
+import Section from '@shared/components/Section.astro';
+import { routes } from '@shared/config/routes';
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Koučka a HR partnerka"
+  description="Koučink, rozvoj vedoucích a týmů, workshopy a HR partnerství pro firmy i kariérní poradenství pro jednotlivce. Příbram, Praha, Plzeň i online."
+  headerTone="forest"
+>
+  <Hero />
+  <Highlights />
+  <Section>
+    <h2>Poznáváte se?</h2>
+    <LeafCardGrid items={situations} />
+  </Section>
+  <Section tone="mist">
+    <h2>S čím vaší firmě pomohu</h2>
+    <ServiceCards />
+    <p class="more"><ArrowLink href={routes.companies}>Všechny služby pro firmy</ArrowLink></p>
+  </Section>
+  <IndividualsTeaser />
+  <CooperationSteps title="Jak bude naše spolupráce vypadat?" />
+  <AboutTeaser />
+  <Section spaceAfter="tight">
+    <h2>Co říkají klienti</h2>
+    <TestimonialCards limit={3} />
+    <p class="more"><ArrowLink href={routes.testimonials}>Všechny reference</ArrowLink></p>
+  </Section>
+  <ConsultationPanel />
+</BaseLayout>
+
+<style>
+  .more {
+    margin-top: 1.75rem;
+  }
+</style>

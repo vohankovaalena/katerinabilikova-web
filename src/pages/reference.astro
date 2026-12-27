@@ -1,0 +1,27 @@
+---
+import CaseStory from '@features/testimonials/CaseStory.astro';
+import CompanyQuotePlaceholder from '@features/testimonials/CompanyQuotePlaceholder.astro';
+import Hero from '@features/testimonials/Hero.astro';
+import TestimonialCards from '@features/testimonials/TestimonialCards.astro';
+import ConsultationPanel from '@shared/components/ConsultationPanel.astro';
+import Section from '@shared/components/Section.astro';
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Reference"
+  description="Co o spolupráci s Katkou Bílikovou říkají klienti: zkušenosti s koučinkem, kariérním poradenstvím a jógou."
+  headerTone="mint"
+>
+  <Hero />
+  <Section>
+    <h2>Jednotlivci</h2>
+    <TestimonialCards full />
+  </Section>
+  <Section tone="mist">
+    <h2>Firmy</h2>
+    <CompanyQuotePlaceholder prompt="Citace firemního klienta, 2–3 věty o tom, co se změnilo" />
+  </Section>
+  <CaseStory />
+  <ConsultationPanel />
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+/** Výřez postavy, který nahoře přesahuje barevný list. Rozměry `frame` určují poměr stran celé plochy. */
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  backdrop: 'forest' | 'leaf';
+  frame: { width: number; height: number };
+  /** Výška listu jako podíl z výšky plochy. */
+  backdropShare: number;
+  personWidth: string;
+  personRight?: string;
+  maxWidth: string;
+  priority?: boolean;
+}
+
+const {
+  image,
+  alt,
+  backdrop,
+  frame,
+  backdropShare,
+  personWidth,
+  personRight = '0%',
+  maxWidth,
+  priority = false,
+} = Astro.props;
+---
+
+<div
+  class="cutout"
+  style={{
+    '--backdrop': `var(--color-${backdrop})`,
+    '--frame-w': frame.width,
+    '--frame-h': frame.height,
+    '--leaf-w': frame.width,
+    '--leaf-h': frame.height * backdropShare,
+    '--person-width': personWidth,
+    '--person-right': personRight,
+    '--max-width': maxWidth,
+  }}
+>
+  <span class="accent leaf-shape" aria-hidden="true"></span>
+  <span class="backdrop leaf-shape" aria-hidden="true"></span>
+  <div class="mask">
+    <Image
+      class="person"
+      src={image}
+      alt={alt}
+      widths={[380, 560, 750]}
+      sizes={`(width <= 34rem) 90vw, ${maxWidth}`}
+      priority={priority}
+    />
+  </div>
+</div>
+
+<style>
+  .cutout {
+    position: relative;
+    width: 100%;
+    max-width: var(--max-width);
+    aspect-ratio: var(--frame-w) / var(--frame-h);
+    margin-inline: auto;
+  }
+
+  .accent {
+    --leaf-w: 3;
+    --leaf-h: 4;
+
+    position: absolute;
+    top: 2%;
+    left: -5%;
+    width: 20%;
+    background: var(--color-lime);
+    transform: rotate(52deg);
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: auto 0 0;
+    background: var(--backdrop);
+  }
+
+  /* Ořízne postavu podle zaobleného levého dolního rohu listu. */
+  .mask {
+    --mask-radius: calc(var(--leaf-roundness) * min(var(--leaf-w), var(--leaf-h)));
+
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 0 0 0 calc(var(--mask-radius) / var(--frame-w)) / 0 0 0
+      calc(var(--mask-radius) / var(--frame-h));
+  }
+
+  .person {
+    position: absolute;
+    right: var(--person-right);
+    bottom: -1px;
+    width: var(--person-width);
+    height: auto;
+  }
+</style>

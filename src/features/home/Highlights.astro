@@ -1,0 +1,42 @@
+---
+import { highlights } from './data';
+---
+
+<section class="highlights" data-tone="mint" aria-label="Zkušenosti v číslech">
+  <ul>
+    {highlights.map(({ value, label }) => (
+      <li>
+        <strong>{value}</strong>
+        {label}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .highlights {
+    padding: 3rem var(--page-gutter);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+    gap: 2rem;
+    max-width: var(--content-width);
+    margin-inline: auto;
+  }
+
+  li {
+    color: var(--tone-heading);
+    font-size: var(--text-compact);
+    line-height: 1.45;
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 2.7vw, 2.375rem);
+    line-height: 1.1;
+  }
+</style>

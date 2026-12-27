@@ -1,0 +1,28 @@
+---
+import Leaf from '@shared/components/Leaf.astro';
+import Section from '@shared/components/Section.astro';
+import { cardLeafTone } from '@shared/utils/leaf-tone';
+import { audience } from './data';
+---
+
+<Section>
+  <h2>Pro koho jsou moje služby?</h2>
+  <ul class="auto-grid section-body">
+    {audience.map(({ title, text }, index) => (
+      <li class="stack">
+        <Leaf tone={cardLeafTone(index)} />
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  ul {
+    --grid-min: 18rem;
+    --grid-gap: 3rem;
+    --leaf-size: 2.75rem;
+    --stack-gap: 1rem;
+  }
+</style>

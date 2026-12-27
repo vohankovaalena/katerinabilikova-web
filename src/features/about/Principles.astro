@@ -1,0 +1,10 @@
+---
+import LeafCardGrid from '@shared/components/LeafCardGrid.astro';
+import Section from '@shared/components/Section.astro';
+import { principles } from './data';
+---
+
+<Section tone="mint">
+  <h2>Jak pracuji</h2>
+  <LeafCardGrid items={principles} minCardWidth="19.375rem" />
+</Section>

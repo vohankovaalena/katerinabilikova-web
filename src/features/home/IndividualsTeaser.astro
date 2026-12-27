@@ -1,0 +1,22 @@
+---
+import photo from '@assets/photos/window-gaze.jpg';
+import Button from '@shared/components/Button.astro';
+import LeafPhoto from '@shared/components/LeafPhoto.astro';
+import Section from '@shared/components/Section.astro';
+import { routes } from '@shared/config/routes';
+---
+
+<Section tone="mint">
+  <div class="split">
+    <LeafPhoto image={photo} alt="Katka Bíliková se dívá z okna" heightRatio={5.2} focus="66% 38%" accent="berry" maxWidth="27.5rem" />
+    <div class="stack">
+      <h2>Hledáte svůj směr?</h2>
+      <p class="lead">
+        Uvažujete o změně práce, hledáte nové profesní směřování nebo si jen potřebujete ujasnit, co dál? Nabízím
+        individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové
+        možnosti.
+      </p>
+      <Button href={routes.individuals}>Pro jednotlivce</Button>
+    </div>
+  </div>
+</Section>

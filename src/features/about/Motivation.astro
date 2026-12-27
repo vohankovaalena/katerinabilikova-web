@@ -1,0 +1,18 @@
+---
+import Button from '@shared/components/Button.astro';
+import Panel from '@shared/components/Panel.astro';
+import { routes } from '@shared/config/routes';
+---
+
+<Panel>
+  <h2>Co mě naplňuje</h2>
+  <p class="lead">
+    Smysl své práce nacházím v každém člověku i týmu, který díky společné spolupráci získá nový pohled, větší jistotu
+    nebo odvahu udělat další krok.
+  </p>
+  <p>
+    Ať už jde o rozvoj člověka, fungování týmu nebo změnu ve firmě, největší radost mám z toho, když se věci začnou
+    skutečně posouvat.
+  </p>
+  <Button href={routes.contact}>Napište mi</Button>
+</Panel>

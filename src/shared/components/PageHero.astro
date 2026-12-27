@@ -1,0 +1,35 @@
+---
+import Section from '@shared/components/Section.astro';
+import type { ComponentProps } from 'astro/types';
+
+interface Props {
+  tone: ComponentProps<typeof Section>['tone'];
+  title: string;
+  lead: string;
+}
+
+const { tone, title, lead } = Astro.props;
+---
+
+<div class="page-hero">
+  <Section tone={tone}>
+    <div class="split">
+      <div class="stack">
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+        <slot />
+      </div>
+      <slot name="visual" />
+    </div>
+  </Section>
+</div>
+
+<style>
+  .page-hero {
+    --stack-gap: 1.75rem;
+  }
+
+  .page-hero > :global(section) {
+    padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  }
+</style>

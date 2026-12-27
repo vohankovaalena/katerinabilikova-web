@@ -1,0 +1,37 @@
+---
+import cutout from '@assets/photos/cutout-vest.webp';
+import ArrowLink from '@shared/components/ArrowLink.astro';
+import CutoutPhoto from '@shared/components/CutoutPhoto.astro';
+import Section from '@shared/components/Section.astro';
+import { routes } from '@shared/config/routes';
+---
+
+<Section tone="forest" spaceAfter="none">
+  <div class="split">
+    <div class="stack">
+      <h2>Pomohu vám rozsvítit žárovku</h2>
+      <p>
+        Věřím v lidi, jejich vnitřní sílu a schopnost nacházet vlastní řešení i v situacích, které se zpočátku zdají
+        složité. Nečekejte ode mě hotová řešení. Budu ale stát ve vašem rohu a v pravou chvíli vám nabídnu i upřímný
+        pohled.
+      </p>
+      <ArrowLink href={routes.about}>Více o mně</ArrowLink>
+    </div>
+    <CutoutPhoto
+      image={cutout}
+      alt="Katka Bíliková v pletené vestě se vzorem listů"
+      backdrop="leaf"
+      frame={{ width: 500, height: 600 }}
+      backdropShare={0.74}
+      personWidth="71%"
+      personRight="6%"
+      maxWidth="29.375rem"
+    />
+  </div>
+</Section>
+
+<style>
+  h2 {
+    max-width: 32rem;
+  }
+</style>

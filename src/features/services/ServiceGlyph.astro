@@ -1,0 +1,83 @@
+---
+import type { ServiceSlug } from '@shared/config/routes';
+
+interface Props {
+  slug: ServiceSlug;
+}
+
+interface GlyphLeaf {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  tone: 'forest' | 'leaf';
+  /** Další transformace po umístění středu listu na souřadnice x, y. */
+  transform?: string;
+}
+
+const LEAF_ROUNDNESS = 0.578;
+
+const glyphs: Record<ServiceSlug, readonly GlyphLeaf[]> = {
+  'rozvoj-vedoucich': [
+    { x: 28, y: 164, width: 42, height: 58, tone: 'forest' },
+    { x: 86, y: 144, width: 60, height: 98, tone: 'leaf' },
+    { x: 160, y: 112, width: 74, height: 162, tone: 'forest' },
+  ],
+  'rozvoj-tymu': [
+    { x: 58, y: 58, width: 72, height: 72, tone: 'forest' },
+    { x: 142, y: 58, width: 72, height: 72, tone: 'leaf', transform: 'rotate(90)' },
+    { x: 142, y: 142, width: 72, height: 72, tone: 'forest', transform: 'rotate(180)' },
+    { x: 58, y: 142, width: 72, height: 72, tone: 'leaf', transform: 'rotate(270)' },
+  ],
+  workshopy: [
+    { x: 56, y: 128, width: 72, height: 96, tone: 'forest' },
+    { x: 142, y: 128, width: 72, height: 96, tone: 'leaf', transform: 'scale(-1 1)' },
+    { x: 99, y: 42, width: 52, height: 52, tone: 'forest', transform: 'rotate(45)' },
+  ],
+  'hr-partnerstvi': [
+    { x: 62, y: 112, width: 76, height: 132, tone: 'leaf' },
+    { x: 146, y: 88, width: 76, height: 132, tone: 'forest' },
+  ],
+};
+
+function leafPath({ width, height }: GlyphLeaf): string {
+  const radius = LEAF_ROUNDNESS * Math.min(width, height);
+  const arc = `a${radius} ${radius} 0 0 1`;
+  return [
+    `M${-width / 2} ${-height / 2}`,
+    `h${width - radius}`,
+    `${arc} ${radius} ${radius}`,
+    `v${height - radius}`,
+    `h${radius - width}`,
+    `${arc} ${-radius} ${-radius}`,
+    'z',
+  ].join('');
+}
+
+const { slug } = Astro.props;
+---
+
+<svg aria-hidden="true" viewBox="0 0 200 200">
+  {glyphs[slug].map((leaf) => (
+    <path
+      class={leaf.tone}
+      d={leafPath(leaf)}
+      transform={`translate(${leaf.x} ${leaf.y}) ${leaf.transform ?? ''}`.trim()}
+    />
+  ))}
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .forest {
+    fill: var(--color-forest);
+  }
+
+  .leaf {
+    fill: var(--color-leaf);
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import LeafBranch from '@shared/components/LeafBranch.astro';
+import Section from '@shared/components/Section.astro';
+---
+
+<Section tone="mint">
+  <div class="branch" slot="decoration"><LeafBranch /></div>
+  <div class="stack">
+    <h1>Co se změnilo, řeknou nejlépe klienti</h1>
+    <p class="lead">Zkušenosti firem i jednotlivců, se kterými jsem pracovala.</p>
+  </div>
+</Section>
+
+<style>
+  .branch {
+    position: absolute;
+    right: -2.5rem;
+    bottom: -4.5rem;
+    width: 35rem;
+  }
+
+  h1 {
+    max-width: 40rem;
+  }
+
+  .lead {
+    max-width: 30rem;
+  }
+
+  @media (width <= 60rem) {
+    .branch {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import photo from '@assets/photos/window-standing.jpg';
+import Button from '@shared/components/Button.astro';
+import LeafPhoto from '@shared/components/LeafPhoto.astro';
+import PageHero from '@shared/components/PageHero.astro';
+import { routes } from '@shared/config/routes';
+---
+
+<PageHero
+  tone="forest"
+  title="Pomohu vám rozsvítit žárovku na pracovní či životní cestě"
+  lead="Věřím v lidi, jejich vnitřní sílu a schopnost nacházet vlastní řešení i v situacích, které se zpočátku zdají složité."
+>
+  <Button href={routes.contact}>Domluvit úvodní konzultaci</Button>
+  <LeafPhoto
+    slot="visual"
+    image={photo}
+    alt="Katka Bíliková stojí u okna"
+    heightRatio={4.9}
+    focus="60% 14%"
+    accent="lime"
+    maxWidth="29.375rem"
+    priority
+  />
+</PageHero>

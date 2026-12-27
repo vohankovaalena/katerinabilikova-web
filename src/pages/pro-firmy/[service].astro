@@ -1,0 +1,57 @@
+---
+import ServiceCards from '@features/services/ServiceCards.astro';
+import ServiceFormats from '@features/services/ServiceFormats.astro';
+import ServiceIntro from '@features/services/ServiceIntro.astro';
+import { services } from '@features/services/data';
+import type { Service } from '@features/services/types';
+import CompanyQuotePlaceholder from '@features/testimonials/CompanyQuotePlaceholder.astro';
+import Button from '@shared/components/Button.astro';
+import ConsultationPanel from '@shared/components/ConsultationPanel.astro';
+import LeafCardGrid from '@shared/components/LeafCardGrid.astro';
+import LeafPhoto from '@shared/components/LeafPhoto.astro';
+import PageHero from '@shared/components/PageHero.astro';
+import Section from '@shared/components/Section.astro';
+import { routes } from '@shared/config/routes';
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { service: service.slug }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const { hero, situations, intro, topics, formats } = service;
+const otherServices = services.filter(({ slug }) => slug !== service.slug);
+---
+
+<BaseLayout title={service.name} description={hero.lead} headerTone="forest">
+  <PageHero tone="forest" title={hero.title} lead={hero.lead}>
+    <Button href={routes.contact}>Domluvit úvodní konzultaci zdarma</Button>
+    <LeafPhoto
+      slot="visual"
+      image={hero.photo}
+      alt="Katka Bíliková"
+      heightRatio={4.7}
+      focus={hero.photoFocus}
+      accent="lime"
+      priority
+    />
+  </PageHero>
+  <Section tone="mist">
+    <h2>Poznáváte se?</h2>
+    <LeafCardGrid items={situations} />
+  </Section>
+  <ServiceIntro intro={intro} topics={topics} />
+  <ServiceFormats {...formats} />
+  <Section spaceAfter="tight">
+    <CompanyQuotePlaceholder prompt="Citace klienta k této službě, 2–3 věty o tom, co se změnilo" />
+  </Section>
+  <ConsultationPanel />
+  <Section tone="mist">
+    <h2>Další služby pro firmy</h2>
+    <ServiceCards items={otherServices} compact />
+  </Section>
+</BaseLayout>

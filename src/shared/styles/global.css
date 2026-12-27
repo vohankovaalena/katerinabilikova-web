@@ -1,0 +1,168 @@
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/gabarito';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+blockquote,
+fieldset {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--tone-heading);
+  font-family: var(--font-heading);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--text-page-title);
+}
+
+h2 {
+  max-width: 45rem;
+  font-size: var(--text-heading);
+}
+
+h3 {
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-berry);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-white);
+}
+
+/* Barevné prostředí: určuje pozadí a k němu čitelné barvy textu. */
+[data-tone] {
+  --tone-heading: var(--color-forest);
+  --tone-text: var(--color-text);
+  --tone-lead: var(--color-forest);
+  --tone-card: var(--color-white);
+
+  background: var(--tone-surface);
+  color: var(--tone-text);
+}
+
+[data-tone='white'] {
+  --tone-surface: var(--color-white);
+  --tone-card: var(--color-mist);
+}
+
+[data-tone='mist'] {
+  --tone-surface: var(--color-mist);
+}
+
+[data-tone='mint'] {
+  --tone-surface: var(--color-mint);
+}
+
+[data-tone='forest'] {
+  --tone-surface: var(--color-forest);
+  --tone-heading: var(--color-white);
+  --tone-text: var(--color-blush);
+  --tone-lead: var(--color-blush);
+}
+
+/* Rozvržení */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--stack-gap, 1.5rem);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(27.5rem, 100%), 1fr));
+  gap: var(--column-gap);
+  align-items: center;
+}
+
+.split--top {
+  align-items: start;
+}
+
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, 17.5rem), 100%), 1fr));
+  gap: var(--grid-gap);
+}
+
+.section-body {
+  margin-top: clamp(1.75rem, 3.6vw, 3.25rem);
+}
+
+.lead {
+  color: var(--tone-lead);
+  font-size: var(--text-lead);
+}
+
+/* Tvar listu pro prvek s poměrem stran --leaf-w : --leaf-h */
+.leaf-shape {
+  --leaf-radius: calc(var(--leaf-roundness) * min(var(--leaf-w), var(--leaf-h)));
+  --leaf-radius-x: calc(var(--leaf-radius) / var(--leaf-w));
+  --leaf-radius-y: calc(var(--leaf-radius) / var(--leaf-h));
+
+  aspect-ratio: var(--leaf-w) / var(--leaf-h);
+  border-radius: 0 var(--leaf-radius-x) 0 var(--leaf-radius-x) / 0 var(--leaf-radius-y) 0
+    var(--leaf-radius-y);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

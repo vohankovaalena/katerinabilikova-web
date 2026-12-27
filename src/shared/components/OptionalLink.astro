@@ -1,0 +1,20 @@
+---
+/** Odkaz na údaj, který zatím nemusí být vyplněný. Bez adresy vypíše zástupný text. */
+interface Props {
+  href?: string;
+  label?: string;
+  placeholder: string;
+}
+
+const { href, label, placeholder } = Astro.props;
+---
+
+{href ? <a href={href}>{label ?? placeholder}</a> : <span>[{placeholder}]</span>}
+
+<style>
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+</style>

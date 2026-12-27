@@ -1,0 +1,22 @@
+---
+import Hero from '@features/about/Hero.astro';
+import Journey from '@features/about/Journey.astro';
+import Motivation from '@features/about/Motivation.astro';
+import Personal from '@features/about/Personal.astro';
+import Principles from '@features/about/Principles.astro';
+import Qualifications from '@features/about/Qualifications.astro';
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="O mně"
+  description="Jsem koučka, HR partnerka a lektorka jógy. Mám akreditovaný výcvik EMCC a více než 150 individuálních koučovacích sezení."
+  headerTone="forest"
+>
+  <Hero />
+  <Journey />
+  <Principles />
+  <Qualifications />
+  <Personal />
+  <Motivation />
+</BaseLayout>

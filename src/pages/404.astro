@@ -1,0 +1,16 @@
+---
+import Button from '@shared/components/Button.astro';
+import Section from '@shared/components/Section.astro';
+import { routes } from '@shared/config/routes';
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Stránka nenalezena" description="Tahle stránka neexistuje." headerTone="mint" noIndex>
+  <Section tone="mint">
+    <div class="stack">
+      <h1>Tahle stránka tu není</h1>
+      <p class="lead">Možná se přestěhovala, nebo je v adrese překlep.</p>
+      <Button href={routes.home}>Zpět na úvod</Button>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import ServiceCard from './ServiceCard.astro';
+import { services } from './data';
+import type { Service } from './types';
+
+interface Props {
+  items?: readonly Service[];
+  compact?: boolean;
+}
+
+const { items = services, compact = false } = Astro.props;
+---
+
+<ul class="auto-grid section-body">
+  {items.map((service) => (
+    <li><ServiceCard service={service} compact={compact} /></li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    --grid-min: 16.25rem;
+    --grid-gap: 1.25rem;
+  }
+</style>

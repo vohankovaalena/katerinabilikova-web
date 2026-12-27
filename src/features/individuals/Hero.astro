@@ -1,0 +1,27 @@
+---
+import cutout from '@assets/photos/cutout-looking-up.webp';
+import Button from '@shared/components/Button.astro';
+import CutoutPhoto from '@shared/components/CutoutPhoto.astro';
+import PageHero from '@shared/components/PageHero.astro';
+import { routes } from '@shared/config/routes';
+---
+
+<PageHero
+  tone="mint"
+  title="Najděte svůj směr. Objevte svůj potenciál. Udělejte další krok."
+  lead="Individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti."
+>
+  <Button href={routes.contact}>Domluvit úvodní rozhovor</Button>
+  <CutoutPhoto
+    slot="visual"
+    image={cutout}
+    alt="Katka Bíliková se usmívá a dívá se vzhůru"
+    backdrop="forest"
+    frame={{ width: 560, height: 540 }}
+    backdropShare={0.8}
+    personWidth="99%"
+    personRight="-2%"
+    maxWidth="35rem"
+    priority
+  />
+</PageHero>

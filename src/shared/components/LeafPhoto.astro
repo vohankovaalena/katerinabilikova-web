@@ -1,0 +1,78 @@
+---
+import type { LeafTone } from '@shared/utils/leaf-tone';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  /** Výška listu při šířce 4. */
+  heightRatio?: number;
+  focus: string;
+  accent: Extract<LeafTone, 'lime' | 'berry'>;
+  maxWidth?: string;
+  priority?: boolean;
+}
+
+const { image, alt, heightRatio = 4.2, focus, accent, maxWidth = '28.75rem', priority = false } = Astro.props;
+---
+
+<div
+  class="leaf-photo"
+  style={{ '--max-width': maxWidth, '--photo-h': heightRatio, '--focus': focus, '--accent': `var(--color-${accent})` }}
+>
+  <span class="backdrop leaf-shape" aria-hidden="true"></span>
+  <span class="accent leaf-shape" aria-hidden="true"></span>
+  <Image
+    class="photo leaf-shape"
+    src={image}
+    alt={alt}
+    widths={[360, 540, 840]}
+    sizes={`(width <= 32rem) 85vw, ${maxWidth}`}
+    priority={priority}
+  />
+</div>
+
+<style>
+  .leaf-photo {
+    position: relative;
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-right: 9%;
+  }
+
+  .backdrop,
+  .accent {
+    --leaf-w: 3;
+    --leaf-h: 4;
+
+    position: absolute;
+  }
+
+  .backdrop {
+    right: 0;
+    bottom: -1.75rem;
+    width: 60%;
+    background: var(--color-leaf);
+  }
+
+  .accent {
+    top: 2%;
+    right: -3%;
+    width: 21%;
+    background: var(--accent);
+    transform: rotate(52deg);
+  }
+
+  .photo {
+    --leaf-w: 4;
+    --leaf-h: var(--photo-h);
+
+    position: relative;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+</style>

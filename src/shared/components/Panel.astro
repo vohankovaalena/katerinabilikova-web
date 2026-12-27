@@ -1,0 +1,39 @@
+---
+import LeafBranch from '@shared/components/LeafBranch.astro';
+import Section from '@shared/components/Section.astro';
+---
+
+<Section>
+  <div class="panel" data-tone="forest">
+    <div class="branch"><LeafBranch watermark /></div>
+    <div class="body stack">
+      <slot />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .panel {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2.5rem, 6vw, 5.25rem) clamp(1.625rem, 5.6vw, 5rem);
+    border-radius: var(--radius-panel);
+  }
+
+  .branch {
+    position: absolute;
+    right: -4.375rem;
+    bottom: -3.75rem;
+    width: 33.75rem;
+  }
+
+  .body {
+    position: relative;
+  }
+
+  @media (width <= 60rem) {
+    .branch {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+/** Místo pro referenci od firmy. Nahraďte, jakmile Katka dodá první citace firemních klientů. */
+import QuoteMark from './QuoteMark.astro';
+
+interface Props {
+  prompt: string;
+}
+
+const { prompt } = Astro.props;
+---
+
+<figure>
+  <QuoteMark />
+  <blockquote>[{prompt}]</blockquote>
+  <figcaption>[Jméno, pozice, firma]</figcaption>
+</figure>
+
+<style>
+  figure {
+    --leaf-size: 2rem;
+
+    display: grid;
+    justify-items: center;
+    gap: 1.75rem;
+    max-width: 56rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  blockquote {
+    color: var(--tone-heading);
+    font-family: var(--font-heading);
+    font-size: var(--text-statement);
+    font-weight: 500;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  figcaption {
+    font-size: var(--text-compact);
+  }
+</style>

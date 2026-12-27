@@ -1,0 +1,28 @@
+---
+import Audience from '@features/companies/Audience.astro';
+import Faq from '@features/companies/Faq.astro';
+import Hero from '@features/companies/Hero.astro';
+import Yoga from '@features/companies/Yoga.astro';
+import ServiceCards from '@features/services/ServiceCards.astro';
+import ConsultationPanel from '@shared/components/ConsultationPanel.astro';
+import CooperationSteps from '@shared/components/CooperationSteps.astro';
+import Section from '@shared/components/Section.astro';
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Pro firmy"
+  description="Pomáhám majitelům, HR i vedoucím lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost. Úvodní firemní konzultace je zdarma."
+  headerTone="mint"
+>
+  <Hero />
+  <Audience />
+  <Section tone="mist">
+    <h2>S čím vaší firmě pomohu</h2>
+    <ServiceCards />
+  </Section>
+  <CooperationSteps title="Jak bude naše spolupráce vypadat?" />
+  <Yoga />
+  <Faq />
+  <ConsultationPanel />
+</BaseLayout>
