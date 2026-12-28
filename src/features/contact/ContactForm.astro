@@ -48,10 +48,8 @@ const fields = [
     {t.message}
     <textarea name="text" rows="5" required></textarea>
   </label>
-  <Button type="submit" disabled={!contact.email} aria-describedby="form-note">{t.submit}</Button>
-  <p id="form-note" class="note">
-    {contact.email ? t.note : t.disabled}
-  </p>
+  <Button type="submit" disabled={!contact.email} aria-describedby={contact.email ? undefined : 'form-note'}>{t.submit}</Button>
+  {!contact.email && <p id="form-note" class="note">{t.disabled}</p>}
   <p class="note"><a href={getRoutes(locale).privacy}>{t.privacy}</a></p>
 </form>
 
