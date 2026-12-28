@@ -25,7 +25,7 @@ export const texts = {
       companies: 'Co nabízím firmám',
     },
     en: {
-      title: "People who grow. A company that doesn't rest on you alone.",
+      title: "People who grow. A company that doesn't rely on you alone.",
       lead: "<strong>I help</strong> business owners, managers and their teams work together better, <strong>develop people's potential and hand over responsibility</strong>. For individuals, I offer <strong>coaching and support in finding the next step in their career</strong>. In person, online, in Czech and English.",
       cta: freeConsultationCta.en,
       companies: 'What I offer companies',
