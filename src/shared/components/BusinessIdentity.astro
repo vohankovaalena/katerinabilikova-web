@@ -5,11 +5,12 @@ import { toLocale } from '@shared/i18n/locale';
 import { texts } from '@shared/i18n/texts';
 
 const t = texts.businessIdentity[toLocale(Astro.currentLocale)];
+const address = contact.registeredAddress;
 ---
 
 <address>
   {contact.registeredName ?? `${site.name} ${t.fullName}`}<br />
-  {contact.registeredAddress ?? t.address}<br />
+  {address ? `${address.street}, ${address.district}, ${address.postalCode} ${address.city}` : t.address}<br />
   {t.companyId} {contact.companyId ?? t.missing}
 </address>
 

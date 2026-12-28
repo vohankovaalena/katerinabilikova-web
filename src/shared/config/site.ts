@@ -6,7 +6,7 @@ interface SiteContact {
   linkedInUrl?: string;
   calendarUrl?: string;
   registeredName?: string;
-  registeredAddress?: string;
+  registeredAddress?: { street: string; district: string; postalCode: string; city: string };
   companyId?: string;
 }
 
@@ -21,6 +21,8 @@ export const contact: SiteContact = {
   phone: '+420 728 236 393',
   email: 'smolkova.kat@gmail.com',
   linkedInUrl: 'https://www.linkedin.com/in/kate%C5%99ina-b%C3%ADlikov%C3%A1-2a0111114/',
+  registeredName: 'Kateřina Bíliková',
+  registeredAddress: { street: 'K Hatím 512', district: 'Příbram III', postalCode: '261 01', city: 'Příbram' },
   companyId: '19424141',
 };
 
