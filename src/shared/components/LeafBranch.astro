@@ -3,11 +3,13 @@
 interface Props {
   grown?: number;
   watermark?: boolean;
+  /** Jeden list je červený. */
+  accent?: boolean;
   /** Po načtení stránky vyroste list po listu. */
   growing?: boolean;
 }
 
-const { grown = 4, watermark = false, growing = false } = Astro.props;
+const { grown = 4, watermark = false, accent = false, growing = false } = Astro.props;
 
 const leafPairs = [
   { lower: 'M549 641L514 711C488 763 424 785 372 759L240 694L274 624C300 572 364 550 417 576Z', upper: 'M333 560L319 498C308 451 338 404 385 393L503 367L517 429C527 476 498 523 451 534Z' },
@@ -17,7 +19,7 @@ const leafPairs = [
 ];
 ---
 
-<svg class:list={{ watermark, growing }} aria-hidden="true" viewBox="235 50 1067 722">
+<svg class:list={{ watermark, accent, growing }} aria-hidden="true" viewBox="235 50 1067 722">
   {leafPairs.map(({ lower, upper }, index) => (
     <g class:list={{ dormant: index >= grown }}>
       <path class="lower" style={{ '--order': 2 * index }} d={lower} />
@@ -47,6 +49,10 @@ const leafPairs = [
 
   .watermark path {
     fill: var(--color-forest-soft);
+  }
+
+  .accent g:nth-child(2) .upper {
+    fill: var(--color-berry);
   }
 
   /* Každý list roste ze své špičky u stonku. */
