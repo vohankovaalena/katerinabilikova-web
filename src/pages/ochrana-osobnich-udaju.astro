@@ -1,0 +1,12 @@
+---
+import PrivacyPolicy from '@features/privacy/PrivacyPolicy.astro';
+import { toLocale } from '@shared/i18n/locale';
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { texts } from './_texts';
+
+const t = texts.privacy[toLocale(Astro.currentLocale)];
+---
+
+<BaseLayout title={t.title} description={t.description} headerTone="mint">
+  <PrivacyPolicy />
+</BaseLayout>

@@ -1,6 +1,7 @@
 import type { Localized } from '@shared/i18n/locale';
+import type { TitledText } from '@shared/types';
 
-export const principles: Localized<readonly { title: string; text: string }[]> = {
+export const principles: Localized<readonly TitledText[]> = {
   cs: [
     {
       title: 'Otevírám nové dveře',

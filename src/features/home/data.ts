@@ -1,4 +1,5 @@
 import type { Localized } from '@shared/i18n/locale';
+import type { TitledText } from '@shared/types';
 
 export const highlights: Localized<readonly { value: string; label: string }[]> = {
   cs: [
@@ -15,7 +16,7 @@ export const highlights: Localized<readonly { value: string; label: string }[]> 
   ],
 };
 
-export const situations: Localized<readonly { title: string; text: string }[]> = {
+export const situations: Localized<readonly TitledText[]> = {
   cs: [
     { title: 'Všechno jde přes vás', text: 'Bez majitele se ve firmě nic nerozhodne a dovolená je jen na papíře.' },
     { title: 'Noví vedoucí tápou', text: 'Odborně jsou výborní, ale s lidmi si nevědí rady.' },

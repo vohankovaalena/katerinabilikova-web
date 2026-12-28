@@ -1,9 +1,12 @@
 ---
+import Button from '@shared/components/Button.astro';
+import { getRoutes } from '@shared/config/routes';
 import { contact } from '@shared/config/site';
 import { toLocale } from '@shared/i18n/locale';
 import { texts } from './texts';
 
-const t = texts.contactForm[toLocale(Astro.currentLocale)];
+const locale = toLocale(Astro.currentLocale);
+const t = texts.contactForm[locale];
 
 const fields = [
   { name: 'name', label: t.name, type: 'text', autocomplete: 'name', required: true },
@@ -12,7 +15,16 @@ const fields = [
 ] as const;
 ---
 
-<form data-tone="white" data-contact-form data-recipient={contact.email} data-subject={t.subject}>
+{/* Zprávu sestaví skript. Adresa a metoda jsou pojistka: bez skriptu by se údaje odeslaly v adrese stránky. */}
+<form
+  action={contact.email && `mailto:${contact.email}`}
+  method="post"
+  enctype="text/plain"
+  data-tone="white"
+  data-contact-form
+  data-recipient={contact.email}
+  data-subject={t.subject}
+>
   <h2>{t.title}</h2>
   <p>{t.reply}</p>
   <div class="fields">
@@ -36,10 +48,11 @@ const fields = [
     {t.message}
     <textarea name="text" rows="5" required></textarea>
   </label>
-  <button type="submit" disabled={!contact.email} aria-describedby="form-note">{t.submit}</button>
+  <Button type="submit" disabled={!contact.email} aria-describedby="form-note">{t.submit}</Button>
   <p id="form-note" class="note">
     {contact.email ? t.note : t.disabled}
   </p>
+  <p class="note"><a href={getRoutes(locale).privacy}>{t.privacy}</a></p>
 </form>
 
 <script>
@@ -68,9 +81,12 @@ const fields = [
 
 <style>
   form {
+    --button-padding: 2rem;
+
     display: grid;
     gap: 1.375rem;
     padding: clamp(1.75rem, 4vw, 3.5rem);
+    padding-bottom: 3.5rem;
     border-radius: 0 5rem 0 5rem;
   }
 
@@ -148,23 +164,15 @@ const fields = [
     accent-color: var(--color-forest);
   }
 
-  button {
+  form > :global(button) {
     justify-self: start;
-    min-height: 3.375rem;
-    padding: 0.75rem 2.125rem;
-    border: 0;
-    border-radius: var(--radius-control);
-    background: var(--color-lime);
-    color: var(--color-forest);
-    font: 600 var(--text-compact) var(--font-body);
-    cursor: pointer;
-  }
-
-  button:disabled {
-    cursor: not-allowed;
   }
 
   .note {
     font-size: var(--text-small);
+  }
+
+  .note a {
+    color: inherit;
   }
 </style>

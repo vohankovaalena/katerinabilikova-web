@@ -5,6 +5,7 @@ export const contentCs: Readonly<Record<ServiceSlug, ServiceContent>> = {
   'rozvoj-vedoucich': {
     name: 'Rozvoj vedoucích a talentovaných zaměstnanců',
     teaser: 'Rozvíjím potenciál zaměstnanců a posiluji vedoucí, aby firma nemusela stát na každodenním zapojení majitele.',
+    photoAlt: 'Katka Bíliková sedí v šedém křesle a usmívá se',
     hero: {
       title: 'Vedoucí, na které se můžete spolehnout',
       lead: 'Pomáhám firmám rozvíjet potenciál zaměstnanců a posilovat kompetence vedoucích pracovníků.',
@@ -73,6 +74,7 @@ export const contentCs: Readonly<Record<ServiceSlug, ServiceContent>> = {
   'rozvoj-tymu': {
     name: 'Rozvoj týmů a facilitace',
     teaser: 'Pomáhám týmům lépe komunikovat, hledat společná řešení a využívat potenciál každého člena.',
+    photoAlt: 'Katka Bíliková sedí na stoličce a s úsměvem gestikuluje',
     hero: {
       title: 'Týmy, které spolupracují',
       lead: 'Pomáhám týmům lépe komunikovat, hledat společná řešení a využívat potenciál každého člena.',
@@ -141,6 +143,7 @@ export const contentCs: Readonly<Record<ServiceSlug, ServiceContent>> = {
   workshopy: {
     name: 'Workshopy a vzdělávání',
     teaser: 'Praktické workshopy, které vycházejí z reálných pracovních situací a potřeb vaší firmy.',
+    photoAlt: 'Katka Bíliková v pletené vestě se vzorem listů',
     hero: {
       title: 'Vzdělávání, které přináší změnu',
       lead: 'Pomáhám firmám rozvíjet dovednosti zaměstnanců a vedoucích, zlepšovat vzájemnou komunikaci a hledat společná řešení.',
@@ -209,6 +212,7 @@ export const contentCs: Readonly<Record<ServiceSlug, ServiceContent>> = {
   'hr-partnerstvi': {
     name: 'HR partnerství a mentoring',
     teaser: 'Odborná podpora, mentoring a konzultace pro lidi, kteří ve firmách zodpovídají za HR.',
+    photoAlt: 'Katka Bíliková sedí na šedé pohovce',
     hero: {
       title: 'HR parťák, na kterého se můžete spolehnout',
       lead: 'Poskytuji odbornou podporu, mentoring a konzultace lidem, kteří ve firmách zodpovídají za HR a práci s lidmi.',

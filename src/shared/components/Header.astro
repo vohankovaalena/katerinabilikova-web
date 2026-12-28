@@ -1,8 +1,8 @@
 ---
-import Button from '@shared/components/Button.astro';
+import HeaderNavigation from '@shared/components/HeaderNavigation.astro';
 import LanguageSwitch from '@shared/components/LanguageSwitch.astro';
 import Logo from '@shared/components/Logo.astro';
-import { getMainNavigation, getRoutes } from '@shared/config/routes';
+import { getRoutes } from '@shared/config/routes';
 import { site } from '@shared/config/site';
 import { toLocale } from '@shared/i18n/locale';
 import { texts } from '@shared/i18n/texts';
@@ -16,12 +16,6 @@ const { tone } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const routes = getRoutes(locale);
 const t = texts.header[locale];
-
-const navigation = getMainNavigation(locale).map((item) => ({
-  ...item,
-  // Adresou úvodu začínají všechny stránky, proto se porovnává celá.
-  isCurrent: item.href === routes.home ? Astro.url.pathname === item.href : Astro.url.pathname.startsWith(item.href),
-}));
 ---
 
 <header data-tone={tone}>
@@ -31,19 +25,13 @@ const navigation = getMainNavigation(locale).map((item) => ({
       {site.name}
     </a>
     <nav class="wide" aria-label={t.menu}>
-      {navigation.map(({ label, href, isCurrent }) => (
-        <a class="link" href={href} aria-current={isCurrent ? 'true' : undefined}>{label}</a>
-      ))}
-      <Button href={routes.contact}>{t.cta}</Button>
+      <HeaderNavigation />
     </nav>
     <div class="language"><LanguageSwitch /></div>
     <details class="narrow">
       <summary>Menu</summary>
       <nav aria-label={t.menu} data-tone="white">
-        {navigation.map(({ label, href, isCurrent }) => (
-          <a class="link" href={href} aria-current={isCurrent ? 'true' : undefined}>{label}</a>
-        ))}
-        <Button href={routes.contact}>{t.cta}</Button>
+        <HeaderNavigation />
         <div class="menu-language"><LanguageSwitch /></div>
       </nav>
     </details>
@@ -82,21 +70,6 @@ const navigation = getMainNavigation(locale).map((item) => ({
     white-space: nowrap;
   }
 
-  .link {
-    padding-block: 0.75rem;
-    color: var(--tone-heading);
-    font-size: var(--text-compact);
-    font-weight: 500;
-    text-decoration: none;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 8px;
-  }
-
-  .link:hover,
-  .link[aria-current] {
-    text-decoration-line: underline;
-  }
-
   .wide {
     display: flex;
     align-items: center;
@@ -118,12 +91,6 @@ const navigation = getMainNavigation(locale).map((item) => ({
     border-radius: var(--radius-field);
     color: var(--tone-heading);
     font-weight: 600;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .narrow summary::-webkit-details-marker {
-    display: none;
   }
 
   .narrow nav {
@@ -137,10 +104,6 @@ const navigation = getMainNavigation(locale).map((item) => ({
     padding: 1.5rem 1.75rem 2rem;
     border-radius: var(--radius-card);
     box-shadow: 0 18px 50px rgb(10 35 28 / 28%);
-  }
-
-  .narrow .link:last-of-type {
-    margin-bottom: 0.875rem;
   }
 
   .menu-language {
@@ -160,6 +123,20 @@ const navigation = getMainNavigation(locale).map((item) => ({
 
   /* Na mobilu se přepínač jazyka vedle jména nevejde, je proto v menu. */
   @media (width <= 37.5rem) {
+    .bar {
+      gap: 1rem;
+    }
+
+    /* Při zvětšených rozestupech písma se jméno zalomí, místo aby vytlačilo menu z obrazovky. */
+    .brand {
+      line-height: 1.2;
+      white-space: normal;
+    }
+
+    .narrow {
+      flex: none;
+    }
+
     .language {
       display: none;
     }

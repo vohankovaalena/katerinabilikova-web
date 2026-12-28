@@ -1,13 +1,16 @@
 ---
-interface Props {
-  href: string;
-  variant?: 'primary' | 'outline';
-}
+import type { HTMLAttributes } from 'astro/types';
 
-const { href, variant = 'primary' } = Astro.props;
+type LinkProps = { href: string };
+type SubmitProps = { type: 'submit' } & Pick<HTMLAttributes<'button'>, 'disabled' | 'aria-describedby'>;
+
+type Props = (LinkProps | SubmitProps) & { variant?: 'primary' | 'outline' };
+
+const { variant = 'primary', ...attributes } = Astro.props;
+const Tag = 'href' in attributes ? 'a' : 'button';
 ---
 
-<a class:list={['button', variant]} href={href}><slot /></a>
+<Tag class:list={['button', variant]} {...attributes}><slot /></Tag>
 
 <style>
   .button {
@@ -15,18 +18,24 @@ const { href, variant = 'primary' } = Astro.props;
     align-items: center;
     justify-content: center;
     min-height: 3.375rem;
-    padding: 0.75rem clamp(1.25rem, 2.1vw, 1.875rem);
+    padding: 0.75rem var(--button-padding, clamp(1.25rem, 2.1vw, 1.875rem));
     border: 2px solid var(--color-lime);
     border-radius: var(--radius-control);
+    font-family: inherit;
     font-size: var(--text-compact);
     font-weight: 600;
     line-height: 1.25;
     text-align: center;
     text-decoration: none;
+    cursor: pointer;
     transition: transform 0.18s ease;
   }
 
-  .button:hover {
+  .button:disabled {
+    cursor: not-allowed;
+  }
+
+  .button:not(:disabled):hover {
     transform: translateY(-3px);
   }
 

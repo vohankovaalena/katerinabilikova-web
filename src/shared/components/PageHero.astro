@@ -1,14 +1,21 @@
 ---
+/** Úvod stránky: nadpis, výzva ke kontaktu a fotka ve tvaru listu. */
+import Button from '@shared/components/Button.astro';
+import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import Section from '@shared/components/Section.astro';
+import { getRoutes } from '@shared/config/routes';
+import { toLocale } from '@shared/i18n/locale';
 import type { ComponentProps } from 'astro/types';
 
-interface Props {
+interface Props extends Pick<ComponentProps<typeof LeafPhoto>, 'image' | 'alt' | 'heightRatio' | 'focus' | 'maxWidth'> {
   tone: ComponentProps<typeof Section>['tone'];
   title: string;
   lead: string;
+  cta: string;
 }
 
-const { tone, title, lead } = Astro.props;
+const { tone, title, lead, cta, ...photo } = Astro.props;
+const routes = getRoutes(toLocale(Astro.currentLocale));
 ---
 
 <div class="page-hero">
@@ -17,9 +24,9 @@ const { tone, title, lead } = Astro.props;
       <div class="stack">
         <h1>{title}</h1>
         <p class="lead">{lead}</p>
-        <slot />
+        <Button href={routes.contact}>{cta}</Button>
       </div>
-      <slot name="visual" />
+      <LeafPhoto {...photo} accent="lime" priority />
     </div>
   </Section>
 </div>

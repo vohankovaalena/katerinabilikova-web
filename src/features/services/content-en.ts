@@ -5,6 +5,7 @@ export const contentEn: Readonly<Record<ServiceSlug, ServiceContent>> = {
   'rozvoj-vedoucich': {
     name: 'Developing managers and talented employees',
     teaser: 'I develop employee potential and strengthen managers, so the company does not have to depend on the owner being involved every day.',
+    photoAlt: 'Katka Bíliková sitting in a grey armchair, smiling',
     hero: {
       title: 'Managers you can rely on',
       lead: 'I help companies develop the potential of their employees and strengthen the skills of their managers.',
@@ -73,6 +74,7 @@ export const contentEn: Readonly<Record<ServiceSlug, ServiceContent>> = {
   'rozvoj-tymu': {
     name: 'Team development and facilitation',
     teaser: 'I help teams communicate better, find shared solutions and use the potential of every member.',
+    photoAlt: 'Katka Bíliková sitting on a stool, smiling and gesturing',
     hero: {
       title: 'Teams that work together',
       lead: 'I help teams communicate better, find shared solutions and use the potential of every member.',
@@ -141,6 +143,7 @@ export const contentEn: Readonly<Record<ServiceSlug, ServiceContent>> = {
   workshopy: {
     name: 'Workshops and training',
     teaser: 'Practical workshops based on real work situations and the needs of your company.',
+    photoAlt: 'Katka Bíliková in a knitted cardigan with a leaf pattern',
     hero: {
       title: 'Training that brings change',
       lead: 'I help companies develop the skills of employees and managers, improve communication and find shared solutions.',
@@ -209,6 +212,7 @@ export const contentEn: Readonly<Record<ServiceSlug, ServiceContent>> = {
   'hr-partnerstvi': {
     name: 'HR partnership and mentoring',
     teaser: 'Professional support, mentoring and consultations for people responsible for HR in companies.',
+    photoAlt: 'Katka Bíliková sitting on a grey sofa',
     hero: {
       title: 'An HR partner you can rely on',
       lead: 'I provide professional support, mentoring and consultations to people responsible for HR and people management in companies.',

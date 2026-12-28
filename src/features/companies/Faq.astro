@@ -14,9 +14,9 @@ const t = texts.faq[locale];
     <h2>{t.title}</h2>
     <div>
       {faq[locale].map(({ question, answer }, index) => (
-        <details open={index === 0}>
+        <details class="disclosure" open={index === 0}>
           <summary>{question}<Leaf tone="berry" /></summary>
-          <div class="answer"><p>{answer}</p></div>
+          <div><p>{answer}</p></div>
         </details>
       ))}
     </div>
@@ -42,41 +42,9 @@ const t = texts.faq[locale];
     font-size: 1.4375rem;
     font-weight: 600;
     line-height: 1.3;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  /* Odpověď se rozbalí na výšku řádku mřížky. Starší prohlížeče ji zobrazí hned. */
-  details::details-content {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-  }
-
-  details[open]::details-content {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-
-  .answer {
-    min-height: 0;
-    overflow: hidden;
   }
 
   p {
     padding-block: 0.375rem 1.25rem;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    details::details-content {
-      transition:
-        grid-template-rows 0.4s ease,
-        opacity 0.4s ease,
-        content-visibility 0.4s allow-discrete;
-    }
   }
 </style>

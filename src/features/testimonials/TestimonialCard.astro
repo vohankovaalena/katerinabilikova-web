@@ -1,6 +1,7 @@
 ---
 import { toLocale } from '@shared/i18n/locale';
 import QuoteMark from './QuoteMark.astro';
+import { texts } from './texts';
 import type { Testimonial } from './types';
 
 interface Props {
@@ -10,7 +11,7 @@ interface Props {
 
 const { testimonial, full = false } = Astro.props;
 
-const isTranslated = toLocale(Astro.currentLocale) === 'en';
+const t = texts.testimonialCard[toLocale(Astro.currentLocale)];
 const paragraphs = full ? testimonial.paragraphs : [testimonial.excerpt];
 ---
 
@@ -20,8 +21,7 @@ const paragraphs = full ? testimonial.paragraphs : [testimonial.excerpt];
     {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
   </blockquote>
   <figcaption>
-    <strong>{testimonial.author}</strong>{testimonial.role}
-    {isTranslated && <span class="translated">Translated from Czech</span>}
+    <strong>{testimonial.author}</strong>{testimonial.role}{t.translationNote && ` (${t.translationNote})`}
   </figcaption>
 </figure>
 

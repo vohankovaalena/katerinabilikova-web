@@ -19,4 +19,9 @@ export const texts = {
       lead: 'Experiences of the companies and individuals I have worked with.',
     },
   }),
+  /** Reference jsou původně česky, poznámka o překladu je proto jen v angličtině. */
+  testimonialCard: localized<{ translationNote?: string }>({
+    cs: {},
+    en: { translationNote: 'Translated from Czech' },
+  }),
 };

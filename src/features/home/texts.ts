@@ -1,10 +1,11 @@
 import { localized } from '@shared/i18n/locale';
+import { freeConsultationCta } from '@shared/i18n/texts';
 
 export const texts = {
   aboutTeaser: localized({
     cs: {
       title: 'Pomohu vám rozsvítit žárovku',
-      text: 'Věřím v lidi, jejich vnitřní sílu a schopnost nacházet vlastní řešení i v situacích, které se zpočátku zdají složité. Nečekejte ode mě hotová řešení. Budu ale stát ve vašem rohu a v pravou chvíli vám nabídnu i upřímný pohled.',
+      text: 'Věřím v lidi, jejich vnitřní sílu a schopnost nacházet vlastní řešení i v situacích, které se zpočátku zdají složité. Nečekejte ode mě hotová řešení. Budu stát po vašem boku a v pravou chvíli vám nabídnu i upřímný pohled.',
       more: 'Více o mně',
       alt: 'Katka Bíliková v pletené vestě se vzorem listů',
     },
@@ -19,13 +20,13 @@ export const texts = {
     cs: {
       title: 'Lidé, kteří rostou. Firma, která nestojí jen na vás.',
       lead: 'Jsem Katka Bíliková, koučka a HR partnerka pro firmy i jednotlivce. Pracuji osobně i online, česky i anglicky.',
-      cta: 'Domluvit úvodní konzultaci zdarma',
+      cta: freeConsultationCta.cs,
       companies: 'Co nabízím firmám',
     },
     en: {
       title: "People who grow. A company that doesn't rest on you alone.",
       lead: "I'm Katka Bíliková, a coach and HR partner for companies and individuals. I work in person and online, in Czech and English.",
-      cta: 'Book a free initial consultation',
+      cta: freeConsultationCta.en,
       companies: 'What I offer companies',
     },
   }),

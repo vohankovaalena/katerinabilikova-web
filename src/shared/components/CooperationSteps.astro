@@ -2,6 +2,7 @@
 import LeafBranch from '@shared/components/LeafBranch.astro';
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
+import { texts } from '@shared/i18n/texts';
 
 interface Props {
   title: string;
@@ -9,20 +10,7 @@ interface Props {
 
 const { title } = Astro.props;
 
-const steps = {
-  cs: [
-    { title: 'Ozvete se', text: 'Ozvete se mi s tím, co aktuálně řešíte.' },
-    { title: 'Úvodní rozhovor', text: 'Společně probereme vaše potřeby a očekávání.' },
-    { title: 'Návrh na míru', text: 'Navrhnu vhodnou formu a rozsah spolupráce.' },
-    { title: 'Společná práce', text: 'Pustíme se do práce a průběžně vyhodnocujeme, kam se posouváme.' },
-  ],
-  en: [
-    { title: 'You get in touch', text: 'You tell me what you are dealing with right now.' },
-    { title: 'Initial conversation', text: 'Together we go through your needs and expectations.' },
-    { title: 'Tailored proposal', text: 'I suggest a suitable form and scope for our work.' },
-    { title: 'Working together', text: 'We get to work and regularly review the progress we are making.' },
-  ],
-}[toLocale(Astro.currentLocale)];
+const steps = texts.cooperationSteps[toLocale(Astro.currentLocale)];
 ---
 
 <Section>

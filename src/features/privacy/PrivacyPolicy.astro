@@ -1,0 +1,65 @@
+---
+import BusinessIdentity from '@shared/components/BusinessIdentity.astro';
+import OptionalLink from '@shared/components/OptionalLink.astro';
+import Section from '@shared/components/Section.astro';
+import { contact } from '@shared/config/site';
+import { toLocale } from '@shared/i18n/locale';
+import { policySections } from './data';
+import { texts } from './texts';
+
+const locale = toLocale(Astro.currentLocale);
+const t = texts.policy[locale];
+---
+
+<Section tone="mint">
+  <div class="stack">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+</Section>
+<Section>
+  <div class="policy">
+    <h2>{t.controller}</h2>
+    <BusinessIdentity />
+    <p>
+      <OptionalLink href={contact.email && `mailto:${contact.email}`} label={contact.email} placeholder="e-mail" /><br />
+      {contact.phone}
+    </p>
+    {policySections[locale].map(({ title, items, paragraphs }) => (
+      <>
+        <h2>{title}</h2>
+        {items && <ul>{items.map((item) => <li>{item}</li>)}</ul>}
+        {paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+      </>
+    ))}
+    <p>{t.complaint}<br /><OptionalLink href="https://uoou.gov.cz" label={t.authority} placeholder={t.authority} /></p>
+    <p>{t.validity}</p>
+  </div>
+</Section>
+
+<style>
+  .policy {
+    display: grid;
+    gap: 1rem;
+    max-width: 42rem;
+  }
+
+  h2 {
+    font-size: var(--text-title);
+  }
+
+  h2:not(:first-child) {
+    margin-top: 1.75rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.625rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  li::marker {
+    color: var(--color-berry);
+  }
+</style>

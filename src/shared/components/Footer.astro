@@ -2,7 +2,7 @@
 import emccLogo from '@assets/logos/emcc.jpg';
 import Logo from '@shared/components/Logo.astro';
 import OptionalLink from '@shared/components/OptionalLink.astro';
-import { getMainNavigation, getServiceNavigation } from '@shared/config/routes';
+import { getMainNavigation, getRoutes, getServiceNavigation } from '@shared/config/routes';
 import { contact, site, siteTexts } from '@shared/config/site';
 import { toLocale } from '@shared/i18n/locale';
 import { Image } from 'astro:assets';
@@ -61,7 +61,10 @@ const linkGroups = [
         />
       </div>
     </div>
-    <p class="note">{serviceArea}. {t.languages}</p>
+    <div class="note">
+      <p>{serviceArea}. {t.languages}</p>
+      <a href={getRoutes(locale).privacy}>{t.privacy}</a>
+    </div>
   </div>
 </footer>
 
@@ -132,11 +135,19 @@ const linkGroups = [
   }
 
   .note {
-    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
     margin-top: clamp(2rem, 4vw, 3.5rem);
     padding-top: 1.75rem;
     border-top: 1px solid var(--color-forest-line);
     font-size: var(--text-small);
+  }
+
+  .note a {
+    color: var(--color-white);
+    text-underline-offset: 4px;
   }
 
   @media (width <= 37.5rem) {

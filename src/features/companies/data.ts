@@ -1,6 +1,7 @@
 import type { Localized } from '@shared/i18n/locale';
+import type { TitledText } from '@shared/types';
 
-export const audience: Localized<readonly { title: string; text: string }[]> = {
+export const audience: Localized<readonly TitledText[]> = {
   cs: [
     {
       title: 'Majitelé a jednatelé',
@@ -56,6 +57,11 @@ export const faq: Localized<readonly { question: string; answer: string }[]> = {
       question: 'Jde to i online?',
       answer: 'Ano, spolupracuji také online, takže se můžeme spojit odkudkoliv. Domluvíme se i v angličtině.',
     },
+    {
+      question: 'Jaké máte zkušenosti?',
+      answer:
+        'Několik let jsem vedla lidi a podílela se na rozvoji HR procesů a firemní kultury v ziskovém i neziskovém sektoru. Mám akreditovaný koučovací výcvik EMCC a za sebou více než 150 individuálních koučovacích sezení a desítky týmových setkání.',
+    },
   ],
   en: [
     {
@@ -71,6 +77,11 @@ export const faq: Localized<readonly { question: string; answer: string }[]> = {
     {
       question: 'Can we work online?',
       answer: 'Yes, I also work online, so we can connect from anywhere. We can work in English too.',
+    },
+    {
+      question: 'What experience do you have?',
+      answer:
+        'For several years I managed people and helped develop HR processes and company culture in both the for-profit and non-profit sectors. I have EMCC-accredited coach training, more than 150 individual coaching sessions and dozens of team sessions behind me.',
     },
   ],
 };

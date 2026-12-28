@@ -1,4 +1,5 @@
 import { localized } from '@shared/i18n/locale';
+import { freeConsultationCta } from '@shared/i18n/texts';
 
 export const texts = {
   audience: localized({
@@ -13,13 +14,13 @@ export const texts = {
     cs: {
       title: 'Firma poroste s lidmi, kteří rostou s ní',
       lead: 'Pomáhám majitelům, HR i vedoucím lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost.',
-      cta: 'Domluvit úvodní konzultaci zdarma',
+      cta: freeConsultationCta.cs,
       alt: 'Katka Bíliková se směje a gestikuluje',
     },
     en: {
       title: 'A company grows with people who grow with it',
       lead: 'I help owners, HR and managers work better with people, develop teams and hand over responsibility.',
-      cta: 'Book a free initial consultation',
+      cta: freeConsultationCta.en,
       alt: 'Katka Bíliková laughing and gesturing',
     },
   }),

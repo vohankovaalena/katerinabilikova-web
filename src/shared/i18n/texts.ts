@@ -1,21 +1,55 @@
 import { localized } from './locale';
 
+/** Hlavní výzva webu, opakuje se na několika stránkách. */
+export const freeConsultationCta = localized({
+  cs: 'Domluvit úvodní konzultaci zdarma',
+  en: 'Book a free initial consultation',
+});
+
 export const texts = {
+  businessIdentity: localized({
+    cs: {
+      fullName: '[celé jméno dle rejstříku]',
+      address: '[adresa sídla]',
+      companyId: 'IČ',
+      missing: '[doplnit]',
+    },
+    en: {
+      fullName: '[full registered name]',
+      address: '[registered address]',
+      companyId: 'Company ID (IČ)',
+      missing: '[to be added]',
+    },
+  }),
   consultationPanel: localized({
     cs: {
       title: 'Úvodní firemní konzultace zdarma',
       text: 'Ozvěte se mi s tím, co aktuálně řešíte. Společně probereme vaše potřeby a očekávání.',
-      cta: 'Domluvit úvodní konzultaci zdarma',
+      cta: freeConsultationCta.cs,
     },
     en: {
       title: 'Free initial consultation for companies',
       text: 'Tell me what you are dealing with right now. Together we will go through your needs and expectations.',
-      cta: 'Book a free initial consultation',
+      cta: freeConsultationCta.en,
     },
   }),
   contactFacts: localized({
     cs: { phone: 'Telefon', email: 'E-mail', area: 'Kde působím' },
     en: { phone: 'Phone', email: 'Email', area: 'Where I work' },
+  }),
+  cooperationSteps: localized({
+    cs: [
+      { title: 'Ozvete se', text: 'Ozvete se mi s tím, co aktuálně řešíte.' },
+      { title: 'Úvodní rozhovor', text: 'Společně probereme vaše potřeby a očekávání.' },
+      { title: 'Návrh na míru', text: 'Navrhnu vhodnou formu a rozsah spolupráce.' },
+      { title: 'Společná práce', text: 'Pustíme se do práce a průběžně vyhodnocujeme, kam se posouváme.' },
+    ],
+    en: [
+      { title: 'You get in touch', text: 'You tell me what you are dealing with right now.' },
+      { title: 'Initial conversation', text: 'Together we go through your needs and expectations.' },
+      { title: 'Tailored proposal', text: 'I suggest a suitable form and scope for our work.' },
+      { title: 'Working together', text: 'We get to work and regularly review the progress we are making.' },
+    ],
   }),
   footer: localized({
     cs: {
@@ -28,6 +62,7 @@ export const texts = {
       companyId: 'IČ',
       missing: '[doplnit]',
       languages: 'Česky i anglicky.',
+      privacy: 'Ochrana osobních údajů',
       emcc: 'společně s ČAKO od roku 2018',
     },
     en: {
@@ -40,6 +75,7 @@ export const texts = {
       companyId: 'Company ID (IČ)',
       missing: '[to be added]',
       languages: 'In Czech and English.',
+      privacy: 'Privacy policy',
       emcc: 'together with ČAKO since 2018',
     },
   }),

@@ -24,7 +24,7 @@ const t = texts.serviceCard[locale];
       sizes="(width <= 37.5rem) 90vw, (width <= 76rem) 45vw, 20rem"
     />
   </div>
-  <details name="services">
+  <details class="disclosure" name="services">
     <summary>
       <span class="toggle leaf-shape" aria-hidden="true"></span>
       <h3>{service.name}</h3>
@@ -113,12 +113,7 @@ const t = texts.serviceCard[locale];
     display: grid;
     justify-items: start;
     gap: 1.125rem;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Rozkliknout jde celá karta, nejen nadpis. */
@@ -150,18 +145,6 @@ const t = texts.serviceCard[locale];
       var(--color-lime);
   }
 
-  /* Popis se rozbalí na výšku řádku mřížky. Starší prohlížeče ho zobrazí po rozkliknutí hned. */
-  details::details-content {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-  }
-
-  .description {
-    min-height: 0;
-    overflow: hidden;
-  }
-
   .description > div {
     display: grid;
     justify-items: start;
@@ -188,11 +171,6 @@ const t = texts.serviceCard[locale];
     opacity: 0.9;
   }
 
-  details[open]::details-content {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-
   details[open] .toggle {
     transform: rotate(45deg);
   }
@@ -205,8 +183,8 @@ const t = texts.serviceCard[locale];
 
     .card:hover details::details-content {
       grid-template-rows: 1fr;
+      visibility: visible;
       opacity: 1;
-      content-visibility: visible;
     }
 
     .card:hover .toggle {
@@ -221,18 +199,11 @@ const t = texts.serviceCard[locale];
         opacity 0.4s ease,
         transform 0.4s ease;
     }
-
-    details::details-content {
-      transition:
-        grid-template-rows 0.4s ease,
-        opacity 0.4s ease,
-        content-visibility 0.4s allow-discrete;
-    }
   }
 
   @media (width <= 37.5rem) {
     .card {
-      min-height: 22rem;
+      min-height: 24rem;
     }
   }
 </style>

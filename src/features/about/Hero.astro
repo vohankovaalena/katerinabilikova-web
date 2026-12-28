@@ -1,31 +1,10 @@
 ---
 import photo from '@assets/photos/thinking.jpg';
-import Button from '@shared/components/Button.astro';
-import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import PageHero from '@shared/components/PageHero.astro';
-import { getRoutes } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
 import { texts } from './texts';
 
-const locale = toLocale(Astro.currentLocale);
-const routes = getRoutes(locale);
-const t = texts.hero[locale];
+const t = texts.hero[toLocale(Astro.currentLocale)];
 ---
 
-<PageHero
-  tone="forest"
-  title={t.title}
-  lead={t.lead}
->
-  <Button href={routes.contact}>{t.cta}</Button>
-  <LeafPhoto
-    slot="visual"
-    image={photo}
-    alt={t.alt}
-    heightRatio={4.5}
-    focus="50% 50%"
-    accent="lime"
-    maxWidth="29.375rem"
-    priority
-  />
-</PageHero>
+<PageHero {...t} tone="forest" image={photo} heightRatio={4.5} focus="50% 50%" maxWidth="29.375rem" />

@@ -14,6 +14,7 @@ const localizedRoutes = {
     about: withBase('/o-mne/'),
     testimonials: withBase('/reference/'),
     contact: withBase('/kontakt/'),
+    privacy: withBase('/ochrana-osobnich-udaju/'),
   },
   en: {
     home: withBase('/en/'),
@@ -22,6 +23,7 @@ const localizedRoutes = {
     about: withBase('/en/about/'),
     testimonials: withBase('/en/testimonials/'),
     contact: withBase('/en/contact/'),
+    privacy: withBase('/en/privacy/'),
   },
 } as const;
 

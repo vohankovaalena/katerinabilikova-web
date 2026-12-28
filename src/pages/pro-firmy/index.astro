@@ -3,21 +3,25 @@ import Audience from '@features/companies/Audience.astro';
 import Faq from '@features/companies/Faq.astro';
 import Hero from '@features/companies/Hero.astro';
 import Yoga from '@features/companies/Yoga.astro';
+import { faq } from '@features/companies/data';
 import ServiceCards from '@features/services/ServiceCards.astro';
 import ConsultationPanel from '@shared/components/ConsultationPanel.astro';
 import CooperationSteps from '@shared/components/CooperationSteps.astro';
 import Section from '@shared/components/Section.astro';
 import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { faqSchema } from '@shared/seo/structured-data';
 import { texts } from '../_texts';
 
-const t = texts.companies[toLocale(Astro.currentLocale)];
+const locale = toLocale(Astro.currentLocale);
+const t = texts.companies[locale];
 ---
 
 <BaseLayout
   title={t.title}
   description={t.description}
   headerTone="mint"
+  schema={[faqSchema(faq[locale])]}
 >
   <Hero />
   <Audience />

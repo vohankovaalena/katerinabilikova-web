@@ -1,6 +1,7 @@
 import type { Localized } from '@shared/i18n/locale';
+import type { TitledText } from '@shared/types';
 
-export const topics: Localized<readonly { title: string; text: string }[]> = {
+export const topics: Localized<readonly TitledText[]> = {
   cs: [
     { title: 'Kariérní změna', text: 'Ujasnit si další profesní směřování a možnosti uplatnění.' },
     { title: 'Poznání vlastního potenciálu', text: 'Objevit své silné stránky, schopnosti a talenty.' },
@@ -19,7 +20,7 @@ export const topics: Localized<readonly { title: string; text: string }[]> = {
   ],
 };
 
-export const approaches: Localized<readonly { title: string; text: string }[]> = {
+export const approaches: Localized<readonly TitledText[]> = {
   cs: [
     { title: 'Koučink', text: 'Společně hledáme vaše vlastní odpovědi, cíle a cestu k jejich naplnění.' },
     {

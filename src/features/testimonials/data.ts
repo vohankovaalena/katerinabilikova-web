@@ -1,4 +1,5 @@
 import type { Localized } from '@shared/i18n/locale';
+import type { TitledText } from '@shared/types';
 import type { Testimonial } from './types';
 
 export const individualTestimonials: Localized<readonly Testimonial[]> = {
@@ -88,7 +89,7 @@ export const individualTestimonials: Localized<readonly Testimonial[]> = {
   ],
 };
 
-export const caseStory: Localized<readonly { title: string; text: string }[]> = {
+export const caseStory: Localized<readonly TitledText[]> = {
   cs: [
     { title: 'Situace', text: '[S čím klient přišel]' },
     { title: 'Co jsme dělali', text: '[Forma a průběh spolupráce]' },

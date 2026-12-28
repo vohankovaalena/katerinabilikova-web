@@ -23,6 +23,7 @@ const t = texts.photoLogo[toLocale(Astro.currentLocale)];
   <div class="leg leaf-shape">
     <Image src={armchair} alt={t.armchair} {widths} {sizes} priority />
   </div>
+  <span class="bud leaf-shape" aria-hidden="true"></span>
 </div>
 
 <script>
@@ -100,5 +101,21 @@ const t = texts.photoLogo[toLocale(Astro.currentLocale)];
     top: 50.6%;
     left: 50.5%;
     width: 44.2%;
+  }
+
+  /* Červený lístek v mezeře mezi rameny písmene */
+  .bud {
+    --leaf-w: 3;
+    --leaf-h: 4;
+    --tilt: 52deg;
+    --gather-from: 1.5rem -2rem;
+    --gather-tilt: 24deg;
+    --gather-time: 1.2s;
+    --gather-delay: 0.35s;
+
+    top: 39.5%;
+    left: 86%;
+    width: 10%;
+    background: var(--color-berry);
   }
 </style>

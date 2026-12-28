@@ -21,6 +21,7 @@ export const contact: SiteContact = {
   phone: '+420 728 236 393',
   email: 'smolkova.kat@gmail.com',
   linkedInUrl: 'https://www.linkedin.com/in/kate%C5%99ina-b%C3%ADlikov%C3%A1-2a0111114/',
+  companyId: '19424141',
 };
 
 export const siteTexts: Localized<{ tagline: string; serviceArea: string }> = {

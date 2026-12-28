@@ -5,15 +5,14 @@ import ServiceIntro from '@features/services/ServiceIntro.astro';
 import { getServices } from '@features/services/data';
 import type { Service } from '@features/services/types';
 import CompanyQuotePlaceholder from '@features/testimonials/CompanyQuotePlaceholder.astro';
-import Button from '@shared/components/Button.astro';
 import ConsultationPanel from '@shared/components/ConsultationPanel.astro';
 import LeafCardGrid from '@shared/components/LeafCardGrid.astro';
-import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import PageHero from '@shared/components/PageHero.astro';
 import Section from '@shared/components/Section.astro';
-import { getRoutes, servicePath } from '@shared/config/routes';
+import { getMainNavigation, getRoutes, serviceHref, servicePath } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { breadcrumbSchema, serviceSchema } from '@shared/seo/structured-data';
 import { texts } from '../_texts';
 
 export function getStaticPaths() {
@@ -28,24 +27,28 @@ const { service } = Astro.props;
 const { hero, situations, intro, topics, formats } = service;
 
 const locale = toLocale(Astro.currentLocale);
-const routes = getRoutes(locale);
 const otherServices = getServices(locale).filter(({ slug }) => slug !== service.slug);
 const t = texts.service[locale];
+
+const routes = getRoutes(locale);
+const url = new URL(serviceHref(service.slug, locale), Astro.site);
+const parents = getMainNavigation(locale).filter(({ href }) => href === routes.home || href === routes.companies);
+const schema = [
+  serviceSchema(url, { name: service.name, description: service.teaser, url: url.href }),
+  breadcrumbSchema(url, [...parents, { label: service.name, href: url.href }]),
+];
 ---
 
-<BaseLayout title={service.name} description={hero.lead} headerTone="forest">
-  <PageHero tone="forest" title={hero.title} lead={hero.lead}>
-    <Button href={routes.contact}>{t.cta}</Button>
-    <LeafPhoto
-      slot="visual"
-      image={service.photo}
-      alt="Katka Bíliková"
-      heightRatio={4.7}
-      focus={service.photoFocus}
-      accent="lime"
-      priority
-    />
-  </PageHero>
+<BaseLayout title={service.name} description={hero.lead} headerTone="forest" {schema}>
+  <PageHero
+    {...hero}
+    cta={t.cta}
+    tone="forest"
+    image={service.photo}
+    alt={service.photoAlt}
+    heightRatio={4.7}
+    focus={service.photoFocus}
+  />
   <Section tone="mist">
     <h2>{t.situations}</h2>
     <LeafCardGrid items={situations} />

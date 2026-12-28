@@ -1,6 +1,6 @@
-# AGENTS.md
+# Pravidla projektu
 
-Pravidla pro každého, kdo upravuje tento projekt (lidi i nástroje). Dodržujte je při všech změnách.
+Platí pro každého, kdo web upravuje.
 
 ## Projekt
 
@@ -41,14 +41,17 @@ src/
 │   ├── individuals/   Pro jednotlivce
 │   ├── about/         O mně
 │   ├── testimonials/  reference a jejich karty
-│   └── contact/       kontakt, formulář, rezervace
+│   ├── contact/       kontakt, formulář, rezervace
+│   └── privacy/       ochrana osobních údajů
 ├── shared/
 │   ├── components/    prvky použité ve více celcích
 │   ├── config/        údaje o webu (`site.ts`) a adresy s navigací (`routes.ts`)
 │   ├── i18n/          typy a určení jazyka stránky
 │   ├── layouts/       kostra stránky a SEO
+│   ├── seo/           strukturovaná data (schema.org) pro vyhledávače
 │   ├── styles/        designové tokeny a globální styly
-│   └── utils/         malé čisté funkce
+│   ├── utils/         malé čisté funkce
+│   └── types.ts       typy společné více celkům
 ├── assets/photos/     zdrojové fotky, optimalizuje je Astro
 └── middleware.ts      pevné mezery za jednopísmennými předložkami v celém HTML
 ```
@@ -67,6 +70,8 @@ neimportuje z `features`. Když stránka potřebuje obsah dvou celků, složí j
   Komponenta si vezme `const t = texts.hero[locale]` a v šabloně píše `{t.title}`, nikdy podmínku podle jazyka. Každou změnu textu udělejte v obou jazycích.
 - **Obsah:** opakující se obsah (seznamy, karty) patří do `data.ts`, jednorázový text přímo do komponenty.
 - **Zástupné údaje:** co chybí, zůstává v hranatých závorkách. Nic si nevymýšlejte.
+- **SEO:** nová stránka potřebuje vlastní titulek a popis v `pages/_texts.ts`. Do strukturovaných dat a `llms.txt` patří jen údaje,
+  které jsou i na webu, zástupné texty se vynechávají samy (`isComplete`).
 - **Obrázky:** přes `<Image>` z `astro:assets`, s výstižným `alt`. Fotka v úvodu stránky má `priority`.
 - **Skripty:** jen když nestačí HTML a CSS.
 

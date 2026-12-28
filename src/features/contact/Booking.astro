@@ -1,9 +1,10 @@
 ---
 import photo from '@assets/photos/armchair.jpg';
+import BusinessIdentity from '@shared/components/BusinessIdentity.astro';
 import Button from '@shared/components/Button.astro';
 import LeafPhoto from '@shared/components/LeafPhoto.astro';
 import Section from '@shared/components/Section.astro';
-import { contact, site } from '@shared/config/site';
+import { contact } from '@shared/config/site';
 import { toLocale } from '@shared/i18n/locale';
 import { texts } from './texts';
 
@@ -19,11 +20,7 @@ const t = texts.booking[toLocale(Astro.currentLocale)];
       {contact.calendarUrl ? <Button href={contact.calendarUrl}>{t.cta}</Button> : <p>{t.noCalendar}</p>}
       <div class="billing">
         <h3>{t.billing}</h3>
-        <address>
-          {contact.registeredName ?? `${site.name} ${t.fullName}`}<br />
-          {contact.registeredAddress ?? t.address}<br />
-          {t.companyId} {contact.companyId ?? t.missing}
-        </address>
+        <BusinessIdentity />
       </div>
     </div>
   </div>
@@ -34,11 +31,5 @@ const t = texts.booking[toLocale(Astro.currentLocale)];
     display: grid;
     gap: 0.5rem;
     padding-top: 1.625rem;
-  }
-
-  address {
-    color: var(--tone-heading);
-    font-size: var(--text-compact);
-    font-style: normal;
   }
 </style>

@@ -1,10 +1,6 @@
 import type { ServiceSlug } from '@shared/config/routes';
+import type { TitledText } from '@shared/types';
 import type { ImageMetadata } from 'astro';
-
-interface TitledText {
-  title: string;
-  text: string;
-}
 
 export interface ServicePhoto {
   photo: ImageMetadata;
@@ -16,6 +12,7 @@ export interface ServicePhoto {
 export interface ServiceContent {
   name: string;
   teaser: string;
+  photoAlt: string;
   hero: {
     title: string;
     lead: string;

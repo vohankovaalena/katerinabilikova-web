@@ -1,0 +1,22 @@
+---
+/** Jméno, sídlo a IČ podnikatelky. */
+import { contact, site } from '@shared/config/site';
+import { toLocale } from '@shared/i18n/locale';
+import { texts } from '@shared/i18n/texts';
+
+const t = texts.businessIdentity[toLocale(Astro.currentLocale)];
+---
+
+<address>
+  {contact.registeredName ?? `${site.name} ${t.fullName}`}<br />
+  {contact.registeredAddress ?? t.address}<br />
+  {t.companyId} {contact.companyId ?? t.missing}
+</address>
+
+<style>
+  address {
+    color: var(--tone-heading);
+    font-size: var(--text-compact);
+    font-style: normal;
+  }
+</style>
