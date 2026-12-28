@@ -6,6 +6,11 @@ export const contentCs: Readonly<Record<ServiceSlug, ServiceContent>> = {
     name: 'Rozvoj vedoucích a talentovaných zaměstnanců',
     teaser: 'Rozvíjím potenciál zaměstnanců a posiluji vedoucí, aby firma nemusela stát na každodenním zapojení majitele.',
     photoAlt: 'Katka Bíliková sedí v šedém křesle a usmívá se',
+    cardPhotoAlt: 'Ruce kolegů skládají dohromady dílky dřevěného puzzle',
+    seo: {
+      title: 'Rozvoj vedoucích a talentovaných zaměstnanců',
+      description: 'Koučink a rozvoj vedoucích ve firmách: delegování, zpětná vazba, předávání odpovědnosti i podpora nových manažerů. Příbram, Praha, Plzeň i online.',
+    },
     hero: {
       title: 'Vedoucí, na které se můžete spolehnout',
       lead: 'Pomáhám firmám rozvíjet potenciál zaměstnanců a posilovat kompetence vedoucích pracovníků.',
@@ -75,6 +80,11 @@ export const contentCs: Readonly<Record<ServiceSlug, ServiceContent>> = {
     name: 'Rozvoj týmů a facilitace',
     teaser: 'Pomáhám týmům lépe komunikovat, hledat společná řešení a využívat potenciál každého člena.',
     photoAlt: 'Katka Bíliková sedí na stoličce a s úsměvem gestikuluje',
+    cardPhotoAlt: 'Členové týmu spojují ruce nad hlavami',
+    seo: {
+      title: 'Rozvoj týmů a facilitace',
+      description: 'Facilitace a rozvojová setkání pro týmy: lepší komunikace, vyjasněné role, řešení konfliktů a konkrétní dohody. Příbram, Praha, Plzeň i online.',
+    },
     hero: {
       title: 'Týmy, které spolupracují',
       lead: 'Pomáhám týmům lépe komunikovat, hledat společná řešení a využívat potenciál každého člena.',
@@ -144,6 +154,11 @@ export const contentCs: Readonly<Record<ServiceSlug, ServiceContent>> = {
     name: 'Workshopy a vzdělávání',
     teaser: 'Praktické workshopy, které vycházejí z reálných pracovních situací a potřeb vaší firmy.',
     photoAlt: 'Katka Bíliková v pletené vestě se vzorem listů',
+    cardPhotoAlt: 'Kolegyně u společného stolu s notebooky a grafy, za nimi nástěnka s lístečky',
+    seo: {
+      title: 'Firemní workshopy a vzdělávání',
+      description: 'Praktické workshopy na míru firmě: komunikace a asertivita, manažerské dovednosti, zvládání náročných situací a změn. Příbram, Praha, Plzeň i online.',
+    },
     hero: {
       title: 'Vzdělávání, které přináší změnu',
       lead: 'Pomáhám firmám rozvíjet dovednosti zaměstnanců a vedoucích, zlepšovat vzájemnou komunikaci a hledat společná řešení.',
@@ -213,6 +228,11 @@ export const contentCs: Readonly<Record<ServiceSlug, ServiceContent>> = {
     name: 'HR partnerství a mentoring',
     teaser: 'Odborná podpora, mentoring a konzultace pro lidi, kteří ve firmách zodpovídají za HR.',
     photoAlt: 'Katka Bíliková sedí na šedé pohovce',
+    cardPhotoAlt: 'Dva kolegové jdou s hrnky kávy světlou kanceláří a povídají si',
+    seo: {
+      title: 'HR partner pro malé a střední firmy',
+      description: 'Externí HR partner pro malé a střední firmy: konzultace, mentoring a nastavení procesů od náboru po hodnocení. Příbram, Praha, Plzeň i online.',
+    },
     hero: {
       title: 'HR parťák, na kterého se můžete spolehnout',
       lead: 'Poskytuji odbornou podporu, mentoring a konzultace lidem, kteří ve firmách zodpovídají za HR a práci s lidmi.',
@@ -240,6 +260,7 @@ export const contentCs: Readonly<Record<ServiceSlug, ServiceContent>> = {
       paragraphs: [
         'Ať už jste na HR sami, řešíte nové výzvy, potřebujete si ověřit svůj postup nebo hledáte inspiraci, nabízím vám zkušeného partnera, se kterým můžete sdílet témata, hledat řešení a získat nový pohled na věc.',
         'Pomáhám HR posouvat od každodenní operativy k systematičtější a koncepčnější práci. Společně hledáme cesty, jak nastavit funkční procesy, podpořit vedoucí a lépe reagovat na potřeby zaměstnanců i firmy.',
+        'S malými a středními firmami spolupracuji osobně v Příbrami a okolí, v Praze a Plzni, odkudkoliv jinud online.',
       ],
     },
     topics: [

@@ -6,17 +6,29 @@ import Intro from '@features/individuals/Intro.astro';
 import TestimonialCards from '@features/testimonials/TestimonialCards.astro';
 import CooperationSteps from '@shared/components/CooperationSteps.astro';
 import Section from '@shared/components/Section.astro';
+import { getMainNavigation, getRoutes } from '@shared/config/routes';
 import { toLocale } from '@shared/i18n/locale';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { breadcrumbSchema, serviceSchema } from '@shared/seo/structured-data';
 import { texts } from './_texts';
 
-const t = texts.individuals[toLocale(Astro.currentLocale)];
+const locale = toLocale(Astro.currentLocale);
+const routes = getRoutes(locale);
+const t = texts.individuals[locale];
+
+const url = new URL(routes.individuals, Astro.site);
+const path = getMainNavigation(locale).filter(({ href }) => href === routes.home || href === routes.individuals);
+const schema = [
+  serviceSchema(url, { locale, name: t.title, description: t.description, url: url.href }),
+  breadcrumbSchema(url, path),
+];
 ---
 
 <BaseLayout
   title={t.title}
   description={t.description}
   headerTone="mint"
+  {schema}
 >
   <Hero />
   <Intro />

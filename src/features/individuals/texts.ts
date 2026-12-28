@@ -26,13 +26,13 @@ export const texts = {
   hero: localized({
     cs: {
       title: 'Najděte svůj směr. Objevte svůj potenciál. Udělejte další krok.',
-      lead: 'Individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti.',
+      lead: 'Individuální koučink a kariérní poradenství v Příbrami, Praze, Plzni i online. Pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti.',
       cta: 'Domluvit úvodní rozhovor',
       alt: 'Katka Bíliková se usmívá a dívá se vzhůru',
     },
     en: {
       title: 'Find your direction. Discover your potential. Take the next step.',
-      lead: 'One-to-one coaching and career counselling for people who want to know their strengths better and find new possibilities.',
+      lead: 'One-to-one coaching and career counselling in Příbram, Prague, Pilsen and online. For people who want to know their strengths better and find new possibilities.',
       cta: 'Book an initial conversation',
       alt: 'Katka Bíliková smiling and looking up',
     },

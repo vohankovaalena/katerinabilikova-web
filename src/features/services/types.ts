@@ -13,6 +13,9 @@ export interface ServiceContent {
   name: string;
   teaser: string;
   photoAlt: string;
+  cardPhotoAlt: string;
+  /** Titulek a popis stránky pro vyhledávače. */
+  seo: { title: string; description: string };
   hero: {
     title: string;
     lead: string;

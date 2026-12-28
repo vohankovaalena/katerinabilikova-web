@@ -52,6 +52,11 @@ export const faq: Localized<readonly { question: string; answer: string }[]> = {
       question: 'Jak dlouho spolupráce trvá?',
       answer: 'Formu a rozsah navrhnu po úvodním rozhovoru. [Doplnit obvyklou délku spolupráce]',
     },
+    {
+      question: 'Pracujete i s malými firmami?',
+      answer:
+        'Ano, jsem HR partner pro malé i střední firmy, a to i tam, kde HR nemá nikdo na starosti. Podle potřeby zvolíme jednorázovou konzultaci, pravidelný mentoring nebo průběžné HR partnerství.',
+    },
     { question: 'Kde působíte?', answer: 'Působím v Příbrami a okolí, Praze a Plzni.' },
     {
       question: 'Jde to i online?',
@@ -72,6 +77,11 @@ export const faq: Localized<readonly { question: string; answer: string }[]> = {
     {
       question: 'How long does the collaboration take?',
       answer: 'I will suggest the form and scope after our initial conversation. [Add the usual length of collaboration]',
+    },
+    {
+      question: 'Do you work with small companies too?',
+      answer:
+        'Yes, I am an HR partner for small and medium-sized companies, including those where nobody is in charge of HR. Depending on your needs, we can choose a one-off consultation, regular mentoring or an ongoing HR partnership.',
     },
     { question: 'Where do you work?', answer: 'I work in Příbram and the surrounding area, Prague and Pilsen.' },
     {

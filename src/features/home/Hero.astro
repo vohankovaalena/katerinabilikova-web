@@ -18,7 +18,7 @@ const t = texts.hero[locale];
     <div class="split">
       <div class="text stack">
         <h1>{t.title}</h1>
-        <p class="lead">{t.lead}</p>
+        <p class="lead" set:html={t.lead} />
         <div class="actions">
           <Button href={routes.contact}>{t.cta}</Button>
           <Button href={routes.companies} variant="outline">{t.companies}</Button>
@@ -37,7 +37,7 @@ const t = texts.hero[locale];
   .branch {
     position: absolute;
     right: -18.75rem;
-    bottom: -7rem;
+    bottom: -10.5rem;
     width: 40rem;
   }
 

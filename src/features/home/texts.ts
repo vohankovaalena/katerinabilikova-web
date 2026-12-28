@@ -19,13 +19,14 @@ export const texts = {
   hero: localized({
     cs: {
       title: 'Lidé, kteří rostou. Firma, která nestojí jen na vás.',
-      lead: 'Jsem Katka Bíliková, koučka a HR partnerka pro firmy i jednotlivce. Pracuji osobně i online, česky i anglicky.',
+      /** Smí obsahovat <strong>. */
+      lead: '<strong>Pomáhám</strong> majitelům firem, manažerům a jejich týmům lépe spolupracovat, <strong>rozvíjet potenciál lidí a předávat odpovědnost</strong>. Pro jednotlivce nabízím <strong>koučink a podporu při hledání další profesní cesty</strong>. Osobně, online, česky i anglicky.',
       cta: freeConsultationCta.cs,
       companies: 'Co nabízím firmám',
     },
     en: {
       title: "People who grow. A company that doesn't rest on you alone.",
-      lead: "I'm Katka Bíliková, a coach and HR partner for companies and individuals. I work in person and online, in Czech and English.",
+      lead: "<strong>I help</strong> business owners, managers and their teams work together better, <strong>develop people's potential and hand over responsibility</strong>. For individuals, I offer <strong>coaching and support in finding the next step in their career</strong>. In person, online, in Czech and English.",
       cta: freeConsultationCta.en,
       companies: 'What I offer companies',
     },
@@ -50,12 +51,12 @@ export const texts = {
   }),
   photoLogo: localized({
     cs: {
-      floor: 'Katka Bíliková sedí na podlaze a usmívá se',
+      floor: 'Koučka a HR partnerka Katka Bíliková sedí na podlaze a usmívá se',
       lookingUp: 'Katka Bíliková se dívá vzhůru',
       armchair: 'Katka Bíliková v křesle',
     },
     en: {
-      floor: 'Katka Bíliková sitting on the floor, smiling',
+      floor: 'Coach and HR partner Katka Bíliková sitting on the floor, smiling',
       lookingUp: 'Katka Bíliková looking up',
       armchair: 'Katka Bíliková in an armchair',
     },

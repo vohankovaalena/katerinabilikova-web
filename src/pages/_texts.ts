@@ -5,7 +5,7 @@ export const texts = {
   home: localized({
     cs: {
       title: 'Koučka a HR partnerka – Příbram, Praha, Plzeň',
-      description: 'Koučink, rozvoj vedoucích a týmů, workshopy a HR partnerství pro firmy i kariérní poradenství pro jednotlivce. Příbram, Praha, Plzeň i online.',
+      description: 'Koučka Katka Bíliková: koučink a rozvoj týmů, HR partner pro malé a střední firmy, kariérní poradenství pro jednotlivce. Příbram, Praha, Plzeň i online.',
       situations: 'Poznáváte se?',
       services: 'S čím vaší firmě pomohu',
       allServices: 'Všechny služby pro firmy',
@@ -14,8 +14,8 @@ export const texts = {
       allTestimonials: 'Všechny reference',
     },
     en: {
-      title: 'Coach and HR partner – Prague, Pilsen, Příbram',
-      description: 'Coaching, leadership and team development, workshops and HR partnership for companies, and career counselling for individuals. Příbram, Prague, Pilsen and online.',
+      title: 'Coach and HR partner – Příbram, Prague, Pilsen',
+      description: 'Coach Katka Bíliková: coaching and team development, HR partner for small and medium-sized companies, career counselling. Příbram, Prague, Pilsen, online.',
       situations: 'Does this sound familiar?',
       services: 'How I can help your company',
       allServices: 'All services for companies',
@@ -27,21 +27,21 @@ export const texts = {
   contact: localized({
     cs: {
       title: 'Kontakt a úvodní konzultace',
-      description: 'Ozvěte se mi s tím, co aktuálně řešíte. Úvodní firemní konzultace je zdarma, osobně i online, česky i anglicky.',
+      description: 'Napište nebo zavolejte koučce Katce Bílikové. Úvodní firemní konzultace je zdarma, osobně v Příbrami, Praze a Plzni nebo online, česky i anglicky.',
     },
     en: {
       title: 'Contact and initial consultation',
-      description: 'Tell me what you are dealing with right now. The initial consultation for companies is free, in person or online, in Czech or English.',
+      description: 'Call or write to coach Katka Bíliková. The initial consultation for companies is free, in person in Příbram, Prague and Pilsen or online.',
     },
   }),
   about: localized({
     cs: {
       title: 'O mně – koučka, HR partnerka, lektorka jógy',
-      description: 'Jsem koučka, HR partnerka a lektorka jógy. Mám akreditovaný výcvik EMCC a více než 150 individuálních koučovacích sezení.',
+      description: 'Koučka, HR partnerka a lektorka jógy pro Příbram, Prahu a Plzeň. Akreditovaný výcvik EMCC, více než 150 koučovacích sezení a praxe ve vedení lidí a HR.',
     },
     en: {
       title: 'About me – coach, HR partner, yoga teacher',
-      description: 'I am a coach, HR partner and yoga teacher with EMCC-accredited training and more than 150 individual coaching sessions.',
+      description: 'Coach, HR partner and yoga teacher for Příbram, Prague and Pilsen. EMCC-accredited training, 150+ coaching sessions, experience in HR and leading people.',
     },
   }),
   privacy: localized({
@@ -71,27 +71,27 @@ export const texts = {
   companies: localized({
     cs: {
       title: 'Koučink, rozvoj vedoucích a HR pro firmy',
-      description: 'Pomáhám majitelům, HR i vedoucím lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost. Úvodní firemní konzultace je zdarma.',
+      description: 'Pomáhám majitelům, HR i vedoucím malých a středních firem lépe pracovat s lidmi, rozvíjet týmy a předávat odpovědnost. Příbram, Praha, Plzeň i online.',
       services: 'S čím vaší firmě pomohu',
       steps: 'Jak bude naše spolupráce vypadat?',
     },
     en: {
       title: 'Coaching, leadership and HR for companies',
-      description: 'I help owners, HR and managers work better with people, develop teams and hand over responsibility. The initial consultation for companies is free.',
+      description: 'I help owners, HR and managers of small and medium-sized companies develop teams and hand over responsibility. Příbram, Prague, Pilsen and online.',
       services: 'How I can help your company',
       steps: 'What will working together look like?',
     },
   }),
   individuals: localized({
     cs: {
-      title: 'Koučink a kariérní poradenství',
-      description: 'Individuální koučink a kariérní poradenství pro ty, kteří chtějí lépe poznat své silné stránky a najít nové možnosti.',
+      title: 'Koučink a kariérní poradenství v Příbrami',
+      description: 'Kariérní poradenství a individuální koučink v Příbrami, Praze, Plzni i online. Ujasněte si další směr, poznejte své silné stránky a najděte nové možnosti.',
       steps: 'Jak spolupráce probíhá?',
       testimonials: 'Reference od jednotlivců',
     },
     en: {
-      title: 'Coaching and career counselling',
-      description: 'One-to-one coaching and career counselling for people who want to know their strengths better and find new possibilities.',
+      title: 'Coaching and career counselling in Příbram',
+      description: 'Career counselling and one-to-one coaching in Příbram, Prague, Pilsen and online. Clarify your direction, know your strengths and find new possibilities.',
       steps: 'How do we work together?',
       testimonials: 'Testimonials from individuals',
     },
@@ -99,14 +99,14 @@ export const texts = {
   testimonials: localized({
     cs: {
       title: 'Reference na koučink a kariérní poradenství',
-      description: 'Co o spolupráci s Katkou Bílikovou říkají klienti: zkušenosti s koučinkem, kariérním poradenstvím a jógou.',
+      description: 'Co se klientům změnilo po spolupráci s koučkou Katkou Bílikovou: reference na individuální koučink, kariérní poradenství a jógu.',
       individuals: 'Jednotlivci',
       companies: 'Firmy',
       prompt: 'Citace firemního klienta, 2–3 věty o tom, co se změnilo',
     },
     en: {
       title: 'Client testimonials on coaching',
-      description: 'What clients say about working with Katka Bíliková: experiences with coaching, career counselling and yoga.',
+      description: 'What changed for clients after working with coach Katka Bíliková: testimonials on one-to-one coaching, career counselling and yoga.',
       individuals: 'Individuals',
       companies: 'Companies',
       prompt: 'Quote from a corporate client, 2–3 sentences about what changed',

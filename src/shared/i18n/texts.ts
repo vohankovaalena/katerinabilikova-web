@@ -91,4 +91,8 @@ export const texts = {
     cs: { ogLocale: 'cs_CZ', skipLink: 'Přeskočit na obsah' },
     en: { ogLocale: 'en_GB', skipLink: 'Skip to content' },
   }),
+  panel: localized({
+    cs: { alt: 'Katka Bíliková se usmívá u notebooku' },
+    en: { alt: 'Katka Bíliková smiling at her laptop' },
+  }),
 };

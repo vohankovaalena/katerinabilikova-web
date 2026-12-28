@@ -2,12 +2,16 @@
 /** Zelený panel s výzvou. Fotka vpravo (na mobilu dole) přechází do barvy panelu, aby text zůstal čitelný. */
 import photo from '@assets/photos/laptop.jpg';
 import Section from '@shared/components/Section.astro';
+import { toLocale } from '@shared/i18n/locale';
+import { texts } from '@shared/i18n/texts';
 import { Image } from 'astro:assets';
+
+const t = texts.panel[toLocale(Astro.currentLocale)];
 ---
 
 <Section>
   <div class="panel" data-tone="forest">
-    <Image class="photo" src={photo} alt="" widths={[480, 760, 1100]} sizes="(width <= 60rem) 95vw, 36rem" />
+    <Image class="photo" src={photo} alt={t.alt} widths={[480, 760, 1100]} sizes="(width <= 60rem) 95vw, 36rem" />
     <div class="body stack">
       <slot />
     </div>

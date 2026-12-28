@@ -24,7 +24,7 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const { hero, situations, intro, topics, formats } = service;
+const { seo, hero, situations, intro, topics, formats } = service;
 
 const locale = toLocale(Astro.currentLocale);
 const otherServices = getServices(locale).filter(({ slug }) => slug !== service.slug);
@@ -34,12 +34,12 @@ const routes = getRoutes(locale);
 const url = new URL(serviceHref(service.slug, locale), Astro.site);
 const parents = getMainNavigation(locale).filter(({ href }) => href === routes.home || href === routes.companies);
 const schema = [
-  serviceSchema(url, { name: service.name, description: service.teaser, url: url.href }),
+  serviceSchema(url, { locale, name: service.name, description: seo.description, url: url.href }),
   breadcrumbSchema(url, [...parents, { label: service.name, href: url.href }]),
 ];
 ---
 
-<BaseLayout title={service.name} description={hero.lead} headerTone="forest" {schema}>
+<BaseLayout title={seo.title} description={seo.description} headerTone="forest" {schema}>
   <PageHero
     {...hero}
     cta={t.cta}

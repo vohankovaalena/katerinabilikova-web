@@ -6,6 +6,11 @@ export const contentEn: Readonly<Record<ServiceSlug, ServiceContent>> = {
     name: 'Developing managers and talented employees',
     teaser: 'I develop employee potential and strengthen managers, so the company does not have to depend on the owner being involved every day.',
     photoAlt: 'Katka Bíliková sitting in a grey armchair, smiling',
+    cardPhotoAlt: 'Hands of colleagues putting together wooden puzzle pieces',
+    seo: {
+      title: 'Developing managers and talented employees',
+      description: 'Coaching and development for managers: delegation, feedback, handing over responsibility and support for new managers. Příbram, Prague, Pilsen and online.',
+    },
     hero: {
       title: 'Managers you can rely on',
       lead: 'I help companies develop the potential of their employees and strengthen the skills of their managers.',
@@ -75,6 +80,11 @@ export const contentEn: Readonly<Record<ServiceSlug, ServiceContent>> = {
     name: 'Team development and facilitation',
     teaser: 'I help teams communicate better, find shared solutions and use the potential of every member.',
     photoAlt: 'Katka Bíliková sitting on a stool, smiling and gesturing',
+    cardPhotoAlt: 'Team members joining hands above their heads',
+    seo: {
+      title: 'Team development and facilitation',
+      description: 'Facilitation and development sessions for teams: better communication, clear roles, conflict resolution and specific agreements. Příbram, Prague, Pilsen, online.',
+    },
     hero: {
       title: 'Teams that work together',
       lead: 'I help teams communicate better, find shared solutions and use the potential of every member.',
@@ -144,6 +154,11 @@ export const contentEn: Readonly<Record<ServiceSlug, ServiceContent>> = {
     name: 'Workshops and training',
     teaser: 'Practical workshops based on real work situations and the needs of your company.',
     photoAlt: 'Katka Bíliková in a knitted cardigan with a leaf pattern',
+    cardPhotoAlt: 'Colleagues at a shared table with laptops and charts, a pinboard with notes behind them',
+    seo: {
+      title: 'Company workshops and training',
+      description: 'Practical workshops tailored to your company: communication, assertiveness, management skills, demanding situations and change. Příbram, Prague, Pilsen, online.',
+    },
     hero: {
       title: 'Training that brings change',
       lead: 'I help companies develop the skills of employees and managers, improve communication and find shared solutions.',
@@ -213,6 +228,11 @@ export const contentEn: Readonly<Record<ServiceSlug, ServiceContent>> = {
     name: 'HR partnership and mentoring',
     teaser: 'Professional support, mentoring and consultations for people responsible for HR in companies.',
     photoAlt: 'Katka Bíliková sitting on a grey sofa',
+    cardPhotoAlt: 'Two colleagues with coffee mugs walking through a bright office and talking',
+    seo: {
+      title: 'HR partner for small and medium-sized companies',
+      description: 'External HR partner for small and medium-sized companies: consultations, mentoring and HR processes. Příbram, Prague, Pilsen and online.',
+    },
     hero: {
       title: 'An HR partner you can rely on',
       lead: 'I provide professional support, mentoring and consultations to people responsible for HR and people management in companies.',
@@ -240,6 +260,7 @@ export const contentEn: Readonly<Record<ServiceSlug, ServiceContent>> = {
       paragraphs: [
         'Whether you are on your own in HR, facing new challenges, need to check your approach or are looking for inspiration, I offer you an experienced partner with whom you can share topics, look for solutions and gain a new perspective.',
         'I help HR move from day-to-day operations to more systematic and strategic work. Together we look for ways to set up processes that work, support managers and respond better to the needs of employees and the company.',
+        'I work with small and medium-sized companies in person in Příbram and the surrounding area, in Prague and Pilsen, and online from anywhere else.',
       ],
     },
     topics: [

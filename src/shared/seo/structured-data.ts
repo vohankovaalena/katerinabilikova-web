@@ -16,10 +16,17 @@ const expertise: Localized<{ credential: string; topics: readonly string[] }> = 
   },
 };
 
+const summary: Localized<string> = {
+  cs: 'Koučink, rozvoj vedoucích a týmů, workshopy a HR partnerství pro malé a střední firmy, kariérní poradenství pro jednotlivce.',
+  en: 'Coaching, leadership and team development, workshops and HR partnership for small and medium-sized companies, career counselling for individuals.',
+};
+
 const cities: Localized<readonly string[]> = {
   cs: ['Příbram', 'Praha', 'Plzeň'],
   en: ['Příbram', 'Prague', 'Pilsen'],
 };
+
+const citySchema = (locale: Locale): SchemaNode[] => cities[locale].map((name) => ({ '@type': 'City', name }));
 
 /** Zástupné texty v hranatých závorkách do strukturovaných dat nepatří. */
 export const isComplete = (text: string): boolean => !text.includes('[');
@@ -40,6 +47,7 @@ export function siteSchema(locale: Locale, origin: URL, image: URL): SchemaNode[
       '@id': personId(origin),
       name: site.name,
       jobTitle: tagline,
+      worksFor: { '@id': businessId(origin) },
       ...contactDetails,
       sameAs: contact.linkedInUrl && [contact.linkedInUrl],
       knowsLanguage: ['cs', 'en'],
@@ -50,9 +58,10 @@ export function siteSchema(locale: Locale, origin: URL, image: URL): SchemaNode[
       '@type': 'ProfessionalService',
       '@id': businessId(origin),
       name: `${site.name} – ${tagline}`,
+      description: summary[locale],
       ...contactDetails,
       founder: { '@id': personId(origin) },
-      areaServed: cities[locale].map((name) => ({ '@type': 'City', name })),
+      areaServed: citySchema(locale),
       address: contact.registeredAddress,
       identifier: contact.companyId && { '@type': 'PropertyValue', propertyID: 'IČO', value: contact.companyId },
     },
@@ -71,10 +80,18 @@ export const faqSchema = (items: readonly { question: string; answer: string }[]
     })),
 });
 
-export const serviceSchema = (origin: URL, service: { name: string; description: string; url: string }): SchemaNode => ({
+interface ServiceInfo {
+  locale: Locale;
+  name: string;
+  description: string;
+  url: string;
+}
+
+export const serviceSchema = (origin: URL, { locale, ...service }: ServiceInfo): SchemaNode => ({
   '@type': 'Service',
   ...service,
   provider: { '@id': businessId(origin) },
+  areaServed: citySchema(locale),
 });
 
 export const breadcrumbSchema = (origin: URL, items: readonly { label: string; href: string }[]): SchemaNode => ({
