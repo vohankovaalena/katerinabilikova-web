@@ -9,7 +9,7 @@ export const principles: Localized<readonly TitledText[]> = {
     },
     { title: 'Nenosím hotová řešení', text: 'Nečekejte ode mě hotová řešení ani to, že práci odvedu za vás.' },
     {
-      title: 'Stojím ve vašem rohu',
+      title: 'Stojím po vašem boku',
       text: 'Budu vás podporovat, pomáhat vám hledat směr a v pravou chvíli vám nabídnu i upřímný pohled, který nemusí být vždy pohodlný.',
     },
   ],
